@@ -1,0 +1,11 @@
+ALTER TYPE "AgentTaskStatus" ADD VALUE IF NOT EXISTS 'interrupted';
+ALTER TYPE "AgentTaskStatus" ADD VALUE IF NOT EXISTS 'cancel_requested';
+ALTER TYPE "AgentRunStatus" ADD VALUE IF NOT EXISTS 'interrupted';
+ALTER TABLE "AgentTask" ADD COLUMN "activeRunId" TEXT, ADD COLUMN "leaseExpiresAt" TIMESTAMP(3), ADD COLUMN "leaseRenewedAt" TIMESTAMP(3), ADD COLUMN "cancelRequestedAt" TIMESTAMP(3), ADD COLUMN "leasePhase" TEXT, ADD COLUMN "retryOfTaskId" TEXT, ADD COLUMN "rootTaskId" TEXT, ADD COLUMN "attempt" INTEGER NOT NULL DEFAULT 1, ADD COLUMN "retryMode" TEXT, ADD COLUMN "requestKey" TEXT, ADD COLUMN "completionKey" TEXT, ADD COLUMN "failureCode" TEXT;
+CREATE UNIQUE INDEX "AgentTask_retryOfTaskId_key" ON "AgentTask"("retryOfTaskId");
+CREATE UNIQUE INDEX "AgentTask_workspaceId_requestKey_key" ON "AgentTask"("workspaceId","requestKey");
+CREATE INDEX "AgentTask_workspaceId_leaseExpiresAt_idx" ON "AgentTask"("workspaceId","leaseExpiresAt");
+ALTER TABLE "AgentRun" ADD COLUMN "claimKey" TEXT;
+CREATE UNIQUE INDEX "AgentRun_runtimeId_claimKey_key" ON "AgentRun"("runtimeId","claimKey");
+ALTER TABLE "AgentArtifact" ADD COLUMN "clientKey" TEXT;
+CREATE UNIQUE INDEX "AgentArtifact_taskId_runId_clientKey_key" ON "AgentArtifact"("taskId","runId","clientKey");

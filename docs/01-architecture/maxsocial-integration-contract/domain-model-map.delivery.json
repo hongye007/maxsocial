@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b63516b0-4448-4278-a552-684ff5cdc3f2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.archify.json",
+  "output": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.html",
+  "specification": {
+    "sha256": "b29be72da67b4848e4e58e2260970adbd58390d715d8e61667b9d17ab6a353be",
+    "bytes": 10488
+  },
+  "artifact": {
+    "sha256": "736c45f12b7b1e92697a0929804bf74e616ca118ca03b289d0d12d7fa008da1c",
+    "bytes": 862678
+  }
+}

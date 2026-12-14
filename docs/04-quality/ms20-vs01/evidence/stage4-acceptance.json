@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "projectId": "cmw3rmqsr001dw5pccz1ng6h9",
+  "taskId": "cmw3rq1g8004nw5pcx2ss077r",
+  "realRender": true,
+  "renderer": "existing Runtime github-trending-video@1.0.0 / HyperFrames",
+  "renderExecutions": 1,
+  "structuredFileVersions": 5,
+  "final": {
+    "fileId": "cmw3rrohf005xw5pc5pepektr",
+    "versionId": "cmw3rrohl0061w5pc1zu2rku2",
+    "sha256": "974b5e3ffa4f32870ad0c3f3c7890b4608dd0a2a1c14f6593cc05a745093f2fc",
+    "byteSize": 19954292
+  },
+  "checks": [
+    "real renderer not dry-run",
+    "Artifact to immutable FileVersion lineage",
+    "authenticated exact version download and Range",
+    "viewer and stale hash rejected",
+    "preview cannot be approved as final",
+    "database immutable file version",
+    "browser video playback and exact version approval",
+    "430px no horizontal overflow"
+  ],
+  "externalPublishing": false,
+  "verificationDurationSeconds": 2,
+  "reusedCompletedTaskForVerification": true
+}

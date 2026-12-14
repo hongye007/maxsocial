@@ -1,0 +1,20 @@
+{
+  "id": "character-sheet",
+  "version": "1.0.0",
+  "title": "人物三视图制作",
+  "engine": "qwen-image-2.1-turbo",
+  "defaults": {
+    "width": 1728,
+    "height": 960,
+    "steps": 8,
+    "cfg": 1
+  },
+  "models": [
+    "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+    "vae/qwen_image_2.1_vae_bf16.safetensors"
+  ],
+  "prompts": {
+    "defaultStyleNote": "纯白摄影棚背景，三视图标准排版（正面全身、侧面全身、背面全身），严格锁定人像五官骨相与发型，冷调自然清透肤色，面部与颈部肤色平滑一致，真实自然皮肤质感，无塑料磨皮。"
+  }
+}

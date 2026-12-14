@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "projectId": "cmw3rmqsr001dw5pccz1ng6h9",
+  "isolationProjectId": "cmw3s252500aqw5pcsysm3lx4",
+  "taskId": "cmw3s26ca00c4w5pcr0g939ao",
+  "checks": [
+    "actual browser two-source intake and Brief confirmation",
+    "project isolation",
+    "successor Brief invalidates old approval",
+    "concurrent launch idempotency",
+    "real fixed-recipe render",
+    "committed upload response loss",
+    "durable finalization with executor forbidden",
+    "one Run / five Artifacts / five new FileVersions",
+    "stable File ID across two versions",
+    "old and new authenticated downloads retain exact hashes",
+    "exact current version approval and historical version browsing",
+    "1440/1280/1024/768/430/375 no overflow"
+  ],
+  "finalFileId": "cmw3rrohf005xw5pc5pepektr",
+  "fileVersionId": "cmw3s4m2700dcw5pcndhnj70s",
+  "externalPublishing": false,
+  "paidModelCalls": 0
+}

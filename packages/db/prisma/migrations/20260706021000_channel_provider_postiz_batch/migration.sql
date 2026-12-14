@@ -1,0 +1,11 @@
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'instagram';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'facebook';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'threads';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'linkedin';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'reddit';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'mastodon';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'bluesky';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'pinterest';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'tiktok';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'wordpress';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'medium';

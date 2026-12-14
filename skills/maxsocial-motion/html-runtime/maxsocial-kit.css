@@ -1,0 +1,160 @@
+/* MaxSocial HTML Motion Runtime v2 (Pure MIT, Zero-Build, 6-Layer Standard Stage) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #07080B;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--ms-font-body, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif);
+}
+#ms-stage {
+  position: relative;
+  width: var(--ms-w, 1080px);
+  height: var(--ms-h, 1920px);
+  overflow: hidden;
+  background: var(--ms-ground, #F5EFE4);
+  color: var(--ms-ink, #161614);
+  transform-origin: top left;
+}
+
+/* Layer 1: Backdrop & Media */
+.ms-backdrop { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ms-backdrop.grid {
+  background-color: var(--ms-ground);
+  background-image: linear-gradient(var(--ms-line) 1px, transparent 1px), linear-gradient(90deg, var(--ms-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.ms-backdrop.dots {
+  background-color: var(--ms-ground);
+  background-image: radial-gradient(var(--ms-line) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.ms-backdrop.spotlight {
+  background: radial-gradient(105% 75% at 50% 18%, var(--ms-accent-soft) 0%, var(--ms-ground) 68%);
+}
+.ms-backdrop.grain {
+  background: radial-gradient(120% 90% at 50% 10%, var(--ms-paper) 0%, var(--ms-ground) 100%);
+}
+
+/* Layer 2 & 3: Camera + Visual Scene Viewport (strictly respects top HUD & bottom caption safe zones) */
+#ms-camera {
+  position: absolute; inset: 0; z-index: 5;
+  perspective: 1500px; perspective-origin: 50% 45%;
+  overflow: hidden;
+}
+#ms-scene {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.ms-safe-body {
+  position: relative; width: 100%; height: 100%;
+  padding: var(--ms-pad-top, 136px) var(--ms-pad-x, 48px) var(--ms-pad-bottom, 390px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+}
+
+/* Layer 4: Top Step Progress HUD */
+.ms-progress-rail {
+  position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: rgba(128, 128, 128, 0.16); z-index: 40;
+}
+.ms-progress-fill { height: 100%; width: 0%; background: var(--ms-accent); }
+#ms-hud {
+  position: absolute; left: var(--ms-pad-x, 54px); right: var(--ms-pad-x, 54px); top: 44px;
+  z-index: 38; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  pointer-events: none;
+}
+.ms-hud-brand {
+  font-size: 22px; font-weight: 850; color: var(--ms-muted); letter-spacing: 0.03em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ms-hud-tabs { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ms-hud-tab {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 19px; font-weight: 800;
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--ms-muted);
+  border: 1px solid var(--ms-line);
+}
+.ms-hud-tab.active {
+  background: var(--ms-accent); color: var(--ms-on-accent); border-color: var(--ms-accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.ms-hud-tab.done { color: var(--ms-ink); border-color: var(--ms-accent); }
+#ms-hud.on-light .ms-hud-brand { color: #3D3A34; }
+#ms-hud.on-light .ms-hud-tab { background: rgba(20, 23, 32, 0.08); color: #4A463F; border-color: rgba(20, 23, 32, 0.16); }
+#ms-hud.on-light .ms-hud-tab.done { color: #141720; border-color: #D97706; }
+#ms-hud.on-light .ms-hud-tab.active { background: #141720; color: #F5C249; border-color: #141720; }
+
+/* Layer 5: Unified 3-Mode Presenter Layer (strictly locked above caption safe zone & left-aligned to avoid Douyin right UI) */
+#ms-presenter {
+  position: absolute; z-index: 32; pointer-events: none;
+  bottom: 410px; display: none; flex-direction: column; align-items: center; gap: 8px;
+}
+#ms-presenter.pos-left { left: 48px; }
+#ms-presenter.pos-right { right: 170px; } /* Keeps clear of Douyin right-side engagement rail */
+.ms-ip-cutout {
+  width: 196px; height: 196px; border-radius: 999px; overflow: hidden;
+  border: 3.5px solid var(--ms-accent);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  background: var(--ms-paper);
+}
+.ms-ip-cutout img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ms-ip-badge {
+  padding: 4px 14px; border-radius: 999px;
+  font-size: 18px; font-weight: 850;
+  background: var(--ms-ink); color: var(--ms-ground);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Layer 6: Frameless Anti-Orphan Captions (zero trailing punctuation, text-wrap: balance) */
+#ms-caption {
+  position: absolute; left: 48px; right: 48px; bottom: 255px;
+  z-index: 35; display: flex; justify-content: center; pointer-events: none;
+}
+.ms-caption-text {
+  max-width: 920px; text-align: center;
+  font-family: var(--ms-font-display, "PingFang SC", sans-serif);
+  font-size: 48px; font-weight: 900; line-height: 1.32;
+  color: var(--ms-caption-ink);
+  text-wrap: balance;
+}
+.ms-caption-text.on-dark {
+  color: #F6F7FA;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+.ms-caption-text mark {
+  background: transparent; color: #9A3412;
+  box-shadow: inset 0 -10px 0 rgba(217, 119, 6, 0.28);
+  padding: 0 5px;
+}
+.ms-caption-text.on-dark mark {
+  color: var(--ms-accent);
+  box-shadow: none;
+  text-shadow: 0 0 22px rgba(242, 193, 78, 0.55);
+}
+
+/* Reusable High-Craft Components */
+.ms-kicker {
+  display: inline-block; align-self: flex-start;
+  padding: 7px 18px; border-radius: 8px;
+  background: var(--ms-accent); color: var(--ms-on-accent);
+  font-size: 24px; font-weight: 900; letter-spacing: 0.04em;
+}
+.ms-h1 {
+  font-family: var(--ms-font-display); font-size: 72px; font-weight: 950;
+  line-height: 1.14; letter-spacing: -0.02em; color: var(--ms-ink);
+}
+.ms-card {
+  background: var(--ms-paper); border: 1.5px solid var(--ms-line);
+  border-radius: 22px; padding: 32px 34px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.12);
+}
+.ms-sheen {
+  position: relative; overflow: hidden;
+}
+.ms-sheen-bar {
+  position: absolute; top: -20%; bottom: -20%; width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.52), transparent);
+  transform: skewX(-22deg); pointer-events: none;
+}

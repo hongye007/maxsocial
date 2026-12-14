@@ -1,0 +1,25 @@
+{
+  "name": "@maxsocial/runtime-cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "maxsocial": "src/main.ts"
+  },
+  "scripts": {
+    "runtime": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx src/runtime-switches.test.ts && tsx src/creative-skill-prompt.test.ts && tsx src/args.test.ts && tsx src/config.test.ts && tsx src/runtime-workspace.test.ts && tsx src/runtime-runner.test.ts && tsx src/runtime-client-upload.test.ts && tsx src/runtime-executor.test.ts && tsx src/project-copilot.test.ts && tsx src/project-research.test.ts && tsx src/project-media.test.ts && tsx src/creative-recovery.test.ts && tsx src/website-research.test.ts && tsx src/video-direction.test.ts && tsx src/video-sound-design.test.ts && tsx src/video-timeline.test.ts && tsx src/motion-skill-bundle.test.ts && tsx src/website-materials.test.ts && tsx src/video-editorial-rules.test.ts && tsx src/render-adapter.test.ts && tsx src/html-player-adapter.test.ts && tsx src/dual-aspect-renderer.test.ts && tsx src/motion-primitives.test.ts && tsx src/talking-head-rough-cut.test.ts && tsx src/website-recording.test.ts && tsx src/video-motion.test.ts && tsx src/video-layout-repair.test.ts && tsx src/runtime-log.test.ts && tsx src/runtime-process.test.ts && tsx src/runtime-background.test.ts && tsx src/runtime-launch-agent.test.ts && tsx src/provider-config.test.ts && tsx src/runtime-doctor.test.ts && tsx src/runtime-readiness-summary.test.ts && tsx src/github-trending-recipe.test.ts && tsx src/controlled-process.test.ts && tsx src/prepared-project-check.test.ts && tsx src/narration-alignment.test.ts && python3 src/narration-alignment.test.py && tsx src/skill-packages.test.ts && tsx src/reference-extraction.test.ts",
+    "lint": "eslint src --max-warnings=0"
+  },
+  "dependencies": {
+    "@maxsocial/shared": "workspace:*",
+    "cheerio": "1.2.0",
+    "https-proxy-agent": "7.0.6",
+    "playwright-core": "1.61.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

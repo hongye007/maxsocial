@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "milestone": "M1",
+  "checks": [
+    "两条真实归档灵感",
+    "并发同 key 仅一个项目",
+    "不可变来源快照",
+    "Brief 后继版本与明确确认"
+  ],
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "",
+  "externalPublishing": false
+}

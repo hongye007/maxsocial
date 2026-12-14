@@ -1,0 +1,41 @@
+{
+  "id": "botanical-note",
+  "version": "4.0.0",
+  "name": "东方留白",
+  "category": "生活与成长",
+  "description": "纸笺版面：竖排宋体标题、大面积留白、极简静物与朱印落款，和纸淡墨配苔绿，安静有余韵，适合生活方式、成长与书评。",
+  "backdrop": "botanical",
+  "motion": "gentle",
+  "surface": "editorial-paper",
+  "layout": "scroll",
+  "artDirection": "Minimal Japanese still life photograph: a single branch in a small ceramic vase against pale handmade paper, soft morning side light, long delicate shadow, vast negative space, celadon and ink-grey tones, no text",
+  "color": {
+    "ground": "#F3F0E8",
+    "paper": "#F9F7F2",
+    "ink": "#2A2A26",
+    "muted": "#6E6D66",
+    "line": "#DAD6CB",
+    "accent": "#4E6A4A",
+    "accentSoft": "#E1E8DD",
+    "onAccent": "#F9F7F2",
+    "caption": "#F3F0E8",
+    "captionInk": "#2A2A26"
+  },
+  "font": {
+    "display": "\"Songti SC\", \"Noto Serif CJK SC\", serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 0,
+    "small": 0
+  },
+  "shadow": {
+    "card": "none",
+    "floating": "none",
+    "caption": "none"
+  },
+  "pace": {
+    "enterSeconds": 0.44,
+    "holdSeconds": 1.4
+  }
+}

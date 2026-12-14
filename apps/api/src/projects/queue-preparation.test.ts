@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { queuePreparation } from './queue-preparation.js';
+const now = Date.now();
+const report = { version: 1, ready: true, directory: '/episode', checkedAt: new Date(now).toISOString(), fingerprint: 'b'.repeat(64), issues: [], checklist: ['documents', 'resources', 'subtitles', 'recipe'].map((id) => ({ id, status: 'passed' })) };
+const task = { id: 'check', status: 'completed', input: { preparedProjectDirectory: '/episode' }, result: { preparation: report }, runtimeId: 'runtime', completedAt: new Date(now), failureReason: null };
+assert.equal(queuePreparation(undefined, now).state, 'unchecked');
+assert.equal(queuePreparation(task, now).state, 'ready');
+assert.equal(queuePreparation({ ...task, status: 'running' }, now).state, 'checking');
+assert.equal(queuePreparation(task, now + 16 * 60 * 1000).state, 'stale');
+assert.equal(queuePreparation({ ...task, result: null }, now).state, 'failed');
+const blocked = queuePreparation({ ...task, result: { preparation: { ...report, ready: false, issues: [{ group: 'resources', code: 'missing', path: 'font.ttf', message: 'missing' }], checklist: report.checklist.map((item) => ({ ...item, status: item.id === 'resources' ? 'blocked' : 'passed' })) } } }, now);
+assert.equal(blocked.state, 'blocked'); assert.equal(blocked.issueCount, 1); assert.equal(blocked.issues[0].path, 'font.ttf');
+console.log('queue preparation state, expiry, malformed result and grouped issue tests passed');

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Post"
+  short_description: "单图配文与多页轮播"
+  default_prompt: "使用 $image-post，按 single-image 或 carousel 制作图文草稿，不发布。"

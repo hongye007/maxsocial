@@ -1,0 +1,39 @@
+{
+  "userIntake": {
+    "status": "passed",
+    "log": "/tmp/ms20-product-intake-final.log",
+    "tail": [
+      "PASS UI intake/save/confirm/pin; FINDING fresh project production requires Runtime preparation outside this UI"
+    ]
+  },
+  "lineagePermissionsUi": {
+    "status": "passed",
+    "log": "/tmp/ms20-product-acceptance-final.log",
+    "tail": [
+      "PASS tested product paths, lineage and permission boundaries"
+    ]
+  },
+  "electron": {
+    "status": "passed",
+    "log": "/tmp/ms20-product-electron.log",
+    "tail": [
+      "PASS real Electron macOS shares current Project, FileVersion, approval and video preview"
+    ]
+  },
+  "restart": {
+    "status": "passed",
+    "log": "/tmp/ms20-product-restart.log",
+    "tail": [
+      "PASS service restart retained full verified project"
+    ]
+  },
+  "legacySmoke": {
+    "status": "passed",
+    "log": "/tmp/ms20-product-legacy.log",
+    "tail": [
+      "$ node scripts/smoke-google-auth.mjs",
+      "Google login is disabled by default: mock callback correctly rejected; no identity or provider call created.",
+      "Google disabled-boundary smoke passed. Linked-identity testing requires explicit OAuth configuration."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "inputCommit": "b41a47cf8f3f3ee6db8e740c7ba05b3175f889a6",
+  "sourceHashesVerified": 200,
+  "counts": {
+    "webRoutes": 19,
+    "apiEndpoints": 182,
+    "models": 54,
+    "migrations": 44
+  },
+  "checks": [
+    "source hashes unchanged",
+    "endpoint anchors resolve",
+    "all document links resolve",
+    "documentation-only changed paths",
+    "git diff --check",
+    "local port pure tests passed",
+    "44 task dependency DAG has no cycles",
+    "installed recipe builder and validator hashes match without execution"
+  ],
+  "notRun": [
+    "database or migrations",
+    "server/runtime/Electron launch",
+    "external AI/media production",
+    "publishing",
+    "business API smoke rerun"
+  ],
+  "changes": [
+    "docs/00-product/maxsocial-2.0-delivery-backlog.md",
+    "docs/README.md",
+    "docs/01-architecture/maxsocial-2.0-audit/06-unified-engineering-plan.md",
+    "docs/01-architecture/maxsocial-2.0-audit/07-task-dependencies.md",
+    "docs/01-architecture/maxsocial-2.0-audit/MS20-001-baseline.md",
+    "docs/01-architecture/maxsocial-2.0-audit/MS20-002-feature-route-api-model-audit.md",
+    "docs/01-architecture/maxsocial-2.0-audit/MS20-003-runtime-desktop-audit.md",
+    "docs/01-architecture/maxsocial-2.0-audit/MS20-004-files-storage-audit.md",
+    "docs/01-architecture/maxsocial-2.0-audit/MS20-005-skills-templates-audit.md",
+    "docs/01-architecture/maxsocial-2.0-audit/README.md",
+    "docs/01-architecture/maxsocial-2.0-audit/audit-evidence.json",
+    "docs/01-architecture/maxsocial-2.0-audit/audit-validation.json",
+    "docs/01-architecture/maxsocial-2.0-audit/local-skill-integrity.json",
+    "docs/01-architecture/maxsocial-2.0-audit/route-api-model-inventory.json"
+  ]
+}

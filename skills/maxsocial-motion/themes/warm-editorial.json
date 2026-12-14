@@ -1,0 +1,41 @@
+{
+  "id": "warm-editorial",
+  "version": "4.0.0",
+  "name": "画报特刊",
+  "category": "人物与文化",
+  "description": "杂志特稿版面：满版胶片照片、压图宋体大标题、首字下沉正文与页脚页码，暖纸与赭石，适合人物、品牌、文化与美食故事。",
+  "backdrop": "grain",
+  "motion": "editorial",
+  "surface": "editorial-paper",
+  "layout": "feature",
+  "artDirection": "Documentary magazine photograph on 35mm film: quiet human moment, warm late-afternoon window light, terracotta, espresso and cream tones, shallow depth of field, natural grain, no text",
+  "color": {
+    "ground": "#EFE8DC",
+    "paper": "#F8F3EA",
+    "ink": "#1F1915",
+    "muted": "#6B5E52",
+    "line": "#D8CCBA",
+    "accent": "#94401E",
+    "accentSoft": "#EEDCCC",
+    "onAccent": "#F8F3EA",
+    "caption": "#F8F3EA",
+    "captionInk": "#1F1915"
+  },
+  "font": {
+    "display": "\"Songti SC\", \"Noto Serif CJK SC\", serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 0,
+    "small": 0
+  },
+  "shadow": {
+    "card": "none",
+    "floating": "0 12px 30px #1F19150F",
+    "caption": "none"
+  },
+  "pace": {
+    "enterSeconds": 0.42,
+    "holdSeconds": 1.35
+  }
+}

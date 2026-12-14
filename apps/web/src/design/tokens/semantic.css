@@ -1,0 +1,131 @@
+:root {
+  --calendar-detail-width: 20rem;
+  --calendar-day-min-height: 6rem;
+  --analytics-bar-width: 6rem;
+  --workspace-assistant-width: 29rem;
+  --reference-workbench-width: 62rem;
+  --reference-original-width: 24rem;
+  --reference-preview-height: 16rem;
+  --reference-label-width: 5rem;
+  --settings-directory-width: 12rem;
+  --settings-feedback-input-height: 11rem;
+  --settings-about-label-width: 6rem;
+  --settings-audit-search-width: 10rem;
+  --filter-search-min-width: 12rem;
+  --asset-filter-source-width: 13rem;
+  --asset-filter-project-width: 12rem;
+  --asset-filter-sort-width: 8.5rem;
+  --asset-filter-group-width: 10.5rem;
+  --asset-filter-search-width: 17rem;
+  --asset-filter-control-height: 2.25rem;
+  --filter-menu-min-width: 15rem;
+  --filter-menu-max-height: 20rem;
+  --filter-date-width: 9rem;
+  --filter-period-width: 8rem;
+  --settings-channel-width: 12rem;
+  --asset-motion-card-min-width: 15rem;
+  --asset-motion-preview-height: 9rem;
+  --asset-motion-comparison-width: 28rem;
+  --asset-motion-comparison-height: 20rem;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 0.9375rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  --line-tight: 1.25;
+  --line-base: 1.5;
+  --line-normal: var(--line-base);
+  --font-weight-semibold: 600;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+
+  --shadow-none: none;
+  --shadow-focus: 0 0 0 3px var(--color-focus-ring);
+  --shadow-popover: 0 18px 45px oklch(0% 0 0 / 14%);
+  --shadow-panel: 0 1px 0 oklch(100% 0 0 / 4%);
+
+  --z-dropdown: 20;
+  --z-sticky: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+
+  --shell-topbar-height: 3rem;
+  --shell-sidebar-width: 13.5rem;
+  --shell-sidebar-collapsed-width: 3.25rem;
+  --shell-right-panel-width: 19.25rem;
+  --shell-content-padding: var(--space-5);
+  --shell-nav-item-height: 2rem;
+  --shell-nav-item-radius: var(--radius-md);
+
+  --button-height-sm: 1.75rem;
+  --button-height-md: 2rem;
+  --button-height-lg: 2.25rem;
+  --button-radius: var(--radius-md);
+  --button-font-size: var(--text-sm);
+
+  --badge-height: 1.25rem;
+  --badge-radius: var(--radius-sm);
+  --badge-font-size: var(--text-xs);
+
+  --composer-decision-max-height: min(35dvh, 18rem);
+
+  --panel-radius: var(--radius-lg);
+  --panel-padding: var(--space-4);
+  --panel-bg: var(--color-surface);
+  --panel-border: var(--color-border);
+
+  --page-title-size: var(--text-xl);
+  --page-subtitle-size: var(--text-sm);
+  --page-eyebrow-size: var(--text-xs);
+
+  --topbar-height: var(--shell-topbar-height);
+  --sidebar-width: var(--shell-sidebar-width);
+  --sidebar-collapsed-width: var(--shell-sidebar-collapsed-width);
+  --right-panel-width: var(--shell-right-panel-width);
+  --content-max-width: 72rem;
+
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface-raised);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-contrast);
+  --secondary: var(--color-surface-muted);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface-muted);
+  --muted-foreground: var(--color-text-muted);
+  --accent: var(--color-info);
+  --accent-foreground: var(--color-primary-contrast);
+  --destructive: var(--color-danger);
+  --destructive-foreground: var(--color-primary-contrast);
+  --border: var(--color-border);
+  --ring: var(--color-focus-ring);
+}

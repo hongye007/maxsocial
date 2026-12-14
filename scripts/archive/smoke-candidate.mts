@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { loadServerEnv } from '../../packages/config/dist/index.js';
+const cwd = new URL('../../', import.meta.url);
+const env = loadServerEnv(), run = promisify(execFile), root = await mkdtemp(join(tmpdir(), 'maxsocial-candidate-'));
+const p1 = JSON.parse(await readFile(process.env.MAXSOCIAL_CANDIDATE_P1_RESULT ?? '/tmp/maxsocial-p1-chain-acceptance.json', 'utf8'));
+assert.equal(p1.status, 'passed');
+const session = JSON.parse(await readFile(join(p1.root, 'private-session.json'), 'utf8'));
+const current = p1.stages.find((stage: { name: string }) => stage.name === 'same-production-artifacts-reviewed-and-handed-to-both-platforms').details.currentPackages as Array<{ projectId: string; packageId: string }>;
+const report = { status: 'in_progress', root, candidateApi: env.API_URL, workspaceId: session.workspaceId, offlineExports: [] as Array<{ exportId: string; sha256: string; manifestSha256: string; projectId: string }>, portConflictRefused: false, externalSendRefused: false, compiledWorkerHealthPassed: false, externalPublication: false };
+await assert.rejects(run(process.execPath, ['scripts/start-local.mjs'], { cwd }), /occupied/); report.portConflictRefused = true;
+await assert.rejects(run(process.execPath, ['scripts/start-local.mjs'], { cwd, env: { ...process.env, MAXSOCIAL_TELEGRAM_REAL_SEND_ENABLED: 'true' } }), /requires MAXSOCIAL_TELEGRAM_REAL_SEND_ENABLED=false/); report.externalSendRefused = true;
+const worker = await run(process.execPath, ['apps/worker/dist/main.js'], { cwd, env: { ...process.env, MAXSOCIAL_WORKER_MODE: 'health' } }); assert.match(worker.stdout, /worker placeholder started/); report.compiledWorkerHealthPassed = true;
+for (const item of current) {
+  const response = await fetch(`${env.API_URL}/workspaces/${session.workspaceId}/publish-packages/${item.packageId}/offline-exports`, { method: 'POST', headers: { authorization: `Bearer ${session.token}`, 'content-type': 'application/json' }, body: JSON.stringify({ requestKey: `candidate-${Date.now()}-${item.projectId}` }) });
+  assert.equal(response.status, 201, await response.clone().text()); const exported = await response.json();
+  const content = await fetch(`${env.API_URL}/workspaces/${session.workspaceId}/offline-exports/${exported.exportId}/content`, { headers: { authorization: `Bearer ${session.token}` } }); assert.equal(content.status, 200);
+  const bytes = Buffer.from(await content.arrayBuffer()); assert.equal(createHash('sha256').update(bytes).digest('hex'), exported.sha256);
+  const file = join(root, exported.filename); await writeFile(file, bytes);
+  const directory = join(root, item.projectId); await mkdir(directory); await run('tar', ['-xf', file, '-C', directory]);
+  const result = await run(process.execPath, [join(directory, 'verify.mjs'), directory, exported.manifestSha256]); assert.equal(JSON.parse(result.stdout).status, 'passed');
+  report.offlineExports.push({ exportId: exported.exportId, sha256: exported.sha256, manifestSha256: exported.manifestSha256, projectId: item.projectId });
+}
+report.status = 'passed'; await writeFile(join(root, 'acceptance.json'), JSON.stringify(report, null, 2)); await writeFile('/tmp/maxsocial-candidate-extras.json', JSON.stringify(report, null, 2));
+console.log(`PASS candidate: compiled Worker health, startup guards, two independent offline exports. ${root}`);

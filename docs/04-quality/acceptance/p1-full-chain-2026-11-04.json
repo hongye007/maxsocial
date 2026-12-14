@@ -1,0 +1,394 @@
+{
+  "startedAt": "2026-11-04T10:39:27.579Z",
+  "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI",
+  "sourceEpisodes": [
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/agent-workflow",
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/tools-boundaries"
+  ],
+  "externalPublication": false,
+  "stages": [
+    {
+      "name": "mixed-checks-partial-review-stale-confirmation-and-idempotent-enqueue",
+      "at": "2026-11-04T10:39:37.122Z",
+      "details": {
+        "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+        "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+        "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+        "defaultRevision": 1,
+        "projectIds": [
+          "cmw1zip3p00fdw55fuiodpbhe",
+          "cmw1zip5f00fnw55fbxhjuzym"
+        ],
+        "firstBatchId": "cmw1ziulk00hfw55fors74sgi",
+        "excludedProjectId": "cmw1zip5f00fnw55fbxhjuzym",
+        "initialChecks": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "taskId": "cmw1ziqfy00g1w55fvx0fxrcs",
+            "outcome": "queued",
+            "message": null
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "taskId": "cmw1ziqgc00g5w55fp089236o",
+            "outcome": "queued",
+            "message": null
+          }
+        ],
+        "stalePreviewRejected": true,
+        "partialBatchSize": 1
+      }
+    },
+    {
+      "name": "cancel-missing-checkpoint-and-explicit-restart-retain-lineage",
+      "at": "2026-11-04T10:41:28.917Z",
+      "details": {
+        "cancelledTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+        "missingCheckpointTaskId": "cmw1zl60v00k2w55fynzuyatg",
+        "restartedTaskId": "cmw1zl8v900l0w55f875dfnoa",
+        "partialActionResults": [
+          {
+            "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "taskId": null,
+            "status": null,
+            "outcome": "blocked",
+            "message": "Only stopped tasks can be retried."
+          },
+          {
+            "sourceTaskId": "cmw1zl60v00k2w55fynzuyatg",
+            "taskId": "cmw1zl8v900l0w55f875dfnoa",
+            "status": "pending",
+            "outcome": "updated",
+            "message": null
+          }
+        ],
+        "firstFinalSha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771"
+      }
+    },
+    {
+      "name": "committed-upload-loss-checkpoint-recovery-no-extra-render-and-no-false-completion",
+      "at": "2026-11-04T10:43:04.476Z",
+      "details": {
+        "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+        "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+        "recoveredTaskId": "cmw1zn7he00lvw55fs875gyd4",
+        "retainedOriginalArtifactId": "cmw1zn5l900lnw55f5q5vxsyv",
+        "renderExecutionCount": 2,
+        "outputs": [
+          {
+            "taskId": "cmw1ziulu00hhw55f7zha6olo",
+            "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+            "sha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771",
+            "bytes": 19961359
+          },
+          {
+            "taskId": "cmw1zn7he00lvw55fs875gyd4",
+            "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "sha256": "f6bb7a000fbcc11a98891a97f5f69cadcc1095b38dbe2d2f2649904b0fc47265",
+            "bytes": 18620433
+          }
+        ],
+        "batches": [
+          {
+            "id": "cmw1zl5rr00jjw55f82dojy5h",
+            "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+            "createdAt": "2026-11-04T10:41:24.856Z",
+            "itemCount": 1,
+            "completed": false,
+            "counts": {
+              "waiting": 0,
+              "running": 0,
+              "blocked": 0,
+              "review_ready": 1,
+              "publish_ready": 0,
+              "completed": 0
+            }
+          },
+          {
+            "id": "cmw1ziulk00hfw55fors74sgi",
+            "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+            "createdAt": "2026-11-04T10:39:37.065Z",
+            "itemCount": 1,
+            "completed": false,
+            "counts": {
+              "waiting": 0,
+              "running": 0,
+              "blocked": 0,
+              "review_ready": 1,
+              "publish_ready": 0,
+              "completed": 0
+            }
+          }
+        ],
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 2,
+          "publish_ready": 0,
+          "completed": 0
+        },
+        "publishJobs": 0,
+        "browserErrors": []
+      }
+    },
+    {
+      "name": "same-production-artifacts-reviewed-and-handed-to-both-platforms",
+      "at": "2026-11-04T10:43:35.304Z",
+      "details": {
+        "reviewReceipts": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+            "productionTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "packageId": "cmw1znk3300qew55f2ic62eli",
+            "variantVersions": [
+              {
+                "id": "cmw1znao000njw55fn7buakgf",
+                "versionId": "cmw1zngr700pqw55faqll38sf",
+                "platform": "tiktok"
+              },
+              {
+                "id": "cmw1znant00ngw55fu1bmn0qg",
+                "versionId": "cmw1znaop00nqw55f6vcinmko",
+                "platform": "youtube"
+              }
+            ]
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "productionTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "packageId": "cmw1znujs00rgw55fqr0igczh",
+            "variantVersions": [
+              {
+                "id": "cmw1znapn00o3w55f4p810gvb",
+                "versionId": "cmw1znaqk00oew55fco2aesaa",
+                "platform": "tiktok"
+              },
+              {
+                "id": "cmw1znapk00o0w55f2r4lnw09",
+                "versionId": "cmw1znaqa00oaw55fqlwohjkl",
+                "platform": "youtube"
+              }
+            ]
+          }
+        ],
+        "handoffChecks": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "packageId": "cmw1znk3300qew55f2ic62eli",
+            "platform": "youtube",
+            "jobId": "cmw1znkn800qkw55f47qcppjg",
+            "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+            "sha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771",
+            "nativeEntryIntercepted": true,
+            "accountIsUnboundTestTarget": true
+          },
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "packageId": "cmw1znk3300qew55f2ic62eli",
+            "platform": "tiktok",
+            "jobId": "cmw1znknw00qow55f6qixooyx",
+            "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+            "sha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771",
+            "nativeEntryIntercepted": true,
+            "accountIsUnboundTestTarget": true
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "packageId": "cmw1znujs00rgw55fqr0igczh",
+            "platform": "youtube",
+            "jobId": "cmw1znv3m00rmw55fmm7mz234",
+            "sourceTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "sha256": "f6bb7a000fbcc11a98891a97f5f69cadcc1095b38dbe2d2f2649904b0fc47265",
+            "nativeEntryIntercepted": true,
+            "accountIsUnboundTestTarget": true
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "packageId": "cmw1znujs00rgw55fqr0igczh",
+            "platform": "tiktok",
+            "jobId": "cmw1znv3x00rqw55fbla7m3sb",
+            "sourceTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "sha256": "f6bb7a000fbcc11a98891a97f5f69cadcc1095b38dbe2d2f2649904b0fc47265",
+            "nativeEntryIntercepted": true,
+            "accountIsUnboundTestTarget": true
+          }
+        ],
+        "historicalPackages": [
+          "cmw1znfsv00pcw55fhuwwpl4e"
+        ],
+        "currentPackages": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "packageId": "cmw1znk3300qew55f2ic62eli",
+            "jobs": [
+              {
+                "platform": "youtube",
+                "id": "cmw1znkn800qkw55f47qcppjg"
+              },
+              {
+                "platform": "tiktok",
+                "id": "cmw1znknw00qow55f6qixooyx"
+              }
+            ]
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "packageId": "cmw1znujs00rgw55fqr0igczh",
+            "jobs": [
+              {
+                "platform": "youtube",
+                "id": "cmw1znv3m00rmw55fmm7mz234"
+              },
+              {
+                "platform": "tiktok",
+                "id": "cmw1znv3x00rqw55fbla7m3sb"
+              }
+            ]
+          }
+        ],
+        "noAdditionalRender": true
+      }
+    },
+    {
+      "name": "entire-p1-cohort-ready-for-handoff-but-not-released",
+      "at": "2026-11-04T10:43:36.975Z",
+      "details": {
+        "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+        "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+        "projectIds": [
+          "cmw1zip3p00fdw55fuiodpbhe",
+          "cmw1zip5f00fnw55fbxhjuzym"
+        ],
+        "batchIds": [
+          "cmw1ziulk00hfw55fors74sgi",
+          "cmw1zl5rr00jjw55f82dojy5h"
+        ],
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 0,
+          "publish_ready": 2,
+          "completed": 0
+        },
+        "batches": [
+          {
+            "id": "cmw1zl5rr00jjw55f82dojy5h",
+            "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+            "createdAt": "2026-11-04T10:41:24.856Z",
+            "itemCount": 1,
+            "completed": false,
+            "counts": {
+              "waiting": 0,
+              "running": 0,
+              "blocked": 0,
+              "review_ready": 0,
+              "publish_ready": 1,
+              "completed": 0
+            }
+          },
+          {
+            "id": "cmw1ziulk00hfw55fors74sgi",
+            "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+            "createdAt": "2026-11-04T10:39:37.065Z",
+            "itemCount": 1,
+            "completed": false,
+            "counts": {
+              "waiting": 0,
+              "running": 0,
+              "blocked": 0,
+              "review_ready": 0,
+              "publish_ready": 1,
+              "completed": 0
+            }
+          }
+        ],
+        "actualRenderExecutions": 2,
+        "currentTargets": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "packageId": "cmw1znk3300qew55f2ic62eli",
+            "jobs": [
+              {
+                "platform": "youtube",
+                "id": "cmw1znkn800qkw55f47qcppjg"
+              },
+              {
+                "platform": "tiktok",
+                "id": "cmw1znknw00qow55f6qixooyx"
+              }
+            ]
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "packageId": "cmw1znujs00rgw55fqr0igczh",
+            "jobs": [
+              {
+                "platform": "youtube",
+                "id": "cmw1znv3m00rmw55fmm7mz234"
+              },
+              {
+                "platform": "tiktok",
+                "id": "cmw1znv3x00rqw55fbla7m3sb"
+              }
+            ]
+          }
+        ],
+        "retainedHistoricalJobs": [
+          "cmw1zngnw00piw55f48ncu7j6",
+          "cmw1zngod00pmw55f11us8k3d"
+        ],
+        "persistedPublishedJobs": 0,
+        "releaseReceipts": 0,
+        "externalRequestsDelivered": 0,
+        "nativeEntriesIntercepted": [
+          "https://studio.youtube.com/",
+          "https://www.tiktok.com/tiktokstudio",
+          "https://studio.youtube.com/",
+          "https://www.tiktok.com/tiktokstudio"
+        ],
+        "partialSuccessPolicyCheckedInMemoryOnly": true
+      }
+    }
+  ],
+  "status": "passed",
+  "workflowAcceptancePassed": true,
+  "businessReleaseComplete": false,
+  "completedAt": "2026-11-04T10:43:36.977Z",
+  "verification": {
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "apiTests": "passed",
+    "webTests": "passed",
+    "sharedTests": "passed",
+    "scriptEslint": "passed with no-explicit-any disabled for API fixture objects",
+    "qaReports": [
+      {
+        "taskId": "cmw1zn7he00lvw55fs875gyd4",
+        "qaFindings": [],
+        "path": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/artifacts/cmw1zn7he00lvw55fs875gyd4/qa.json"
+      },
+      {
+        "taskId": "cmw1ziulu00hhw55f7zha6olo",
+        "qaFindings": [],
+        "path": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/artifacts/cmw1ziulu00hhw55f7zha6olo/qa.json"
+      }
+    ],
+    "browserScreenshots": [
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/01-mixed-preparation.png",
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/02-explicit-included-excluded.png",
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/03-recovered-mixed-queue.png",
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/04-reviewed-0.png",
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/04-reviewed-1.png",
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/05-handoff-0.png",
+      "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/05-handoff-1.png"
+    ]
+  }
+}

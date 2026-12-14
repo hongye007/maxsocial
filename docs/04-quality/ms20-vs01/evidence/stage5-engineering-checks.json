@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "commands": {
+    "build": "NODE_ENV=production dotenv -e .env -- pnpm build",
+    "typecheck": "pnpm typecheck",
+    "lint": "pnpm lint",
+    "test": "pnpm test",
+    "legacyMvp": "dotenv -e .env -- pnpm smoke:mvp"
+  },
+  "gitDiffCheck": "passed",
+  "externalPublishing": false,
+  "logs": {
+    "build": {
+      "file": "/tmp/ms20-vs01-build-all.log",
+      "tail": [
+        "apps/web build: └ ƒ /works",
+        "apps/web build: ○  (Static)   prerendered as static content",
+        "apps/web build: ƒ  (Dynamic)  server-rendered on demand",
+        "apps/web build: Done"
+      ]
+    },
+    "finalWebBuild": {
+      "file": "/tmp/ms20-vs01-web-build-final.log",
+      "tail": [
+        "",
+        "",
+        "○  (Static)   prerendered as static content",
+        "ƒ  (Dynamic)  server-rendered on demand"
+      ]
+    },
+    "typecheck": {
+      "file": "/tmp/ms20-vs01-typecheck-final.log",
+      "tail": [
+        "apps/worker typecheck: Done",
+        "apps/runtime-cli typecheck: Done",
+        "apps/api typecheck: Done",
+        "apps/web typecheck: Done"
+      ]
+    },
+    "lint": {
+      "file": "/tmp/ms20-vs01-lint-final.log",
+      "tail": [
+        "apps/worker lint: Done",
+        "apps/runtime-cli lint: Done",
+        "apps/api lint: Done",
+        "apps/web lint: Done"
+      ]
+    },
+    "test": {
+      "file": "/tmp/ms20-vs01-tests-final.log",
+      "tail": [
+        "apps/runtime-cli test: recipe local directory grant tests passed",
+        "apps/runtime-cli test: process cancellation, timeout and daemon-crash guard tests passed",
+        "apps/runtime-cli test: prepared-project aggregation, malformed inputs, snapshot and grant tests passed",
+        "apps/runtime-cli test: Done"
+      ]
+    },
+    "finalWebType": {
+      "file": "/tmp/ms20-vs01-web-type-final.log",
+      "tail": [
+        "$ tsc -p tsconfig.json --noEmit"
+      ]
+    },
+    "finalWebLint": {
+      "file": "/tmp/ms20-vs01-web-lint-final.log",
+      "tail": [
+        "$ eslint app src --max-warnings=0"
+      ]
+    },
+    "legacyMvp": {
+      "file": "/tmp/ms20-vs01-legacy-mvp-final.log",
+      "tail": [
+        "M8 permission smoke passed.",
+        "$ node scripts/smoke-google-auth.mjs",
+        "Google login is disabled by default: mock callback correctly rejected; no identity or provider call created.",
+        "Google disabled-boundary smoke passed. Linked-identity testing requires explicit OAuth configuration."
+      ]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "maxsocial.project-workspace.v1",
+  "workspaceId": "workspace-1",
+  "project": {
+    "id": "project-1",
+    "name": "AI creator workflow",
+    "status": "publishing",
+    "contentCount": 2,
+    "createdAt": "2026-11-08T00:00:00.000Z",
+    "updatedAt": "2026-11-08T03:00:00.000Z",
+    "permissions": { "read": true, "edit": true, "execute": true, "approve": true, "publish": true, "archive": true }
+  },
+  "contents": [
+    {
+      "id": "content-a",
+      "projectId": "project-1",
+      "name": "Release workflow video",
+      "contentType": "video",
+      "language": "zh-CN",
+      "phase": "publishing",
+      "generation": 3,
+      "headRevision": {
+        "id": "revision-a2", "ordinal": 2, "parentRevisionId": "revision-a1",
+        "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "productionDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceIds": ["source-a"], "confirmedAt": "2026-11-08T01:00:00.000Z", "createdAt": "2026-11-08T01:00:00.000Z"
+      },
+      "confirmedRevision": {
+        "id": "revision-a2", "ordinal": 2, "parentRevisionId": "revision-a1",
+        "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "productionDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceIds": ["source-a"], "confirmedAt": "2026-11-08T01:00:00.000Z", "createdAt": "2026-11-08T01:00:00.000Z"
+      },
+      "brief": {
+        "topic": "Release workflow", "objective": "Explain the workflow", "audience": "Creators",
+        "coreArgument": "Each channel progresses independently", "angle": "Operational walkthrough",
+        "platforms": ["douyin", "xiaohongshu"], "language": "zh-CN", "creationPreset": "github-trending-v2"
+      },
+      "productionSelection": null,
+      "sources": [],
+      "files": [],
+      "execution": { "activeTaskId": null, "tasks": [], "historyHref": "/workspaces/workspace-1/contents/content-a/tasks" },
+      "approval": { "overall": "approved", "subjects": [] },
+      "channelPosts": [
+        {
+          "id": "channel-post:douyin",
+          "contentId": "content-a",
+          "channel": { "id": "channel-douyin", "platform": "douyin", "accountName": "Douyin account", "accountHandle": "@douyin" },
+          "contentType": "video",
+          "state": "published",
+          "selected": { "contentRevisionId": "revision-a2", "contentVariantId": "variant-douyin", "contentVersionId": "version-douyin-2", "fileVersionIds": ["file-video-2"] },
+          "validation": { "status": "passed", "issues": [], "validatedAt": "2026-11-08T01:30:00.000Z" },
+          "latestAttempt": {
+            "id": "attempt-douyin-2", "rootAttemptId": "attempt-douyin-1", "retryOfAttemptId": "attempt-douyin-1",
+            "provider": "manual_handoff", "status": "published",
+            "progress": [{ "step": "publish_handoff.recorded", "status": "completed", "at": "2026-11-08T02:00:00.000Z" }],
+            "failure": null, "startedAt": "2026-11-08T01:45:00.000Z", "completedAt": "2026-11-08T02:00:00.000Z"
+          },
+          "publication": {
+            "id": "publication-douyin-2", "sourceAttemptId": "attempt-douyin-2", "receiptSource": "operator_reported",
+            "releaseUrl": "https://www.douyin.com/video/123", "externalId": null, "publishedAt": "2026-11-08T02:00:00.000Z",
+            "versionPins": { "contentRevisionId": "revision-a2", "contentVersionId": "version-douyin-2", "fileVersionIds": ["file-video-2"], "releaseSnapshotId": "snapshot-a2" },
+            "metrics": { "latestSnapshotId": "metric-douyin-1", "latestSnapshotAt": "2026-11-08T03:00:00.000Z", "snapshotCount": 1, "href": "/metrics/douyin" }
+          },
+          "attemptCount": 2,
+          "historyHref": "/history/douyin",
+          "compatibility": { "mode": "derived", "sourceEntityType": "PublishPackage/PublishJob", "sourceEntityIds": ["snapshot-a2", "attempt-douyin-2"], "warnings": [] }
+        },
+        {
+          "id": "channel-post:xiaohongshu",
+          "contentId": "content-a",
+          "channel": { "id": "channel-xhs", "platform": "xiaohongshu", "accountName": "XHS account", "accountHandle": "@xhs" },
+          "contentType": "video",
+          "state": "publishing",
+          "selected": { "contentRevisionId": "revision-a2", "contentVariantId": "variant-xhs", "contentVersionId": "version-xhs-1", "fileVersionIds": ["file-video-2"] },
+          "validation": { "status": "passed", "issues": [], "validatedAt": "2026-11-08T01:30:00.000Z" },
+          "latestAttempt": {
+            "id": "attempt-xhs-1", "rootAttemptId": "attempt-xhs-1", "retryOfAttemptId": null,
+            "provider": "manual_handoff", "status": "publishing", "progress": [], "failure": null,
+            "startedAt": "2026-11-08T02:30:00.000Z", "completedAt": null
+          },
+          "publication": null,
+          "attemptCount": 1,
+          "historyHref": "/history/xhs",
+          "compatibility": { "mode": "derived", "sourceEntityType": "PublishPackage/PublishJob", "sourceEntityIds": ["snapshot-a2", "attempt-xhs-1"], "warnings": [] }
+        }
+      ],
+      "blockers": [],
+      "nextActions": [{ "id": "view_publish", "label": "View publishing progress", "href": "/publishing/content-a", "enabled": true }],
+      "createdAt": "2026-11-08T00:00:00.000Z",
+      "updatedAt": "2026-11-08T03:00:00.000Z"
+    },
+    {
+      "id": "content-b",
+      "projectId": "project-1",
+      "name": "Image post follow-up",
+      "contentType": "image_post",
+      "language": "zh-CN",
+      "phase": "brief_pending",
+      "generation": 1,
+      "headRevision": {
+        "id": "revision-b1", "ordinal": 1, "parentRevisionId": null,
+        "contentDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "productionDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "sourceIds": [], "confirmedAt": null, "createdAt": "2026-11-08T00:30:00.000Z"
+      },
+      "confirmedRevision": null,
+      "brief": {
+        "topic": "Follow-up", "objective": "", "audience": "", "coreArgument": "", "angle": "",
+        "platforms": ["xiaohongshu"], "language": "zh-CN", "creationPreset": null
+      },
+      "productionSelection": null,
+      "sources": [], "files": [],
+      "execution": { "activeTaskId": null, "tasks": [], "historyHref": "/workspaces/workspace-1/contents/content-b/tasks" },
+      "approval": { "overall": "not_ready", "subjects": [] },
+      "channelPosts": [], "blockers": [],
+      "nextActions": [{ "id": "confirm_brief", "label": "Confirm brief", "href": "/contents/content-b/messages", "enabled": true }],
+      "createdAt": "2026-11-08T00:30:00.000Z", "updatedAt": "2026-11-08T00:30:00.000Z"
+    }
+  ],
+  "compatibility": { "mode": "native", "sourceEntityType": "Project", "sourceEntityIds": ["project-1", "content-a", "content-b"], "warnings": [] },
+  "generation": 3,
+  "viewDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "generatedAt": "2026-11-08T03:00:00.000Z",
+  "links": {
+    "self": "/workspaces/workspace-1/projects/project-1/workspace",
+    "messages": "/workspaces/workspace-1/projects/project-1/messages",
+    "taskHistory": "/workspaces/workspace-1/projects/project-1/tasks",
+    "fileHistory": "/workspaces/workspace-1/projects/project-1/files",
+    "publicationHistory": "/workspaces/workspace-1/projects/project-1/publications",
+    "metrics": "/workspaces/workspace-1/projects/project-1/metrics"
+  }
+}

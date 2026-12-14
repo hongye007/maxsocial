@@ -1,0 +1,35 @@
+{
+  "id": "editorial-25d",
+  "version": "4.0.0",
+  "name": "2.5D 编辑部证据流",
+  "description": "对标顶级科技纪录片编辑风：暖纸纹理底配 2.5D 透视倾斜证据卡、动态荧光笔划重点、钴蓝中文批注与黑白金句插卡，无框克制字幕，适合深度拆解、AI 工具评测与行业分析。",
+  "category": "深度拆解与科技",
+  "backdrop": "grain",
+  "motion": "editorial",
+  "surface": "editorial-paper",
+  "layout": "feature",
+  "artDirection": "Editorial documentary desk on warm textured paper (#F4EFE6), tilted printed articles and subtle archival grain, crisp cobalt-blue accent ink and warm daylight shadows, authoritative magazine feel, no text",
+  "color": {
+    "ground": "#F4EFE6",
+    "paper": "#FFFDF8",
+    "ink": "#161614",
+    "muted": "#5F5B53",
+    "line": "#DCD5C8",
+    "accent": "#1D5BD6",
+    "accentSoft": "#E3ECFF",
+    "onAccent": "#FFFFFF",
+    "caption": "#F4EFE6",
+    "captionInk": "#161614"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": { "card": 14, "small": 8 },
+  "shadow": {
+    "card": "0 18px 44px #16161414",
+    "floating": "0 26px 64px #16161420",
+    "caption": "none"
+  },
+  "pace": { "enterSeconds": 0.28, "holdSeconds": 1.0 }
+}

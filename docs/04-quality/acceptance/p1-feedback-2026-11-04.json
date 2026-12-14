@@ -1,0 +1,1648 @@
+{
+  "startedAt": "2026-11-04T07:10:56.591Z",
+  "status": "passed",
+  "externalPublication": false,
+  "evidenceIsSimulated": true,
+  "stages": [
+    {
+      "stage": "metrics-review-proposal-confirmation-lineage",
+      "at": "2026-11-04T07:11:01.156Z",
+      "evidence": {
+        "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+        "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+        "decisionIds": [
+          "cmw1s2kir00g3w59xf2aawpc7",
+          "cmw1s2kir00g2w59xjwj4wvj4"
+        ],
+        "sourceProjectIds": [
+          "cmw1s2ihd004lw59xsopriczj",
+          "cmw1s2irp008zw59xpipsb4ta"
+        ],
+        "excludedPartialProjectId": "cmw1s2j0v00crw59xhto6brye",
+        "metricSnapshotIds": [
+          "cmw1s2ipm007fw59xbnp63wva",
+          "cmw1s2ir4008hw59xhjiwz3e1",
+          "cmw1s2iyu00bew59x7wr68tr6",
+          "cmw1s2j0600c9w59xpr3yx3oa"
+        ],
+        "proposedPlanId": "cmw1s2kva00ggw59x55koa0ae",
+        "newSeriesId": "cmw1s2l7500gnw59x90qxeifb",
+        "newProjectIds": [
+          "cmw1s2l7e00gvw59xncbhxqjx",
+          "cmw1s2l7m00h1w59xq5g3ronk"
+        ],
+        "humanOverrideRetained": true,
+        "staleReviewRejected": true,
+        "immutableAfterLateCorrection": true
+      }
+    },
+    {
+      "stage": "confirmed-series-batch-enqueued",
+      "at": "2026-11-04T07:11:05.599Z",
+      "evidence": {
+        "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+        "seriesId": "cmw1s2l7500gnw59x90qxeifb",
+        "planId": "cmw1s2kva00ggw59x55koa0ae",
+        "batchId": "cmw1s2m0600icw59xei0u0apy",
+        "defaultId": "cmw1s2idk0041w59xn29880kv",
+        "defaultRevision": 2,
+        "projectId": "cmw1s2l7e00gvw59xncbhxqjx",
+        "secondProjectId": "cmw1s2l7m00h1w59xq5g3ronk",
+        "taskId": "cmw1s2m0c00iew59xnwcu6bc6",
+        "secondTaskId": "cmw1s2m0l00ikw59x394qehym",
+        "atomicInvalidBatchRejected": true,
+        "offlineQueuePersisted": true
+      }
+    },
+    {
+      "stage": "work-production-started",
+      "at": "2026-11-04T07:11:05.599Z",
+      "evidence": {
+        "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+        "topicId": "cmw1s2l7c00gtw59xxiaiv72z",
+        "projectId": "cmw1s2l7e00gvw59xncbhxqjx",
+        "taskId": "cmw1s2m0c00iew59xnwcu6bc6",
+        "recipe": {
+          "id": "github-trending-video",
+          "fps": 30,
+          "name": "GitHub Trending V2",
+          "skill": "kvs-videocontent-maker/video",
+          "width": 1440,
+          "height": 1920,
+          "version": "1.0.0",
+          "taskKind": "render",
+          "providerId": "hyperframes",
+          "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+          "requiredRoles": [
+            "preview",
+            "final_video"
+          ],
+          "automaticRetry": false,
+          "requiredInputs": [
+            "preparedProjectDirectory"
+          ],
+          "timeoutSeconds": 1800,
+          "templateVersion": "v2",
+          "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+          "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/episodes/episode-a"
+        }
+      }
+    },
+    {
+      "stage": "real-render-disconnect-checkpoint-recovery",
+      "at": "2026-11-04T07:15:27.326Z",
+      "evidence": {
+        "originalTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+        "originalRunId": "cmw1s2oub00j0w59xj1th0p0l",
+        "retryTaskId": "cmw1s57pm00jmw59x234u17ur",
+        "retryRunId": "cmw1s8a5e00l7w59x9hgddq4y",
+        "executionCount": 2,
+        "artifactCount": 5,
+        "retainedOriginalArtifactId": "cmw1s55zu00jew59xcrd8rxll",
+        "recoveredPreviewSourceArtifactId": "cmw1s55zu00jew59xcrd8rxll",
+        "leaseClockAdvancedForTest": true
+      }
+    },
+    {
+      "stage": "artifact-review-package",
+      "at": "2026-11-04T07:15:33.034Z",
+      "evidence": {
+        "assetId": "cmw1s8akh00lpw59xmcnvw0dq",
+        "previewId": "cmw1s8akh00low59x4tpazqak",
+        "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+        "retryTaskId": "cmw1s57pm00jmw59x234u17ur",
+        "packageId": "cmw1s8ca600mrw59xhklgmzul",
+        "sha256": "fab2964abcccabd88621aa92511f01fe6b315e34d217a1b3d7276759ed862be4",
+        "bytes": 34680453,
+        "output": "/tmp/maxsocial-p1-approved-1793776256396.mp4",
+        "manifest": [
+          {
+            "id": "cmw1s8akg00lmw59xmlxdb83a",
+            "role": "sources",
+            "reviewStatus": "pending",
+            "production": {
+              "role": "sources",
+              "dryRun": false,
+              "sha256": "063b584453269a2e4922a8c6b019ff2d6052293f9f644950401cfd0f35501f5b",
+              "recipeId": "github-trending-video",
+              "recipeVersion": "1.0.0"
+            },
+            "lineage": {
+              "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+              "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceArtifactId": null
+            }
+          },
+          {
+            "id": "cmw1s8akg00lnw59x3kogi5bi",
+            "role": "qa_report",
+            "reviewStatus": "pending",
+            "production": {
+              "role": "qa_report",
+              "dryRun": false,
+              "sha256": "36b1e82a88fffc2405070296c1d6d47bef0c54b0cdb7bfd46f5da916ca87a159",
+              "recipeId": "github-trending-video",
+              "recipeVersion": "1.0.0"
+            },
+            "lineage": {
+              "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+              "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceArtifactId": null
+            }
+          },
+          {
+            "id": "cmw1s8akh00low59x4tpazqak",
+            "role": "preview",
+            "reviewStatus": "pending",
+            "production": {
+              "role": "preview",
+              "width": 480,
+              "dryRun": false,
+              "height": 640,
+              "sha256": "a93c6983622761679b75140a657fe8c548d07545b5deb3f6d9378f9feb54cfb0",
+              "duration": 83.966667,
+              "recipeId": "github-trending-video",
+              "recipeVersion": "1.0.0"
+            },
+            "lineage": {
+              "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+              "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceArtifactId": "cmw1s55zu00jew59xcrd8rxll"
+            }
+          },
+          {
+            "id": "cmw1s8akh00lpw59xmcnvw0dq",
+            "role": "final_video",
+            "reviewStatus": "approved",
+            "production": {
+              "role": "final_video",
+              "width": 1440,
+              "dryRun": false,
+              "height": 1920,
+              "sha256": "fab2964abcccabd88621aa92511f01fe6b315e34d217a1b3d7276759ed862be4",
+              "duration": 83.966667,
+              "recipeId": "github-trending-video",
+              "recipeVersion": "1.0.0"
+            },
+            "lineage": {
+              "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+              "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceArtifactId": null
+            }
+          },
+          {
+            "id": "cmw1s8akh00lqw59xciagbj0t",
+            "role": "script",
+            "reviewStatus": "pending",
+            "production": {
+              "role": "script",
+              "dryRun": false,
+              "sha256": "cb0214367ce564641b2d1d28a4b1bda8c204033448c588c6017ad83ee0db80fa",
+              "recipeId": "github-trending-video",
+              "recipeVersion": "1.0.0"
+            },
+            "lineage": {
+              "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+              "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+              "sourceArtifactId": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "partial-success-remains-incomplete",
+      "at": "2026-11-04T07:15:38.400Z",
+      "evidence": {
+        "youtubeJobId": "cmw1s8frh00mxw59xk5hdoaj0",
+        "releaseComplete": false,
+        "inventoryPublished": 2
+      }
+    },
+    {
+      "stage": "two-platform-handoff-persisted",
+      "at": "2026-11-04T07:15:42.461Z",
+      "evidence": {
+        "packageId": "cmw1s8ca600mrw59xhklgmzul",
+        "targetJobs": [
+          {
+            "platform": "youtube",
+            "jobId": "cmw1s8frh00mxw59xk5hdoaj0",
+            "status": "published",
+            "releaseUrl": "https://evidence.invalid/simulated/youtube"
+          },
+          {
+            "platform": "tiktok",
+            "jobId": "cmw1s8frq00n1w59xukfipte3",
+            "status": "published",
+            "releaseUrl": "https://evidence.invalid/simulated/tiktok"
+          }
+        ],
+        "complete": true,
+        "inventoryPublished": 3,
+        "stageChecklist": [
+          {
+            "key": "brief",
+            "label": "Brief confirmed",
+            "completed": true,
+            "detail": "Work brief is available.",
+            "status": "done"
+          },
+          {
+            "key": "script",
+            "label": "Script or variants ready",
+            "completed": true,
+            "detail": "2 variants are attached.",
+            "status": "done"
+          },
+          {
+            "key": "assets",
+            "label": "Assets prepared",
+            "completed": true,
+            "detail": "5 assets are attached.",
+            "status": "done"
+          },
+          {
+            "key": "preview",
+            "label": "Preview available",
+            "completed": true,
+            "detail": "An uploaded preview is available.",
+            "status": "done"
+          },
+          {
+            "key": "final",
+            "label": "Final media ready",
+            "completed": true,
+            "detail": "Final media has been explicitly approved.",
+            "status": "done"
+          },
+          {
+            "key": "package",
+            "label": "Publish package ready",
+            "completed": true,
+            "detail": "A ready publish package exists.",
+            "status": "done"
+          },
+          {
+            "key": "release",
+            "label": "Release completed",
+            "completed": true,
+            "detail": "All non-cancelled publish jobs in the current package have published.",
+            "status": "done"
+          }
+        ],
+        "auditActions": [
+          "publish_handoff.recorded",
+          "publish_handoff.prepared",
+          "publish_package.created",
+          "asset.reviewed",
+          "agent_task.completed",
+          "asset.imported_from_runtime",
+          "agent_task.retry_created",
+          "agent_task.lease_expired",
+          "agent_runtime.registered",
+          "production_default.saved",
+          "production_batch.enqueued",
+          "content_project.media_task_created",
+          "agent_runtime.disabled",
+          "content_variant.approved",
+          "content_variant.review_requested",
+          "content_variants.generated",
+          "content_plan.confirmed",
+          "content_project.created_from_plan",
+          "content_series.created_from_feedback",
+          "feedback_proposal.created",
+          "publish_metrics.snapshot_created",
+          "feedback_review.saved"
+        ],
+        "notifications": 82,
+        "attemptedExternalPosts": [],
+        "browserErrors": []
+      }
+    },
+    {
+      "stage": "entire-batch-complete-after-all-reviews-and-handoffs",
+      "at": "2026-11-04T07:15:45.760Z",
+      "evidence": {
+        "batchId": "cmw1s2m0600icw59xei0u0apy",
+        "projectIds": [
+          "cmw1s2l7e00gvw59xncbhxqjx",
+          "cmw1s2l7m00h1w59xq5g3ronk"
+        ],
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 0,
+          "publish_ready": 0,
+          "completed": 2
+        },
+        "executionCount": 2,
+        "secondFinalAssetId": "cmw1s89vo00klw59xw1kw0juu",
+        "secondPackageId": "cmw1s8mfi00oxw59xmm60goco",
+        "bothTargetsRequiredForBothWorks": true
+      }
+    },
+    {
+      "stage": "source-to-queue-to-produced-assets-preserved",
+      "at": "2026-11-04T07:15:45.769Z",
+      "evidence": {
+        "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+        "generatedProjectIds": [
+          "cmw1s2l7e00gvw59xncbhxqjx",
+          "cmw1s2l7m00h1w59xq5g3ronk"
+        ],
+        "batchId": "cmw1s2m0600icw59xei0u0apy",
+        "producedAssetIds": [
+          "cmw1s8akh00lpw59xmcnvw0dq",
+          "cmw1s89vn00kiw59xzi5exhwa",
+          "cmw1s89vo00kjw59xcg1kqgwt",
+          "cmw1s89vo00kkw59xqigwn6t9",
+          "cmw1s89vo00kmw59xyzktqri4",
+          "cmw1s8akg00lmw59xmlxdb83a",
+          "cmw1s8akg00lnw59x3kogi5bi",
+          "cmw1s8akh00low59x4tpazqak",
+          "cmw1s8akh00lqw59xciagbj0t",
+          "cmw1s89vo00klw59xw1kw0juu"
+        ],
+        "taskIds": [
+          "cmw1s2m0c00iew59xnwcu6bc6",
+          "cmw1s2m0l00ikw59x394qehym",
+          "cmw1s57pm00jmw59x234u17ur"
+        ],
+        "actualRenderCount": 2,
+        "simulatedNewPlatformJobCount": 4
+      }
+    }
+  ],
+  "screenshots": [
+    "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/00-feedback-proposal-before-confirmation.png",
+    "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/01-interrupted.png",
+    "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/02-approved-recovered-final.png",
+    "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/03-partial-failure.png",
+    "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/04-complete-simulated-handoff.png",
+    "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/05-batch-complete.png"
+  ],
+  "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro",
+  "finishedAt": "2026-11-04T07:15:45.769Z",
+  "uiAcceptance": {
+    "status": "passed",
+    "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+    "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+    "metricId": "cmw1s8wni00pzw59x5uud7ulu",
+    "originalReviewId": "cmw1s2kir00g0w59xq8ynshr2",
+    "revisionReviewId": "cmw1s8wru00q6w59xhm2s7bb5",
+    "parentReviewPreserved": true,
+    "oldEvidenceUnchanged": true,
+    "formSurvivedDisconnect": true,
+    "sourceLinkVerified": true,
+    "projectCountUnchanged": 5,
+    "externalPublication": false,
+    "screenshot": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/06-metrics-ui-and-review-revision.png"
+  },
+  "persistedReview": {
+    "id": "cmw1s2kir00g0w59xq8ynshr2",
+    "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+    "requestKey": "0dbf0731-81aa-4c87-b2bc-5f6943107937",
+    "requestDigest": "bffd12d9b446342e918725c3b8af4c1b5c8af655d309867e6ac5b9dd0e6a85cd",
+    "parentReviewId": null,
+    "windowStart": "2026-10-28T16:00:00.000Z",
+    "windowEnd": "2026-11-04T15:59:59.999Z",
+    "capturedAt": "2026-11-04T07:11:00.182Z",
+    "policyVersion": "publish-feedback/1.0.0",
+    "note": "SIMULATED observations from historical media. Propose one series and one controlled follow-up; never publicly post.",
+    "createdById": "cmw1s2hxc002sw59xamj6lcxr",
+    "createdAt": "2026-11-04T07:11:00.196Z",
+    "decisions": [
+      {
+        "id": "cmw1s2kir00g3w59xf2aawpc7",
+        "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+        "projectId": "cmw1s2ihd004lw59xsopriczj",
+        "recommendedAction": "amplify",
+        "action": "amplify",
+        "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+        "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+        "evidence": {
+          "jobs": [
+            {
+              "id": "cmw1s2io6006jw59xxv35o647",
+              "metric": {
+                "id": "cmw1s2ipm007fw59xbnp63wva",
+                "note": "SIMULATED observation, not independently verified platform analytics.",
+                "saves": 0,
+                "clicks": 0,
+                "shares": 0,
+                "source": "simulated_historical_manual",
+                "comments": 0,
+                "recordedAt": "2026-11-04T07:10:57.851Z",
+                "snapshotAt": "2026-11-04T07:09:57.828Z",
+                "engagements": 100,
+                "impressions": 1000
+              },
+              "status": "published",
+              "platform": "youtube",
+              "channelId": "cmw1s2igb0045w59xh7fm47v0",
+              "externalId": null,
+              "releaseUrl": "https://evidence.invalid/feedback-source/cmw1s2ihd004lw59xsopriczj/youtube",
+              "accountName": "youtube FEEDBACK SIMULATION ONLY",
+              "evidenceSource": "operator_reported"
+            },
+            {
+              "id": "cmw1s2io9006nw59x3o4a7myz",
+              "metric": {
+                "id": "cmw1s2ir4008hw59xhjiwz3e1",
+                "note": "SIMULATED observation, not independently verified platform analytics.",
+                "saves": 0,
+                "clicks": 0,
+                "shares": 0,
+                "source": "simulated_historical_manual",
+                "comments": 0,
+                "recordedAt": "2026-11-04T07:10:57.905Z",
+                "snapshotAt": "2026-11-04T07:09:57.884Z",
+                "engagements": 100,
+                "impressions": 1000
+              },
+              "status": "published",
+              "platform": "tiktok",
+              "channelId": "cmw1s2igp0049w59xuut4c3fw",
+              "externalId": null,
+              "releaseUrl": "https://evidence.invalid/feedback-source/cmw1s2ihd004lw59xsopriczj/tiktok",
+              "accountName": "tiktok FEEDBACK SIMULATION ONLY",
+              "evidenceSource": "operator_reported"
+            }
+          ],
+          "brief": "Historical published-source fixture; media reused, no public post.",
+          "title": "High signal historical source",
+          "action": "amplify",
+          "reason": "strong_directional_signal",
+          "totals": {
+            "saves": 0,
+            "clicks": 0,
+            "shares": 0,
+            "comments": 0,
+            "engagements": 200,
+            "impressions": 2000
+          },
+          "sourceUrl": null,
+          "windowEnd": "2026-11-04T15:59:59.999Z",
+          "sourceGoal": "trust",
+          "sourceNote": null,
+          "windowStart": "2026-10-28T16:00:00.000Z",
+          "measuredJobs": 2,
+          "requiredJobs": 2,
+          "policyVersion": "publish-feedback/1.0.0",
+          "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+          "engagementRate": 0.1,
+          "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+          "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+          "targetPlatforms": [
+            "youtube",
+            "tiktok"
+          ],
+          "publishPackageId": "cmw1s2inr006dw59x1qmywzkt",
+          "sourceSeriesName": "Historical feedback source series",
+          "metricSnapshotIds": [
+            "cmw1s2ipm007fw59xbnp63wva",
+            "cmw1s2ir4008hw59xhjiwz3e1"
+          ],
+          "productionDefaults": {
+            "recipeId": "github-trending-video",
+            "recipeVersion": "1.0.0",
+            "sourceDefaultId": "cmw1s2idk0041w59xn29880kv",
+            "targetPlatforms": [
+              "youtube",
+              "tiktok"
+            ],
+            "sourceDefaultRevision": 1
+          },
+          "sourceSeriesStatus": "active",
+          "sourceFeedbackDecisionId": null
+        }
+      },
+      {
+        "id": "cmw1s2kir00g2w59xjwj4wvj4",
+        "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+        "projectId": "cmw1s2irp008zw59xpipsb4ta",
+        "recommendedAction": "test",
+        "action": "stabilize",
+        "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+        "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+        "evidence": {
+          "jobs": [
+            {
+              "id": "cmw1s2ixo00apw59x1hr53ifa",
+              "metric": {
+                "id": "cmw1s2iyu00bew59x7wr68tr6",
+                "note": "SIMULATED observation, not independently verified platform analytics.",
+                "saves": 0,
+                "clicks": 0,
+                "shares": 0,
+                "source": "simulated_historical_manual",
+                "comments": 0,
+                "recordedAt": "2026-11-04T07:10:58.183Z",
+                "snapshotAt": "2026-11-04T07:09:58.168Z",
+                "engagements": 10,
+                "impressions": 1000
+              },
+              "status": "published",
+              "platform": "youtube",
+              "channelId": "cmw1s2igb0045w59xh7fm47v0",
+              "externalId": null,
+              "releaseUrl": "https://evidence.invalid/feedback-source/cmw1s2irp008zw59xpipsb4ta/youtube",
+              "accountName": "youtube FEEDBACK SIMULATION ONLY",
+              "evidenceSource": "operator_reported"
+            },
+            {
+              "id": "cmw1s2ixr00atw59xx12nlxmd",
+              "metric": {
+                "id": "cmw1s2j0600c9w59xpr3yx3oa",
+                "note": "SIMULATED observation, not independently verified platform analytics.",
+                "saves": 0,
+                "clicks": 0,
+                "shares": 0,
+                "source": "simulated_historical_manual",
+                "comments": 0,
+                "recordedAt": "2026-11-04T07:10:58.231Z",
+                "snapshotAt": "2026-11-04T07:09:58.218Z",
+                "engagements": 10,
+                "impressions": 1000
+              },
+              "status": "published",
+              "platform": "tiktok",
+              "channelId": "cmw1s2igp0049w59xuut4c3fw",
+              "externalId": null,
+              "releaseUrl": "https://evidence.invalid/feedback-source/cmw1s2irp008zw59xpipsb4ta/tiktok",
+              "accountName": "tiktok FEEDBACK SIMULATION ONLY",
+              "evidenceSource": "operator_reported"
+            }
+          ],
+          "brief": "Historical published-source fixture; media reused, no public post.",
+          "title": "Low signal historical source",
+          "action": "test",
+          "reason": "test_one_variable",
+          "totals": {
+            "saves": 0,
+            "clicks": 0,
+            "shares": 0,
+            "comments": 0,
+            "engagements": 20,
+            "impressions": 2000
+          },
+          "sourceUrl": null,
+          "windowEnd": "2026-11-04T15:59:59.999Z",
+          "sourceGoal": "trust",
+          "sourceNote": null,
+          "windowStart": "2026-10-28T16:00:00.000Z",
+          "measuredJobs": 2,
+          "requiredJobs": 2,
+          "policyVersion": "publish-feedback/1.0.0",
+          "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+          "engagementRate": 0.01,
+          "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+          "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+          "targetPlatforms": [
+            "youtube",
+            "tiktok"
+          ],
+          "publishPackageId": "cmw1s2ixb00ajw59x31m28pdy",
+          "sourceSeriesName": "Historical feedback source series",
+          "metricSnapshotIds": [
+            "cmw1s2iyu00bew59x7wr68tr6",
+            "cmw1s2j0600c9w59xpr3yx3oa"
+          ],
+          "productionDefaults": {
+            "recipeId": "github-trending-video",
+            "recipeVersion": "1.0.0",
+            "sourceDefaultId": "cmw1s2idk0041w59xn29880kv",
+            "targetPlatforms": [
+              "youtube",
+              "tiktok"
+            ],
+            "sourceDefaultRevision": 1
+          },
+          "sourceSeriesStatus": "active",
+          "sourceFeedbackDecisionId": null
+        }
+      }
+    ]
+  },
+  "persistedRevision": {
+    "id": "cmw1s8wru00q6w59xhm2s7bb5",
+    "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+    "requestKey": "07e501be-e5a0-4f36-aa14-7b81db94a2f5",
+    "requestDigest": "7087667ade79b86cc2735084cbb8d0c15f0dd73b99ba4cc1b6437eab93488cc7",
+    "parentReviewId": "cmw1s2kir00g0w59xq8ynshr2",
+    "windowStart": "2026-10-28T16:00:00.000Z",
+    "windowEnd": "2026-11-04T15:59:59.999Z",
+    "capturedAt": "2026-11-04T07:15:55.999Z",
+    "policyVersion": "publish-feedback/1.0.0",
+    "note": "New simulated observation recorded through the product UI; preserve the earlier decision as history.",
+    "createdById": "cmw1s2hxc002sw59xamj6lcxr",
+    "createdAt": "2026-11-04T07:15:56.010Z",
+    "decisions": [
+      {
+        "id": "cmw1s8wru00q8w59xb190yhqp",
+        "reviewId": "cmw1s8wru00q6w59xhm2s7bb5",
+        "projectId": "cmw1s2ihd004lw59xsopriczj",
+        "recommendedAction": "stabilize",
+        "action": "test",
+        "rationale": "New UI observation: test one variable rather than rewrite the previous amplification decision.",
+        "evidenceDigest": "35980a2f751dcac89a154ea3758c0e9a82f5603f76d59915f16a00673b0f9ac1",
+        "evidence": {
+          "jobs": [
+            {
+              "id": "cmw1s2io6006jw59xxv35o647",
+              "metric": {
+                "id": "cmw1s8wni00pzw59x5uud7ulu",
+                "note": "SIMULATED browser metric entry; no platform analytics request or public post.",
+                "saves": 0,
+                "clicks": 0,
+                "shares": 0,
+                "source": "manual_feedback",
+                "comments": 0,
+                "recordedAt": "2026-11-04T07:15:55.854Z",
+                "snapshotAt": "2026-11-04T07:15:55.853Z",
+                "engagements": 30,
+                "impressions": 2000
+              },
+              "status": "published",
+              "platform": "youtube",
+              "channelId": "cmw1s2igb0045w59xh7fm47v0",
+              "externalId": null,
+              "releaseUrl": "https://evidence.invalid/feedback-source/cmw1s2ihd004lw59xsopriczj/youtube",
+              "accountName": "youtube FEEDBACK SIMULATION ONLY",
+              "evidenceSource": "operator_reported"
+            },
+            {
+              "id": "cmw1s2io9006nw59x3o4a7myz",
+              "metric": {
+                "id": "cmw1s2ir4008hw59xhjiwz3e1",
+                "note": "SIMULATED observation, not independently verified platform analytics.",
+                "saves": 0,
+                "clicks": 0,
+                "shares": 0,
+                "source": "simulated_historical_manual",
+                "comments": 0,
+                "recordedAt": "2026-11-04T07:10:57.905Z",
+                "snapshotAt": "2026-11-04T07:09:57.884Z",
+                "engagements": 100,
+                "impressions": 1000
+              },
+              "status": "published",
+              "platform": "tiktok",
+              "channelId": "cmw1s2igp0049w59xuut4c3fw",
+              "externalId": null,
+              "releaseUrl": "https://evidence.invalid/feedback-source/cmw1s2ihd004lw59xsopriczj/tiktok",
+              "accountName": "tiktok FEEDBACK SIMULATION ONLY",
+              "evidenceSource": "operator_reported"
+            }
+          ],
+          "brief": "Historical published-source fixture; media reused, no public post.",
+          "title": "High signal historical source",
+          "action": "stabilize",
+          "reason": "repeat_with_control",
+          "totals": {
+            "saves": 0,
+            "clicks": 0,
+            "shares": 0,
+            "comments": 0,
+            "engagements": 130,
+            "impressions": 3000
+          },
+          "sourceUrl": null,
+          "windowEnd": "2026-11-04T15:59:59.999Z",
+          "sourceGoal": "trust",
+          "sourceNote": null,
+          "windowStart": "2026-10-28T16:00:00.000Z",
+          "measuredJobs": 2,
+          "requiredJobs": 2,
+          "policyVersion": "publish-feedback/1.0.0",
+          "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+          "engagementRate": 0.0433,
+          "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+          "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+          "targetPlatforms": [
+            "youtube",
+            "tiktok"
+          ],
+          "publishPackageId": "cmw1s2inr006dw59x1qmywzkt",
+          "sourceSeriesName": "Historical feedback source series",
+          "metricSnapshotIds": [
+            "cmw1s2ir4008hw59xhjiwz3e1",
+            "cmw1s8wni00pzw59x5uud7ulu"
+          ],
+          "productionDefaults": {
+            "recipeId": "github-trending-video",
+            "recipeVersion": "1.0.0",
+            "sourceDefaultId": "cmw1s2idk0041w59xn29880kv",
+            "targetPlatforms": [
+              "youtube"
+            ],
+            "sourceDefaultRevision": 3
+          },
+          "sourceSeriesStatus": "active",
+          "sourceFeedbackDecisionId": null
+        }
+      }
+    ]
+  },
+  "proposalLineage": {
+    "planId": "cmw1s2kva00ggw59x55koa0ae",
+    "feedbackReviewId": "cmw1s2kir00g0w59xq8ynshr2",
+    "source": {
+      "provider": "feedback_review",
+      "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+      "decisionIds": [
+        "cmw1s2kir00g3w59xf2aawpc7",
+        "cmw1s2kir00g2w59xjwj4wvj4"
+      ],
+      "policyVersion": "publish-feedback/1.0.0"
+    },
+    "items": [
+      {
+        "id": "cmw1s2kva00giw59x4b6rvfzn",
+        "projectId": "cmw1s2l7e00gvw59xncbhxqjx",
+        "seriesId": "cmw1s2l7500gnw59x90qxeifb",
+        "feedbackDecisionId": "cmw1s2kir00g3w59xf2aawpc7",
+        "metadata": {
+          "source": "feedback",
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "proposalKind": "series"
+        }
+      },
+      {
+        "id": "cmw1s2kva00gjw59xf28d7e4c",
+        "projectId": "cmw1s2l7m00h1w59xq5g3ronk",
+        "seriesId": "cmw1s2ida003xw59x7yrlsi3q",
+        "feedbackDecisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+        "metadata": {
+          "source": "feedback",
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "proposalKind": "topic"
+        }
+      }
+    ]
+  },
+  "newSeriesLineage": {
+    "id": "cmw1s2l7500gnw59x90qxeifb",
+    "feedbackDecisionId": "cmw1s2kir00g3w59xf2aawpc7",
+    "default": {
+      "id": "cmw1s2l7700gpw59x643h1wo7",
+      "workspaceId": "cmw1s2hxh002uw59x81g4wlic",
+      "scopeKey": "series:cmw1s2l7500gnw59x90qxeifb",
+      "seriesId": "cmw1s2l7500gnw59x90qxeifb",
+      "revision": 2,
+      "recipeId": "github-trending-video",
+      "recipeVersion": "1.0.0",
+      "targetPlatforms": [
+        "youtube",
+        "tiktok"
+      ],
+      "createdAt": "2026-11-04T07:11:01.076Z",
+      "updatedAt": "2026-11-04T07:11:01.780Z"
+    }
+  },
+  "persistedWorkLedger": [
+    {
+      "projectId": "cmw1s2l7e00gvw59xncbhxqjx",
+      "topicId": "cmw1s2l7c00gtw59xxiaiv72z",
+      "seriesId": "cmw1s2l7500gnw59x90qxeifb",
+      "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+      "stageFeedback": {
+        "action": "amplify",
+        "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+        "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+        "sourceUrl": null,
+        "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+        "policyVersion": "publish-feedback/1.0.0",
+        "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+        "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+        "proposedSeries": {
+          "name": "复盘确认的新系列",
+          "defaultGoal": "trust",
+          "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+        },
+        "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+        "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+        "metricSnapshotIds": [
+          "cmw1s2ipm007fw59xbnp63wva",
+          "cmw1s2ir4008hw59xhjiwz3e1"
+        ],
+        "recommendedAction": "amplify"
+      },
+      "batchItems": [
+        {
+          "id": "cmw1s2m0e00igw59xtmam1aoa",
+          "batchId": "cmw1s2m0600icw59xei0u0apy",
+          "projectId": "cmw1s2l7e00gvw59xncbhxqjx",
+          "taskId": "cmw1s2m0c00iew59xnwcu6bc6",
+          "position": 0,
+          "inputSnapshot": {
+            "brief": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。",
+            "stage": "preview",
+            "recipe": {
+              "id": "github-trending-video",
+              "fps": 30,
+              "name": "GitHub Trending V2",
+              "skill": "kvs-videocontent-maker/video",
+              "width": 1440,
+              "height": 1920,
+              "version": "1.0.0",
+              "taskKind": "render",
+              "providerId": "hyperframes",
+              "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+              "requiredRoles": [
+                "preview",
+                "final_video"
+              ],
+              "automaticRetry": false,
+              "requiredInputs": [
+                "preparedProjectDirectory"
+              ],
+              "timeoutSeconds": 1800,
+              "templateVersion": "v2",
+              "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+              "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/episodes/episode-a"
+            },
+            "script": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。",
+            "source": "content-project-media-task",
+            "agentId": null,
+            "feedback": {
+              "action": "amplify",
+              "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+              "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+              "sourceUrl": null,
+              "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+              "policyVersion": "publish-feedback/1.0.0",
+              "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+              "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+              "proposedSeries": {
+                "name": "复盘确认的新系列",
+                "defaultGoal": "trust",
+                "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+              },
+              "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+              "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+              "metricSnapshotIds": [
+                "cmw1s2ipm007fw59xbnp63wva",
+                "cmw1s2ir4008hw59xhjiwz3e1"
+              ],
+              "recommendedAction": "amplify"
+            },
+            "settings": {},
+            "projectId": "cmw1s2l7e00gvw59xncbhxqjx",
+            "topicTitle": "反馈延展制作 A",
+            "projectTitle": "反馈延展制作 A",
+            "requestDigest": "db2bb08e30711c2fe19a1f222015201754b096c9e54fbe2cfb4fdc37ae4b87a2",
+            "expectedOutput": "video",
+            "batchProduction": {
+              "recipe": {
+                "id": "github-trending-video",
+                "fps": 30,
+                "name": "GitHub Trending V2",
+                "skill": "kvs-videocontent-maker/video",
+                "width": 1440,
+                "height": 1920,
+                "version": "1.0.0",
+                "taskKind": "render",
+                "providerId": "hyperframes",
+                "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                "requiredRoles": [
+                  "preview",
+                  "final_video"
+                ],
+                "automaticRetry": false,
+                "requiredInputs": [
+                  "preparedProjectDirectory"
+                ],
+                "timeoutSeconds": 1800,
+                "templateVersion": "v2",
+                "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+              },
+              "batchId": "cmw1s2m0600icw59xei0u0apy",
+              "position": 0,
+              "revision": 2,
+              "defaultId": "cmw1s2idk0041w59xn29880kv",
+              "targetPlatforms": [
+                "youtube",
+                "tiktok"
+              ]
+            },
+            "preferredProviderId": "hyperframes"
+          }
+        }
+      ],
+      "tasks": [
+        {
+          "id": "cmw1s2m0c00iew59xnwcu6bc6",
+          "status": "interrupted",
+          "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+          "retryOfTaskId": null,
+          "attempt": 1,
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "runIds": [
+            "cmw1s2oub00j0w59xj1th0p0l"
+          ],
+          "artifactIds": [
+            "cmw1s55zu00jew59xcrd8rxll"
+          ]
+        },
+        {
+          "id": "cmw1s57pm00jmw59x234u17ur",
+          "status": "completed",
+          "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+          "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+          "attempt": 2,
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "runIds": [
+            "cmw1s8a5e00l7w59x9hgddq4y"
+          ],
+          "artifactIds": [
+            "cmw1s8ahy00ljw59x9yu4otl6",
+            "cmw1s8aj000llw59xum8k2bx9",
+            "cmw1s8a7j00ldw59xwxtvtpxx",
+            "cmw1s8ab900lfw59x7ar3faav",
+            "cmw1s8ah100lhw59xnqjuckr8"
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "id": "cmw1s8akh00lpw59xmcnvw0dq",
+          "role": "final_video",
+          "reviewStatus": "approved",
+          "taskId": "cmw1s57pm00jmw59x234u17ur",
+          "artifactId": "cmw1s8ab900lfw59x7ar3faav",
+          "sha256": "fab2964abcccabd88621aa92511f01fe6b315e34d217a1b3d7276759ed862be4",
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+            "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s8akg00lmw59xmlxdb83a",
+          "role": "sources",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s57pm00jmw59x234u17ur",
+          "artifactId": "cmw1s8ahy00ljw59x9yu4otl6",
+          "sha256": "063b584453269a2e4922a8c6b019ff2d6052293f9f644950401cfd0f35501f5b",
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+            "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s8akg00lnw59x3kogi5bi",
+          "role": "qa_report",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s57pm00jmw59x234u17ur",
+          "artifactId": "cmw1s8aj000llw59xum8k2bx9",
+          "sha256": "36b1e82a88fffc2405070296c1d6d47bef0c54b0cdb7bfd46f5da916ca87a159",
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+            "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s8akh00low59x4tpazqak",
+          "role": "preview",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s57pm00jmw59x234u17ur",
+          "artifactId": "cmw1s8a7j00ldw59xwxtvtpxx",
+          "sha256": "a93c6983622761679b75140a657fe8c548d07545b5deb3f6d9378f9feb54cfb0",
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+            "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceArtifactId": "cmw1s55zu00jew59xcrd8rxll"
+          }
+        },
+        {
+          "id": "cmw1s8akh00lqw59xciagbj0t",
+          "role": "script",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s57pm00jmw59x234u17ur",
+          "artifactId": "cmw1s8ah100lhw59xnqjuckr8",
+          "sha256": "cb0214367ce564641b2d1d28a4b1bda8c204033448c588c6017ad83ee0db80fa",
+          "feedback": {
+            "action": "amplify",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "SIMULATED directional signal; validate repeatability with a new episode.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g3w59xf2aawpc7",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2ih5004hw59xzgfcwmc9",
+            "evidenceDigest": "d92db2d4de29bf878cb9f5988b5049534fa78ce673c87c9e2667600e260e03dc",
+            "proposedSeries": {
+              "name": "复盘确认的新系列",
+              "defaultGoal": "trust",
+              "description": "来源作品：High signal historical source。复盘决策：amplify；SIMULATED directional signal; validate repeatability with a new episode.。下一轮：延展高信号主题并验证可重复性。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。"
+            },
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2ihd004lw59xsopriczj",
+            "metricSnapshotIds": [
+              "cmw1s2ipm007fw59xbnp63wva",
+              "cmw1s2ir4008hw59xhjiwz3e1"
+            ],
+            "recommendedAction": "amplify"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceRunId": "cmw1s2oub00j0w59xj1th0p0l",
+            "sourceTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "retryOfTaskId": "cmw1s2m0c00iew59xnwcu6bc6",
+            "sourceArtifactId": null
+          }
+        }
+      ],
+      "packages": [
+        {
+          "id": "cmw1s8aob00mbw59xisdtstq3",
+          "status": "draft",
+          "jobs": []
+        },
+        {
+          "id": "cmw1s8bor00mjw59xg9b2s9vx",
+          "status": "draft",
+          "jobs": []
+        },
+        {
+          "id": "cmw1s8ca600mrw59xhklgmzul",
+          "status": "ready",
+          "jobs": [
+            {
+              "id": "cmw1s8frh00mxw59xk5hdoaj0",
+              "platform": "youtube",
+              "provider": "manual_handoff",
+              "status": "published",
+              "releaseUrl": "https://evidence.invalid/simulated/youtube"
+            },
+            {
+              "id": "cmw1s8frq00n1w59xukfipte3",
+              "platform": "tiktok",
+              "provider": "manual_handoff",
+              "status": "published",
+              "releaseUrl": "https://evidence.invalid/simulated/tiktok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "projectId": "cmw1s2l7m00h1w59xq5g3ronk",
+      "topicId": "cmw1s2l7l00gzw59xx80m9hl3",
+      "seriesId": "cmw1s2ida003xw59x7yrlsi3q",
+      "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+      "stageFeedback": {
+        "action": "stabilize",
+        "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+        "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+        "sourceUrl": null,
+        "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+        "policyVersion": "publish-feedback/1.0.0",
+        "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+        "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+        "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+        "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+        "metricSnapshotIds": [
+          "cmw1s2iyu00bew59x7wr68tr6",
+          "cmw1s2j0600c9w59xpr3yx3oa"
+        ],
+        "recommendedAction": "test"
+      },
+      "batchItems": [
+        {
+          "id": "cmw1s2m0m00imw59xsxrgmbfz",
+          "batchId": "cmw1s2m0600icw59xei0u0apy",
+          "projectId": "cmw1s2l7m00h1w59xq5g3ronk",
+          "taskId": "cmw1s2m0l00ikw59x394qehym",
+          "position": 1,
+          "inputSnapshot": {
+            "brief": "来源作品：Low signal historical source。复盘决策：stabilize；Human override: preserve the useful structure despite low observed rate; test another example.。下一轮：保留结构并复用到相邻案例。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。",
+            "stage": "preview",
+            "recipe": {
+              "id": "github-trending-video",
+              "fps": 30,
+              "name": "GitHub Trending V2",
+              "skill": "kvs-videocontent-maker/video",
+              "width": 1440,
+              "height": 1920,
+              "version": "1.0.0",
+              "taskKind": "render",
+              "providerId": "hyperframes",
+              "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+              "requiredRoles": [
+                "preview",
+                "final_video"
+              ],
+              "automaticRetry": false,
+              "requiredInputs": [
+                "preparedProjectDirectory"
+              ],
+              "timeoutSeconds": 1800,
+              "templateVersion": "v2",
+              "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+              "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-feedback-e2e-BVISro/episodes/episode-b"
+            },
+            "script": "来源作品：Low signal historical source。复盘决策：stabilize；Human override: preserve the useful structure despite low observed rate; test another example.。下一轮：保留结构并复用到相邻案例。保留来源边界，重新核实事实、素材与目标平台；指标为已记录来源的观察信号，不代表因果结论。",
+            "source": "content-project-media-task",
+            "agentId": null,
+            "feedback": {
+              "action": "stabilize",
+              "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+              "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+              "sourceUrl": null,
+              "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+              "policyVersion": "publish-feedback/1.0.0",
+              "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+              "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+              "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+              "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+              "metricSnapshotIds": [
+                "cmw1s2iyu00bew59x7wr68tr6",
+                "cmw1s2j0600c9w59xpr3yx3oa"
+              ],
+              "recommendedAction": "test"
+            },
+            "settings": {},
+            "projectId": "cmw1s2l7m00h1w59xq5g3ronk",
+            "topicTitle": "反馈稳态续作 B",
+            "projectTitle": "反馈稳态续作 B",
+            "requestDigest": "106a54548e34250f5658048b33f9f715690654d5336f026c7b01580e88e967c6",
+            "expectedOutput": "video",
+            "batchProduction": {
+              "recipe": {
+                "id": "github-trending-video",
+                "fps": 30,
+                "name": "GitHub Trending V2",
+                "skill": "kvs-videocontent-maker/video",
+                "width": 1440,
+                "height": 1920,
+                "version": "1.0.0",
+                "taskKind": "render",
+                "providerId": "hyperframes",
+                "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                "requiredRoles": [
+                  "preview",
+                  "final_video"
+                ],
+                "automaticRetry": false,
+                "requiredInputs": [
+                  "preparedProjectDirectory"
+                ],
+                "timeoutSeconds": 1800,
+                "templateVersion": "v2",
+                "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+              },
+              "batchId": "cmw1s2m0600icw59xei0u0apy",
+              "position": 1,
+              "revision": 2,
+              "defaultId": "cmw1s2idk0041w59xn29880kv",
+              "targetPlatforms": [
+                "youtube",
+                "tiktok"
+              ]
+            },
+            "preferredProviderId": "hyperframes"
+          }
+        }
+      ],
+      "tasks": [
+        {
+          "id": "cmw1s2m0l00ikw59x394qehym",
+          "status": "completed",
+          "rootTaskId": "cmw1s2m0l00ikw59x394qehym",
+          "retryOfTaskId": null,
+          "attempt": 1,
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "runIds": [
+            "cmw1s57x300jvw59xx6jkamb8"
+          ],
+          "artifactIds": [
+            "cmw1s89sj00kfw59xon8j83mi",
+            "cmw1s89b700k9w59xwnse23ho",
+            "cmw1s89tk00khw59x3e4aj1zh",
+            "cmw1s89fu00kbw59x8ryvx4jz",
+            "cmw1s89rf00kdw59x5nfevt65"
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "id": "cmw1s89vn00kiw59xzi5exhwa",
+          "role": "sources",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s2m0l00ikw59x394qehym",
+          "artifactId": "cmw1s89sj00kfw59xon8j83mi",
+          "sha256": "063b584453269a2e4922a8c6b019ff2d6052293f9f644950401cfd0f35501f5b",
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "sourceRunId": "cmw1s57x300jvw59xx6jkamb8",
+            "sourceTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "retryOfTaskId": null,
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s89vo00kjw59xcg1kqgwt",
+          "role": "preview",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s2m0l00ikw59x394qehym",
+          "artifactId": "cmw1s89b700k9w59xwnse23ho",
+          "sha256": "44f59fa27ab9366b18f3d44a145bcfe1cd32e6c1536a1c195e589150a26f67aa",
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "sourceRunId": "cmw1s57x300jvw59xx6jkamb8",
+            "sourceTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "retryOfTaskId": null,
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s89vo00kkw59xqigwn6t9",
+          "role": "qa_report",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s2m0l00ikw59x394qehym",
+          "artifactId": "cmw1s89tk00khw59x3e4aj1zh",
+          "sha256": "1cdb3e75fa1d92764468adb6ed39c5d257f006164ebf65f1132c54d617518b93",
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "sourceRunId": "cmw1s57x300jvw59xx6jkamb8",
+            "sourceTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "retryOfTaskId": null,
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s89vo00kmw59xyzktqri4",
+          "role": "script",
+          "reviewStatus": "pending",
+          "taskId": "cmw1s2m0l00ikw59x394qehym",
+          "artifactId": "cmw1s89rf00kdw59x5nfevt65",
+          "sha256": "cb0214367ce564641b2d1d28a4b1bda8c204033448c588c6017ad83ee0db80fa",
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "sourceRunId": "cmw1s57x300jvw59xx6jkamb8",
+            "sourceTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "retryOfTaskId": null,
+            "sourceArtifactId": null
+          }
+        },
+        {
+          "id": "cmw1s89vo00klw59xw1kw0juu",
+          "role": "final_video",
+          "reviewStatus": "approved",
+          "taskId": "cmw1s2m0l00ikw59x394qehym",
+          "artifactId": "cmw1s89fu00kbw59x8ryvx4jz",
+          "sha256": "40d4149766a908a42747b21bc80024a448dc8093e6c6e6bc73dbe3219202d6ee",
+          "feedback": {
+            "action": "stabilize",
+            "reviewId": "cmw1s2kir00g0w59xq8ynshr2",
+            "rationale": "Human override: preserve the useful structure despite low observed rate; test another example.",
+            "sourceUrl": null,
+            "decisionId": "cmw1s2kir00g2w59xjwj4wvj4",
+            "policyVersion": "publish-feedback/1.0.0",
+            "sourceTopicId": "cmw1s2irk008vw59xtjuecjt0",
+            "evidenceDigest": "c5d3c4e93a44a6fb884534f7b906e220690f5c290b4a6855ac636e235f449ba9",
+            "sourceSeriesId": "cmw1s2ida003xw59x7yrlsi3q",
+            "sourceProjectId": "cmw1s2irp008zw59xpipsb4ta",
+            "metricSnapshotIds": [
+              "cmw1s2iyu00bew59x7wr68tr6",
+              "cmw1s2j0600c9w59xpr3yx3oa"
+            ],
+            "recommendedAction": "test"
+          },
+          "lineage": {
+            "rootTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "sourceRunId": "cmw1s57x300jvw59xx6jkamb8",
+            "sourceTaskId": "cmw1s2m0l00ikw59x394qehym",
+            "retryOfTaskId": null,
+            "sourceArtifactId": null
+          }
+        }
+      ],
+      "packages": [
+        {
+          "id": "cmw1s8mfi00oxw59xmm60goco",
+          "status": "ready",
+          "jobs": [
+            {
+              "id": "cmw1s8mg900p3w59x982wt669",
+              "platform": "youtube",
+              "provider": "manual_handoff",
+              "status": "published",
+              "releaseUrl": "https://evidence.invalid/simulated/p1-second/youtube"
+            },
+            {
+              "id": "cmw1s8mgd00p7w59xi06hbogj",
+              "platform": "tiktok",
+              "provider": "manual_handoff",
+              "status": "published",
+              "releaseUrl": "https://evidence.invalid/simulated/p1-second/tiktok"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "unitTests": "passed",
+    "feedbackContract": "passed",
+    "feedbackE2E": "passed",
+    "feedbackUI": "passed",
+    "contentRhythmSmoke": "passed",
+    "productionBatchesSmoke": "passed",
+    "runtimeRecoverySmoke": "passed",
+    "realFollowupExecutions": 2,
+    "producedAssetCount": 10,
+    "newManualPlatformJobCount": 4,
+    "sourceHead": "e8dc06b18769c5bd1a463f67ca672385add766ce",
+    "workingTreeHasUncommittedChanges": true,
+    "sourceSha256": {
+      "scripts/smoke-feedback-e2e.mts": "435ca0c8d3f5719569090002218834c6f52425dde06898db5aa19bde7220fc51",
+      "scripts/smoke-feedback-contract.mts": "b9fb264440ab5835adb867c0350c7ce92205488271d7d3313d0a70cd4408da47",
+      "scripts/smoke-feedback-ui.mts": "5c4401c6220f03a3d3e4989cd1584ee9f89ec1a0dbc9edaef52c574a14bc5a45",
+      "scripts/helpers/feedback-source-fixture.mts": "ebc178e2baade779245579056c104beccc1386d4a9b16c24c3538b89b4ae89c4",
+      "apps/api/src/feedback/feedback-evidence.ts": "af6ad50b4c75b1912571f55d60ccda9e08b86c7d20265fe9f06a9e0f07990628",
+      "apps/api/src/feedback/feedback-policy.ts": "b7406875bc0c76ac53b4dc6e4031a5cfd62abeee52644bc06dd8b6c263c1076c",
+      "apps/api/src/feedback/feedback.service.ts": "8ecfc5656e99caaaa5e0ec758304604737c938cadde0f821d062530fc64d815f",
+      "apps/api/src/content-operations/content-operations.service.ts": "013c87dc85e238e1aa1024664e1e2e1c61742119f2e322375d06d20418a64819",
+      "apps/api/src/projects/production-task-input.ts": "e08a08af4b61f2da8085c71218787d672356026289c1fe63a9ee6f76f4c6c899",
+      "apps/web/src/features/publishing/feedback-panel.tsx": "a26ac6bf31f0f5fff15cacd06660cecc3a68e31ed09cebb423e3032d8fef56c5",
+      "apps/web/src/features/publishing/feedback-lineage.tsx": "5127e88182357385fa566fa638e2ce50a33054b73b621c614f4e7f9737c87b84"
+    }
+  }
+}

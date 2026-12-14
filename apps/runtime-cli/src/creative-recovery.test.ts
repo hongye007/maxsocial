@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {retryReadOnlyTransport} from './local-cli-agent-executor.js';
+import {canRecoverCreativeProject} from './creative-skill-recovery.js';
+import {recoverCreativeProject} from './creative-skill-recovery.js';
+import {mkdtemp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import type {AgentTask} from './runtime-client.js';
+let calls=0;
+const success=await retryReadOnlyTransport(async()=>++calls<3?{exitCode:1,stderr:'tls handshake eof'}:{exitCode:0,stderr:''},{wait:async()=>{}});
+assert.equal(success.exitCode,0);assert.equal(calls,3);
+calls=0;await retryReadOnlyTransport(async()=>{calls++;return {exitCode:1,stderr:'permission denied'};},{wait:async()=>{}});assert.equal(calls,1);
+const controller=new AbortController();controller.abort();await assert.rejects(retryReadOnlyTransport(async()=>({exitCode:0,stderr:''}),{signal:controller.signal}));
+const previous={id:'prior',kind:'render',workspaceId:'w',projectId:'p',projectRevisionId:'r',runtimeId:'runtime',capabilityGrantId:'grant',inputDigest:'digest',input:{creativeSkill:{id:'shotcraft'},remotionProduction:{title:'locked'}}} as unknown as AgentTask;
+const task={...previous,id:'retry',retryMode:'restart',retryOfTaskId:'prior'} as AgentTask;
+assert.equal(canRecoverCreativeProject(task,previous),true);
+for(const field of ['workspaceId','projectId','projectRevisionId','runtimeId','capabilityGrantId','inputDigest'] as const)assert.equal(canRecoverCreativeProject({...task,[field]:'other'},previous),false);
+assert.equal(canRecoverCreativeProject({...task,input:{...task.input,remotionProduction:{title:'changed'}}},previous),false);
+const root=await mkdtemp(join(tmpdir(),'creative-recovery-')),oldRoot=process.env.MAXSOCIAL_RUNTIME_ARTIFACTS;
+try{
+  process.env.MAXSOCIAL_RUNTIME_ARTIFACTS=root;
+  const workdir=join(root,'prior','workdir'),project=join(root,'retry','workdir','skill-film');
+  await mkdir(join(workdir,'skill-film','src'),{recursive:true});
+  await writeFile(join(root,'prior','recovery.json'),JSON.stringify({version:1,task:previous}));
+  await writeFile(join(workdir,'Skill验收第1轮.json'),JSON.stringify({verdict:'revision_required',findings:[{observation:'Fix alignment'}]}));
+  await writeFile(join(workdir,'skill-film','src','index.tsx'),'// prior editable project');
+  await mkdir(join(workdir,'skill-film','src','lib'),{recursive:true});
+  await writeFile(join(workdir,'skill-film','src','lib','components.tsx'),'// old lib');
+  // Simulate maxsocial-motion template bootstrap already having starter src/index.tsx and locked src/lib
+  await mkdir(join(project,'src','lib'),{recursive:true});
+  await writeFile(join(project,'src','index.tsx'),'// fresh starter');
+  await writeFile(join(project,'src','lib','components.tsx'),'// locked fresh lib');
+  const recovered=await recoverCreativeProject(task,project);
+  assert.equal(recovered?.sourceTaskId,'prior');
+  assert.equal(await readFile(join(project,'src','index.tsx'),'utf8'),'// prior editable project');
+  assert.equal(await readFile(join(project,'src','lib','components.tsx'),'utf8'),'// locked fresh lib');
+  assert.equal(JSON.parse(await readFile(join(project,'previous-review.json'),'utf8')).findings.length,1);
+  assert.equal(await recoverCreativeProject({...task,workspaceId:'different'},join(root,'other')),null);
+}finally{if(oldRoot===undefined)delete process.env.MAXSOCIAL_RUNTIME_ARTIFACTS;else process.env.MAXSOCIAL_RUNTIME_ARTIFACTS=oldRoot;await rm(root,{recursive:true,force:true});}
+console.log('Read-only reconnect is bounded and creative recovery requires identical scoped authorization.');

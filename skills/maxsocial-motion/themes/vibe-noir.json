@@ -1,0 +1,35 @@
+{
+  "id": "vibe-noir",
+  "version": "4.0.0",
+  "name": "暗黑代码剧场",
+  "description": "对标 3Blue1Brown 与头部 Vibe 知识风：纯黑星空无框画布无缝融入抖音暗色播放器，暖金衬线大字、发光数轴、增长曲线与无框极简字幕，零卡片框堆砌，适合原理科普、数据推演与深度观点。",
+  "category": "硬核科普与思维",
+  "backdrop": "spotlight",
+  "motion": "cinematic",
+  "surface": "glass-edge",
+  "layout": "keynote",
+  "artDirection": "Deep pitch-black void with subtle cosmic dust and warm golden light beam, minimalist mathematical geometry floating in space, calm atmospheric glow, zero clutter, no text",
+  "color": {
+    "ground": "#050608",
+    "paper": "#0E1015",
+    "ink": "#F4F1EA",
+    "muted": "#9599A6",
+    "line": "#232734",
+    "accent": "#F2C14E",
+    "accentSoft": "#2A220D",
+    "onAccent": "#050608",
+    "caption": "#050608",
+    "captionInk": "#F4F1EA"
+  },
+  "font": {
+    "display": "\"Georgia\", \"Songti SC\", \"Noto Serif CJK SC\", serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": { "card": 12, "small": 8 },
+  "shadow": {
+    "card": "none",
+    "floating": "0 24px 60px #00000099",
+    "caption": "none"
+  },
+  "pace": { "enterSeconds": 0.34, "holdSeconds": 1.1 }
+}

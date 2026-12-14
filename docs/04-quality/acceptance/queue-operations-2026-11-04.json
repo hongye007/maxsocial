@@ -1,0 +1,176 @@
+{
+  "startedAt": "2026-11-04T08:28:16.707Z",
+  "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-queue-ops-ZJ245B",
+  "sourceEpisodes": [
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/agent-workflow",
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/tools-boundaries"
+  ],
+  "externalPublication": false,
+  "stages": [
+    {
+      "name": "mixed-checks-partial-review-stale-confirmation-and-idempotent-enqueue",
+      "at": "2026-11-04T08:28:23.051Z",
+      "details": {
+        "workspaceId": "cmw1utyf70042w5t340889u5e",
+        "projectIds": [
+          "cmw1utyuv0055w5t3ohdabbp1",
+          "cmw1utyvh005fw5t3pf6xe44h"
+        ],
+        "firstBatchId": "cmw1uu2xp0077w5t3oc0fb4k6",
+        "excludedProjectId": "cmw1utyvh005fw5t3pf6xe44h",
+        "initialChecks": [
+          {
+            "projectId": "cmw1utyuv0055w5t3ohdabbp1",
+            "taskId": "cmw1utzmp005tw5t3ij6w3fa1",
+            "outcome": "queued",
+            "message": null
+          },
+          {
+            "projectId": "cmw1utyvh005fw5t3pf6xe44h",
+            "taskId": "cmw1utznc005xw5t3fqbqjgrr",
+            "outcome": "queued",
+            "message": null
+          }
+        ],
+        "stalePreviewRejected": true,
+        "partialBatchSize": 1
+      }
+    },
+    {
+      "name": "cancel-missing-checkpoint-and-explicit-restart-retain-lineage",
+      "at": "2026-11-04T08:29:29.539Z",
+      "details": {
+        "cancelledTaskId": "cmw1uvf3m009dw5t3r7x0vcqu",
+        "missingCheckpointTaskId": "cmw1uvfec009uw5t38jqr4cot",
+        "restartedTaskId": "cmw1uvi8400asw5t3adsaivxc",
+        "partialActionResults": [
+          {
+            "sourceTaskId": "cmw1uu2xw0079w5t3j4rt4fsj",
+            "taskId": null,
+            "status": null,
+            "outcome": "blocked",
+            "message": "Only stopped tasks can be retried."
+          },
+          {
+            "sourceTaskId": "cmw1uvfec009uw5t38jqr4cot",
+            "taskId": "cmw1uvi8400asw5t3adsaivxc",
+            "status": "pending",
+            "outcome": "updated",
+            "message": null
+          }
+        ],
+        "firstFinalSha256": "ea45df7dcdaea95f12fc7edefd5af9326e2982a711fad4cfac5da7dc40d13455"
+      }
+    },
+    {
+      "name": "committed-upload-loss-checkpoint-recovery-no-extra-render-and-no-false-completion",
+      "at": "2026-11-04T08:30:43.151Z",
+      "details": {
+        "rootTaskId": "cmw1uvf3m009dw5t3r7x0vcqu",
+        "sourceTaskId": "cmw1uvi8400asw5t3adsaivxc",
+        "recoveredTaskId": "cmw1ux04500bnw5t3zzeb70q9",
+        "retainedOriginalArtifactId": "cmw1uwxyt00bfw5t38h5qzthw",
+        "renderExecutionCount": 2,
+        "outputs": [
+          {
+            "taskId": "cmw1uu2xw0079w5t3j4rt4fsj",
+            "assetId": "cmw1uvcef0088w5t3wfkssrmv",
+            "sha256": "ea45df7dcdaea95f12fc7edefd5af9326e2982a711fad4cfac5da7dc40d13455",
+            "bytes": 19956477
+          },
+          {
+            "taskId": "cmw1ux04500bnw5t3zzeb70q9",
+            "assetId": "cmw1ux0jd00cew5t3emx11m34",
+            "sha256": "f1fa9d9709721c2a331e69e2596dffe15f78a733597b6f148d19539d1be76b33",
+            "bytes": 18621219
+          }
+        ],
+        "batches": [
+          {
+            "id": "cmw1uvf3i009bw5t38aarwtf6",
+            "seriesId": null,
+            "createdAt": "2026-11-04T08:29:25.422Z",
+            "itemCount": 1,
+            "completed": false,
+            "counts": {
+              "waiting": 0,
+              "running": 0,
+              "blocked": 0,
+              "review_ready": 1,
+              "publish_ready": 0,
+              "completed": 0
+            }
+          },
+          {
+            "id": "cmw1uu2xp0077w5t3oc0fb4k6",
+            "seriesId": null,
+            "createdAt": "2026-11-04T08:28:23.006Z",
+            "itemCount": 1,
+            "completed": false,
+            "counts": {
+              "waiting": 0,
+              "running": 0,
+              "blocked": 0,
+              "review_ready": 1,
+              "publish_ready": 0,
+              "completed": 0
+            }
+          }
+        ],
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 2,
+          "publish_ready": 0,
+          "completed": 0
+        },
+        "publishJobs": 0,
+        "browserErrors": []
+      }
+    },
+    {
+      "name": "queue-labels-and-filter-followup",
+      "at": "2026-11-04T08:34:22.334Z",
+      "details": {
+        "checkTaskIds": [
+          "cmw1v0v0o0001w5j3sx924vqf",
+          "cmw1v0v0w0005w5j3oyy0ipz1"
+        ],
+        "workLabelsCorrect": true,
+        "preparationFiltersVerified": true,
+        "additionalRenderExecutions": 0,
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 2,
+          "publish_ready": 0,
+          "completed": 0
+        }
+      }
+    },
+    {
+      "name": "all-excluded-selection-rejected",
+      "at": "2026-11-04T08:37:42.422Z",
+      "details": {
+        "included": 0,
+        "excluded": 2,
+        "confirmationStatus": 409,
+        "additionalRenderExecutions": 0
+      }
+    }
+  ],
+  "status": "passed",
+  "completedAt": "2026-11-04T08:37:42.424Z",
+  "verification": {
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "apiTests": "passed",
+    "webTests": "passed",
+    "sharedTests": "passed",
+    "batchContractIncludingConcurrentEligibleConfirmation": "passed",
+    "focusedEslint": "passed",
+    "diffWhitespace": "passed"
+  }
+}

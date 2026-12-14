@@ -1,0 +1,764 @@
+{
+  "id": "semantic-motion",
+  "version": "2.0.0",
+  "assetVersion": "1.0.0",
+  "sourceSha256": "9773078907c89b3b92378f737d392b6710043239960cec3c2e7020aba0e3a30f",
+  "appearanceSha256": "cc3b47493be59a628df0dbc5d9d32a7a6ce13f27613f341d4b44855f3718d795",
+  "appearance": {
+    "id": "paper-studio",
+    "version": "1.0.0"
+  },
+  "assets": [
+    {
+      "id": "focus-region",
+      "category": "locate",
+      "name": [
+        "局部聚焦",
+        "Local focus"
+      ],
+      "purpose": [
+        "让观众找到当前所讲的控件或日志。",
+        "Locate the control or log being discussed."
+      ],
+      "objects": [
+        "输入框、按钮、日志行",
+        "Inputs, buttons, log lines"
+      ],
+      "trigger": [
+        "讲到目标时开始描边，读完再交接。",
+        "Outline at the spoken reference; hand off after reading."
+      ],
+      "reading": [
+        "周围略暗，目标保持原位；不反复缩放。",
+        "Dim the surroundings; keep the target stable."
+      ],
+      "requires": [
+        "target"
+      ],
+      "enterSeconds": 0.25,
+      "minimumReadSeconds": 1,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/focus-region-1.0.0.mp4"
+    },
+    {
+      "id": "guide-to-target",
+      "category": "locate",
+      "name": [
+        "指引到目标",
+        "Guide to target"
+      ],
+      "purpose": [
+        "在操作之前把注意力交给真实目标。",
+        "Guide attention to the real action target."
+      ],
+      "objects": [
+        "点击目标、菜单、操作入口",
+        "Click targets, menus, entry points"
+      ],
+      "trigger": [
+        "箭头在真实点击前到达，随后停住。",
+        "The arrow arrives before the recorded click and holds."
+      ],
+      "reading": [
+        "从邻近留白引导，避开文字和字幕。",
+        "Guide from nearby whitespace without covering text."
+      ],
+      "requires": [
+        "target"
+      ],
+      "enterSeconds": 0.35,
+      "minimumReadSeconds": 1,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/guide-to-target-1.0.0.mp4"
+    },
+    {
+      "id": "state-change",
+      "category": "state",
+      "name": [
+        "原位变更",
+        "In-place state change"
+      ],
+      "purpose": [
+        "看清同一区域的真实前后状态。",
+        "Read the real state change in the same region."
+      ],
+      "objects": [
+        "审批状态、运行节点、任务状态",
+        "Approval, execution nodes, task states"
+      ],
+      "trigger": [
+        "在真实状态变化帧高亮，禁止用动画伪造通过。",
+        "Emphasize the actual change frame; never fabricate success."
+      ],
+      "reading": [
+        "先认出旧状态，再留时间读新状态。",
+        "Allow time to identify the old and new states."
+      ],
+      "requires": [
+        "target",
+        "observed_state_change"
+      ],
+      "enterSeconds": 0.25,
+      "minimumReadSeconds": 1.2,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/state-change-1.0.0.mp4"
+    },
+    {
+      "id": "reveal-result",
+      "category": "state",
+      "name": [
+        "结果出现",
+        "Result reveal"
+      ],
+      "purpose": [
+        "指出刚生成的真实交付物。",
+        "Point out the actual delivered result."
+      ],
+      "objects": [
+        "报告、PR、输出面板",
+        "Reports, PRs, output panels"
+      ],
+      "trigger": [
+        "交付物真实出现时描出边缘。",
+        "Trace the result when it actually appears."
+      ],
+      "reading": [
+        "结果文字多时延长停留到读懂，不按固定节拍切走。",
+        "Hold dense results long enough to read."
+      ],
+      "requires": [
+        "target",
+        "visible_result"
+      ],
+      "enterSeconds": 0.35,
+      "minimumReadSeconds": 1.5,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/reveal-result-1.0.0.mp4"
+    },
+    {
+      "id": "step-relay",
+      "category": "process",
+      "name": [
+        "步骤接力",
+        "Step relay"
+      ],
+      "purpose": [
+        "看懂动作如何进入下一步。",
+        "Follow how an action leads to the next step."
+      ],
+      "objects": [
+        "工作流、节点、步骤示意",
+        "Workflows, nodes, process diagrams"
+      ],
+      "trigger": [
+        "口播进入下一步时连线行进，再亮起下一节点。",
+        "Draw the connection at the next spoken step, then light the node."
+      ],
+      "reading": [
+        "节点留在原位；示意必须标明，不冒充产品状态。",
+        "Keep nodes stable; label diagrams as illustrative."
+      ],
+      "requires": [
+        "target",
+        "nextTarget"
+      ],
+      "enterSeconds": 0.4,
+      "minimumReadSeconds": 1,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/step-relay-1.0.0.mp4"
+    },
+    {
+      "id": "branch-return",
+      "category": "process",
+      "name": [
+        "分支与回退",
+        "Branch and return"
+      ],
+      "purpose": [
+        "看懂决定之后去哪里，失败从哪重来。",
+        "Follow the selected branch or return path."
+      ],
+      "objects": [
+        "决策节点、审批分支、重试路径",
+        "Decision nodes, approval branches, retry paths"
+      ],
+      "trigger": [
+        "先停在决定点，再沿实际分支走向目标。",
+        "Pause at the decision, then trace the observed branch."
+      ],
+      "reading": [
+        "只强调当前分支，其他路径保持可辨认。",
+        "Emphasize the current branch; keep other paths readable."
+      ],
+      "requires": [
+        "target",
+        "nextTarget"
+      ],
+      "enterSeconds": 0.5,
+      "minimumReadSeconds": 1.2,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/branch-return-1.0.0.mp4"
+    },
+    {
+      "id": "before-after",
+      "category": "compare",
+      "name": [
+        "同位前后对照",
+        "Aligned before / after"
+      ],
+      "purpose": [
+        "在同一构图里看清变化。",
+        "See the change in an aligned composition."
+      ],
+      "objects": [
+        "更新前后、审批前后、优化前后",
+        "Updates, approvals, improvements"
+      ],
+      "trigger": [
+        "先看前态，再以遮罩揭开真实后态。",
+        "Show the before state, then reveal the real after state."
+      ],
+      "reading": [
+        "两份证据同位置同尺度；不把模拟图当结果。",
+        "Align both sources; never present a simulation as a result."
+      ],
+      "requires": [
+        "comparison",
+        "target"
+      ],
+      "enterSeconds": 0.65,
+      "minimumReadSeconds": 1.5,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/before-after-1.0.0.mp4"
+    },
+    {
+      "id": "paired-compare",
+      "category": "compare",
+      "name": [
+        "双栏差异对照",
+        "Paired comparison"
+      ],
+      "purpose": [
+        "逐项看清两个方案的同一处差别。",
+        "Compare the same feature across two sources."
+      ],
+      "objects": [
+        "方案、配置、两份输出",
+        "Alternatives, configurations, outputs"
+      ],
+      "trigger": [
+        "讲到哪一项，同步描出两边对应区域。",
+        "Highlight corresponding regions at the spoken comparison."
+      ],
+      "reading": [
+        "横向读不清时用上下排列，保留相同尺度。",
+        "Stack vertically when needed; preserve equal scale."
+      ],
+      "requires": [
+        "comparison",
+        "target",
+        "nextTarget"
+      ],
+      "enterSeconds": 0.3,
+      "minimumReadSeconds": 1.5,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/paired-compare-1.0.0.mp4"
+    },
+    {
+      "id": "handdraw-circle",
+      "family": "annotation",
+      "category": "locate",
+      "name": [
+        "手绘圈注",
+        "Drawn circle"
+      ],
+      "purpose": [
+        "沿真实目标画出略有笔触变化的圈。",
+        "Draw an organic circle around a real target."
+      ],
+      "objects": [
+        "按钮、关键词、结果区域",
+        "Buttons, key text, results"
+      ],
+      "trigger": [
+        "讲到重点时描画，目标消失前收起。",
+        "Draw at the spoken emphasis; stop before the target disappears."
+      ],
+      "reading": [
+        "圈线留在目标外围，不遮字。",
+        "Keep the stroke outside the text."
+      ],
+      "requires": [
+        "target"
+      ],
+      "enterSeconds": 0.4,
+      "minimumReadSeconds": 1,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/handdraw-circle-1.0.0.mp4"
+    },
+    {
+      "id": "handdraw-underline",
+      "family": "annotation",
+      "category": "locate",
+      "name": [
+        "手绘划线",
+        "Drawn underline"
+      ],
+      "purpose": [
+        "在一句话或数据下方划出重点。",
+        "Underline the spoken text or figure."
+      ],
+      "objects": [
+        "短句、日志、数据行",
+        "Short text, logs, data rows"
+      ],
+      "trigger": [
+        "随重点词描画，再留时间阅读。",
+        "Draw with the key phrase and hold for reading."
+      ],
+      "reading": [
+        "沿目标底部走笔，不反复闪烁。",
+        "Trace the lower edge without repeated flashing."
+      ],
+      "requires": [
+        "target"
+      ],
+      "enterSeconds": 0.35,
+      "minimumReadSeconds": 1,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/handdraw-underline-1.0.0.mp4"
+    },
+    {
+      "id": "number-lock",
+      "family": "data",
+      "category": "state",
+      "name": [
+        "数字锁定",
+        "Number lock"
+      ],
+      "purpose": [
+        "把口播中可核验的数字作为观看重点。",
+        "Reveal a verified spoken number."
+      ],
+      "objects": [
+        "真实数量、规模、指标",
+        "Verified counts, scale, metrics"
+      ],
+      "trigger": [
+        "讲到数字时短促显现，锁定后稳定留读。",
+        "Resolve on the spoken number, then hold."
+      ],
+      "reading": [
+        "只显示口播可验证的数值和单位。",
+        "Use only values and units supported by narration."
+      ],
+      "requires": [
+        "graphic:number"
+      ],
+      "enterSeconds": 0.45,
+      "minimumReadSeconds": 1.5,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/number-lock-1.0.0.mp4"
+    },
+    {
+      "id": "line-chart",
+      "family": "data",
+      "category": "compare",
+      "name": [
+        "动态折线图",
+        "Progressive line chart"
+      ],
+      "purpose": [
+        "让真实数据随讲解逐点展开。",
+        "Reveal a verified series point by point."
+      ],
+      "objects": [
+        "有来源的连续数据",
+        "Sourced numeric series"
+      ],
+      "trigger": [
+        "每个数据点跟随对应口播出现。",
+        "Reveal each point at its spoken reference."
+      ],
+      "reading": [
+        "没有连续数值就跳过，不编造曲线。",
+        "Skip when a real series is unavailable."
+      ],
+      "requires": [
+        "graphic:line"
+      ],
+      "enterSeconds": 0.6,
+      "minimumReadSeconds": 2,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/line-chart-1.0.0.mp4"
+    },
+    {
+      "id": "category-map",
+      "family": "data",
+      "category": "process",
+      "name": [
+        "分类分布图",
+        "Category map"
+      ],
+      "purpose": [
+        "把口播列举的对象展开成可读的关系图。",
+        "Lay out named entities as a readable category map."
+      ],
+      "objects": [
+        "工具、角色、功能分类",
+        "Tools, roles, categories"
+      ],
+      "trigger": [
+        "讲到哪个对象就展开并强调哪个。",
+        "Reveal and emphasize each named entity."
+      ],
+      "reading": [
+        "表达分类关系，不暗示统计占比。",
+        "Show categories without inventing statistical proportions."
+      ],
+      "requires": [
+        "graphic:category"
+      ],
+      "enterSeconds": 0.35,
+      "minimumReadSeconds": 1.5,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/category-map-1.0.0.mp4"
+    },
+    {
+      "id": "object-relay",
+      "family": "spatial",
+      "category": "process",
+      "name": [
+        "对象接力",
+        "Object relay"
+      ],
+      "purpose": [
+        "让同一个需求或任务经过各站，并在每站发生处理。",
+        "Follow one persistent object through processing stations."
+      ],
+      "objects": [
+        "需求、任务、文件、交付流程",
+        "Requests, tasks, files, delivery flows"
+      ],
+      "trigger": [
+        "按口播动作在站点间交接，抵达后留读。",
+        "Hand off on spoken actions and settle for reading."
+      ],
+      "reading": [
+        "对象身份保持一致，节点和路径留在原位。",
+        "Keep object identity and station positions stable."
+      ],
+      "requires": [
+        "relay",
+        "target",
+        "nextTarget"
+      ],
+      "enterSeconds": 0.7,
+      "minimumReadSeconds": 1.4,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/object-relay-1.0.0.mp4"
+    },
+    {
+      "id": "camera-handoff",
+      "family": "spatial",
+      "category": "process",
+      "name": [
+        "镜头交接",
+        "Camera handoff"
+      ],
+      "purpose": [
+        "镜头跟随正在交接的对象，持续交代前后关系。",
+        "Follow the carried object while preserving causal context."
+      ],
+      "objects": [
+        "同一空间中的多步流程",
+        "Multi-step flows in one shared space"
+      ],
+      "trigger": [
+        "对象出发时跟随，到站后停稳。",
+        "Follow departure and settle at the destination."
+      ],
+      "reading": [
+        "以平移跟随为主，不循环缩放。",
+        "Favor a settled pan without repeated zooms."
+      ],
+      "requires": [
+        "relay",
+        "target",
+        "nextTarget"
+      ],
+      "enterSeconds": 0.7,
+      "minimumReadSeconds": 1.4,
+      "version": "1.0.0",
+      "sample": "/motion-samples/paper-studio-1.0.0/camera-handoff-1.0.0.mp4"
+    }
+  ],
+  "guide": {
+    "version": "1.0.0",
+    "rules": [
+      "Choose an asset only when it helps explain this spoken action, consequence, process or comparison. Do not add motion to satisfy a count.",
+      "Anchor to actual voice timestamps and the observed action/state in evidence. Targets use normalized coordinates in the original media, not the surrounding frame. Set holdSeconds so emphasis ends before its target disappears or the source cuts away.",
+      "Entry and reading seconds are starting guidance, not hard cut frequencies. Keep the evidence still enough to read. Never loop zooms to pass static-hold checks.",
+      "A state-change requires observed before and after states in continuous footage. A result-reveal requires a visible result. Comparisons require two real aligned sources.",
+      "Use nextTarget for process paths / paired comparisons. If evidence is missing, acquire it or use an explicitly labelled diagram. Never invent a product state.",
+      "Keep a paired-compare scene in the paired layout for its whole duration. Do not mix it with single-source motions in the same scene. Comparison sources must have matching verified aspect ratios.",
+      "Number and chart values must cite exact literal facts in the confirmed captions. Never invent statistics, timings, benchmarks or percentages. A category map is a labelled qualitative diagram. Skip line-chart if there is no real numeric series.",
+      "Use object-relay and camera-handoff for a continuous narrative chain with one persistent subject. Station labels must come from the verified narration. Explain what happens at each station, not a montage of unrelated cards. Camera movement follows the subject and settles; no zoom loops."
+    ],
+    "assets": [
+      {
+        "id": "focus-region",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "让观众找到当前所讲的控件或日志。",
+        "objects": "输入框、按钮、日志行",
+        "requires": [
+          "target"
+        ],
+        "trigger": "讲到目标时开始描边，读完再交接。",
+        "timing": {
+          "enterSeconds": 0.25,
+          "minimumReadSeconds": 1
+        },
+        "reading": "周围略暗，目标保持原位；不反复缩放。"
+      },
+      {
+        "id": "guide-to-target",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "在操作之前把注意力交给真实目标。",
+        "objects": "点击目标、菜单、操作入口",
+        "requires": [
+          "target"
+        ],
+        "trigger": "箭头在真实点击前到达，随后停住。",
+        "timing": {
+          "enterSeconds": 0.35,
+          "minimumReadSeconds": 1
+        },
+        "reading": "从邻近留白引导，避开文字和字幕。"
+      },
+      {
+        "id": "state-change",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "看清同一区域的真实前后状态。",
+        "objects": "审批状态、运行节点、任务状态",
+        "requires": [
+          "target",
+          "observed_state_change"
+        ],
+        "trigger": "在真实状态变化帧高亮，禁止用动画伪造通过。",
+        "timing": {
+          "enterSeconds": 0.25,
+          "minimumReadSeconds": 1.2
+        },
+        "reading": "先认出旧状态，再留时间读新状态。"
+      },
+      {
+        "id": "reveal-result",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "指出刚生成的真实交付物。",
+        "objects": "报告、PR、输出面板",
+        "requires": [
+          "target",
+          "visible_result"
+        ],
+        "trigger": "交付物真实出现时描出边缘。",
+        "timing": {
+          "enterSeconds": 0.35,
+          "minimumReadSeconds": 1.5
+        },
+        "reading": "结果文字多时延长停留到读懂，不按固定节拍切走。"
+      },
+      {
+        "id": "step-relay",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "看懂动作如何进入下一步。",
+        "objects": "工作流、节点、步骤示意",
+        "requires": [
+          "target",
+          "nextTarget"
+        ],
+        "trigger": "口播进入下一步时连线行进，再亮起下一节点。",
+        "timing": {
+          "enterSeconds": 0.4,
+          "minimumReadSeconds": 1
+        },
+        "reading": "节点留在原位；示意必须标明，不冒充产品状态。"
+      },
+      {
+        "id": "branch-return",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "看懂决定之后去哪里，失败从哪重来。",
+        "objects": "决策节点、审批分支、重试路径",
+        "requires": [
+          "target",
+          "nextTarget"
+        ],
+        "trigger": "先停在决定点，再沿实际分支走向目标。",
+        "timing": {
+          "enterSeconds": 0.5,
+          "minimumReadSeconds": 1.2
+        },
+        "reading": "只强调当前分支，其他路径保持可辨认。"
+      },
+      {
+        "id": "before-after",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "在同一构图里看清变化。",
+        "objects": "更新前后、审批前后、优化前后",
+        "requires": [
+          "comparison",
+          "target"
+        ],
+        "trigger": "先看前态，再以遮罩揭开真实后态。",
+        "timing": {
+          "enterSeconds": 0.65,
+          "minimumReadSeconds": 1.5
+        },
+        "reading": "两份证据同位置同尺度；不把模拟图当结果。"
+      },
+      {
+        "id": "paired-compare",
+        "version": "1.0.0",
+        "family": "basic",
+        "purpose": "逐项看清两个方案的同一处差别。",
+        "objects": "方案、配置、两份输出",
+        "requires": [
+          "comparison",
+          "target",
+          "nextTarget"
+        ],
+        "trigger": "讲到哪一项，同步描出两边对应区域。",
+        "timing": {
+          "enterSeconds": 0.3,
+          "minimumReadSeconds": 1.5
+        },
+        "reading": "横向读不清时用上下排列，保留相同尺度。"
+      },
+      {
+        "id": "handdraw-circle",
+        "version": "1.0.0",
+        "family": "annotation",
+        "purpose": "沿真实目标画出略有笔触变化的圈。",
+        "objects": "按钮、关键词、结果区域",
+        "requires": [
+          "target"
+        ],
+        "trigger": "讲到重点时描画，目标消失前收起。",
+        "timing": {
+          "enterSeconds": 0.4,
+          "minimumReadSeconds": 1
+        },
+        "reading": "圈线留在目标外围，不遮字。"
+      },
+      {
+        "id": "handdraw-underline",
+        "version": "1.0.0",
+        "family": "annotation",
+        "purpose": "在一句话或数据下方划出重点。",
+        "objects": "短句、日志、数据行",
+        "requires": [
+          "target"
+        ],
+        "trigger": "随重点词描画，再留时间阅读。",
+        "timing": {
+          "enterSeconds": 0.35,
+          "minimumReadSeconds": 1
+        },
+        "reading": "沿目标底部走笔，不反复闪烁。"
+      },
+      {
+        "id": "number-lock",
+        "version": "1.0.0",
+        "family": "data",
+        "purpose": "把口播中可核验的数字作为观看重点。",
+        "objects": "真实数量、规模、指标",
+        "requires": [
+          "graphic:number"
+        ],
+        "trigger": "讲到数字时短促显现，锁定后稳定留读。",
+        "timing": {
+          "enterSeconds": 0.45,
+          "minimumReadSeconds": 1.5
+        },
+        "reading": "只显示口播可验证的数值和单位。"
+      },
+      {
+        "id": "line-chart",
+        "version": "1.0.0",
+        "family": "data",
+        "purpose": "让真实数据随讲解逐点展开。",
+        "objects": "有来源的连续数据",
+        "requires": [
+          "graphic:line"
+        ],
+        "trigger": "每个数据点跟随对应口播出现。",
+        "timing": {
+          "enterSeconds": 0.6,
+          "minimumReadSeconds": 2
+        },
+        "reading": "没有连续数值就跳过，不编造曲线。"
+      },
+      {
+        "id": "category-map",
+        "version": "1.0.0",
+        "family": "data",
+        "purpose": "把口播列举的对象展开成可读的关系图。",
+        "objects": "工具、角色、功能分类",
+        "requires": [
+          "graphic:category"
+        ],
+        "trigger": "讲到哪个对象就展开并强调哪个。",
+        "timing": {
+          "enterSeconds": 0.35,
+          "minimumReadSeconds": 1.5
+        },
+        "reading": "表达分类关系，不暗示统计占比。"
+      },
+      {
+        "id": "object-relay",
+        "version": "1.0.0",
+        "family": "spatial",
+        "purpose": "让同一个需求或任务经过各站，并在每站发生处理。",
+        "objects": "需求、任务、文件、交付流程",
+        "requires": [
+          "relay",
+          "target",
+          "nextTarget"
+        ],
+        "trigger": "按口播动作在站点间交接，抵达后留读。",
+        "timing": {
+          "enterSeconds": 0.7,
+          "minimumReadSeconds": 1.4
+        },
+        "reading": "对象身份保持一致，节点和路径留在原位。"
+      },
+      {
+        "id": "camera-handoff",
+        "version": "1.0.0",
+        "family": "spatial",
+        "purpose": "镜头跟随正在交接的对象，持续交代前后关系。",
+        "objects": "同一空间中的多步流程",
+        "requires": [
+          "relay",
+          "target",
+          "nextTarget"
+        ],
+        "trigger": "对象出发时跟随，到站后停稳。",
+        "timing": {
+          "enterSeconds": 0.7,
+          "minimumReadSeconds": 1.4
+        },
+        "reading": "以平移跟随为主，不循环缩放。"
+      }
+    ]
+  },
+  "archiveSha256": "60ac62ad33270b4292dc5e52f6bb9c5a26022eb7dc0f5e2b1ff91636779a8cfa",
+  "archive": "semantic-motion-2.0.0.zip"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "milestone": "M5",
+  "checks": [
+    "新版 UI 真实视频播放",
+    "确切 FileVersion 审批并校验数据库",
+    "375px 响应式",
+    "仅 release_preparation，未发布"
+  ],
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "cmw3x9nvq0031w5nod19e6sm9",
+  "externalPublishing": false
+}

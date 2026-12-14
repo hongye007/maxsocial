@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "milestone": "M4",
+  "checks": [
+    "五份 Artifact/FileVersion/FileReference",
+    "全部真实下载 SHA-256 一致",
+    "来源/修订/任务/Run 血缘保留"
+  ],
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "cmw3x9nvq0031w5nod19e6sm9",
+  "externalPublishing": false
+}

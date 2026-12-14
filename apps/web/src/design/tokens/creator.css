@@ -1,0 +1,82 @@
+/* Approved Creator Workspace palette and layout, promoted from the reviewed prototype. */
+:root,[data-theme="light"]{--cw-bg:#f6f7f6;--cw-side:#f0f3f1;--cw-ink:#18221e;--cw-muted:#56635d;--cw-line:#dfe5e1;--cw-accent:var(--color-primary);--cw-home-panel:#ecefed;--cw-nav-active:#e4f4e9;--cw-sidebar:12rem;--cw-list:17rem;--cw-inspector:23rem;--cw-rail:3rem;--cw-header:53px;--cw-body-padding:2rem;--cw-radius:.45rem;--cw-row-gap:1.25rem;--cw-control:2.5rem;--cw-dialog:40rem}
+[data-theme="dark"] {
+  --cw-bg: #17181a;
+  --cw-side: #1c1e21;
+  --cw-ink: #eff0f2;
+  --cw-muted: #b5b9c0;
+  --cw-line: #35383d;
+  --cw-accent: var(--color-primary);
+  --cw-home-panel: #212326;
+  --cw-nav-active: #303338;
+}
+
+:root {
+  --cw-brand-on-accent: #14261a;
+  --cw-sidebar-expanded: 192px;
+  --cw-sidebar-collapsed: 64px;
+  --cw-sidebar-inset: 10px;
+  --cw-sidebar-icon: 16px;
+  --cw-sidebar-row: 36px;
+  --cw-sidebar-divider-collapsed: 24px;
+  --cw-home-width: clamp(860px, 75vw, 1260px);
+  --cw-home-gutter: 28px;
+  --cw-home-radius: 18px;
+  --cw-home-radius-sm: 11px;
+  --cw-home-hero-height: 132px;
+  --cw-home-card-width: 228px;
+  --cw-home-rail: 340px;
+  --cw-home-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Creator Home dashboard surfaces and artwork, per theme. */
+:root,[data-theme="light"] {
+  --cw-home-hero-bg: linear-gradient(100deg, #f3f6f4 0%, #ecf3ef 58%, #e6efe9 100%);
+  --cw-home-hero-art: url('/creator-home/hero-light.jpg');
+  --cw-home-spot-filter: none;
+  --cw-home-card-bg: #f8faf9;
+  --cw-home-card-shadow: 0 1px 2px rgb(16 24 20 / 3%);
+  --cw-home-card-shadow-hover: 0 10px 26px -16px rgb(16 24 20 / 18%);
+  --cw-home-ink: #111312;
+  --cw-home-ink-text: #f4f6f5;
+  --cw-home-ink-muted: #9ba39e;
+  --cw-home-ink-line: rgb(255 255 255 / 9%);
+  --cw-home-ink-raised: rgb(255 255 255 / 6%);
+  --cw-home-feature: #c9f27a;
+  --cw-home-feature-text: #10170c;
+  --cw-home-feature-muted: rgb(16 23 12 / 62%);
+  --cw-home-canvas: #eef0ef;
+  --cw-home-tone-moss-bg: #dde8d3; --cw-home-tone-moss-ink: #2c4a1f;
+  --cw-home-tone-amber-bg: #f1e5cc; --cw-home-tone-amber-ink: #6a4a10;
+  --cw-home-tone-sky-bg: #d6e6f2; --cw-home-tone-sky-ink: #1d4767;
+  --cw-home-tone-rose-bg: #f2dbe0; --cw-home-tone-rose-ink: #6e2436;
+  --cw-home-tone-violet-bg: #e2dcf3; --cw-home-tone-violet-ink: #3d2f74;
+  --cw-home-tone-teal-bg: #d3ece8; --cw-home-tone-teal-ink: #17524b;
+  --cw-home-cover-scrim: rgb(10 12 11 / 55%);
+  --cw-home-glow: color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+[data-theme="dark"] {
+  --cw-home-hero-bg: linear-gradient(100deg, #1c1e20 0%, #171a19 60%, #151716 100%);
+  --cw-home-hero-art: url('/creator-home/hero-dark.jpg');
+  --cw-home-spot-filter: brightness(.78) saturate(.9);
+  --cw-home-card-bg: var(--color-surface);
+  --cw-home-card-shadow: 0 1px 0 rgb(255 255 255 / 3%);
+  --cw-home-card-shadow-hover: 0 14px 34px -18px rgb(0 0 0 / 70%);
+  --cw-home-ink: #0b0c0d;
+  --cw-home-ink-text: #f4f6f5;
+  --cw-home-ink-muted: #8f9692;
+  --cw-home-ink-line: rgb(255 255 255 / 8%);
+  --cw-home-ink-raised: rgb(255 255 255 / 5%);
+  --cw-home-feature: #b9e46a;
+  --cw-home-feature-text: #10170c;
+  --cw-home-feature-muted: rgb(16 23 12 / 62%);
+  --cw-home-canvas: #141516;
+  --cw-home-tone-moss-bg: #1c2a1b; --cw-home-tone-moss-ink: #a9dc8a;
+  --cw-home-tone-amber-bg: #2b2315; --cw-home-tone-amber-ink: #f0c66e;
+  --cw-home-tone-sky-bg: #152330; --cw-home-tone-sky-ink: #8fc8f1;
+  --cw-home-tone-rose-bg: #2d1a20; --cw-home-tone-rose-ink: #f2a0b4;
+  --cw-home-tone-violet-bg: #211c33; --cw-home-tone-violet-ink: #bcaaf6;
+  --cw-home-tone-teal-bg: #132927; --cw-home-tone-teal-ink: #82dacd;
+  --cw-home-cover-scrim: rgb(0 0 0 / 62%);
+  --cw-home-glow: color-mix(in srgb, var(--color-primary) 22%, transparent);
+}

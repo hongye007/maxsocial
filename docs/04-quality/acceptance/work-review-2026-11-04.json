@@ -1,0 +1,358 @@
+{
+  "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-work-review-tiszWs",
+  "startedAt": "2026-11-04T10:14:36.212Z",
+  "sourceEpisodes": [
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/agent-workflow",
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/tools-boundaries"
+  ],
+  "importedRealVideos": [
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/deliverables/agent-workflow/final.mp4",
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/deliverables/tools-boundaries/final.mp4"
+  ],
+  "externalPublication": false,
+  "stages": [
+    {
+      "name": "two-real-imports-queue-review-explicit-copy-and-final-approval-idempotent-package",
+      "at": "2026-11-04T10:14:42.355Z",
+      "details": {
+        "workspaceId": "cmw1ymovx0002w5o5qyyytlnq",
+        "projectIds": [
+          "cmw1ympbg0019w5o5dltg0xfs",
+          "cmw1ympk7002rw5o5zl3tkrm8"
+        ],
+        "importedVideoSha256": [
+          "f99459f402d8a19d9007f2d2ccdab9358ee43671778867974288b1250fdf1bdd",
+          "5dc02df589f1aac3fd766cac836ec55b6a5482e6b26b93f5f72bbb9712703f65"
+        ],
+        "firstPackageId": "cmw1ymt7v004jw5o5f1s86t5c",
+        "firstPackageItems": [
+          {
+            "body": "五个开源项目，先看能力，再看边界。\nclaude-mem / agent-desktop / worktrunk / colibri / skills\n观察日期：2026-11-04；编号非热榜名次。依据官方文档与仓库截图，未作独立性能测试。\n你想先验证哪个？\n#开源 #开发工具 #工作流\n来源：https://github.com/thedotmack/claude-mem https://github.com/vercel-labs/agent-desktop https://github.com/max-sixty/worktrunk https://github.com/JustVugg/colibri https://github.com/mattpocock/skills",
+            "media": [
+              {
+                "kind": "video",
+                "assetId": "cmw1ympin002cw5o5nnrbfq9c",
+                "byteSize": 19954153,
+                "filename": "final.mp4",
+                "metadata": {
+                  "runId": "cmw1ympfq0027w5o51s0n73bj",
+                  "attempt": 1,
+                  "lineage": null,
+                  "feedback": null,
+                  "taskKind": "mock_media_render",
+                  "runtimeId": "cmw1ympb20011w5o5m7jt62fo",
+                  "production": {
+                    "role": "final_video",
+                    "width": 1440,
+                    "dryRun": false,
+                    "height": 1920,
+                    "sha256": "f99459f402d8a19d9007f2d2ccdab9358ee43671778867974288b1250fdf1bdd",
+                    "duration": 66.066667,
+                    "recipeId": "github-trending-video",
+                    "recipeVersion": "1.0.0"
+                  },
+                  "rootTaskId": "cmw1ympfe0023w5o5n2ks3l43",
+                  "importedFrom": "agent_artifact",
+                  "retryOfTaskId": null,
+                  "batchProduction": null
+                },
+                "storageUrl": "maxsocial-artifact://cmw1ympg3002bw5o5p7uw0fix",
+                "contentType": "video/mp4",
+                "storageMode": "managed_artifact",
+                "deliveryMode": "manual_upload"
+              }
+            ],
+            "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+            "platform": "tiktok",
+            "variantId": "cmw1ympcd001ow5o5v7bpjirl",
+            "mediaStatus": "manual_upload",
+            "platformName": "TikTok",
+            "reviewStatus": "approved",
+            "manualChecklist": [
+              "Copy the platform-specific title and body.",
+              "Confirm account identity and publish time.",
+              "Attach final short video asset.",
+              "Check cover frame, caption, hashtags, and sound usage in TikTok.",
+              "Paste the final URL back into MaxSocial after publishing."
+            ],
+            "productionTaskId": null,
+            "validationIssues": [],
+            "validationStatus": "passed",
+            "variantVersionId": "cmw1ympd3001zw5o5mtqqv0o7",
+            "validationChecklist": [
+              {
+                "key": "title",
+                "label": "Title present",
+                "passed": true
+              },
+              {
+                "key": "body",
+                "label": "Body has usable length",
+                "passed": true
+              },
+              {
+                "key": "platform_fit",
+                "label": "TikTok readiness checked",
+                "passed": true
+              },
+              {
+                "key": "manual_review",
+                "label": "Manual review remains required",
+                "passed": false
+              }
+            ]
+          },
+          {
+            "body": "给 Agent 补能力：记忆、桌面、工作区与本地推理\n\n本期观察 2026-11-04 GitHub 当日榜中的五个项目。画面编号仅为本期观察顺序，并非榜单名次。\n\n1. thedotmack/claude-mem：跨会话保存工具观察与上下文\nhttps://github.com/thedotmack/claude-mem\n\n2. vercel-labs/agent-desktop：通过系统可访问性树操作桌面\nhttps://github.com/vercel-labs/agent-desktop\n\n3. max-sixty/worktrunk：管理面向并行任务的 Git 工作区\nhttps://github.com/max-sixty/worktrunk\n\n4. JustVugg/colibri：分层加载模型专家的推理引擎\nhttps://github.com/JustVugg/colibri\n\n5. mattpocock/skills：可组合的工程任务技能集合\nhttps://github.com/mattpocock/skills\n\n素材为官方仓库页面截图；本期说明依据官方文档，未独立测试性能、隐私或云端兼容性。使用前请核对权限、数据授权与部署条件。\n\n你最想先验证哪项能力？\n#开源项目 #开发工具 #工作流",
+            "media": [
+              {
+                "kind": "video",
+                "assetId": "cmw1ympin002cw5o5nnrbfq9c",
+                "byteSize": 19954153,
+                "filename": "final.mp4",
+                "metadata": {
+                  "runId": "cmw1ympfq0027w5o51s0n73bj",
+                  "attempt": 1,
+                  "lineage": null,
+                  "feedback": null,
+                  "taskKind": "mock_media_render",
+                  "runtimeId": "cmw1ympb20011w5o5m7jt62fo",
+                  "production": {
+                    "role": "final_video",
+                    "width": 1440,
+                    "dryRun": false,
+                    "height": 1920,
+                    "sha256": "f99459f402d8a19d9007f2d2ccdab9358ee43671778867974288b1250fdf1bdd",
+                    "duration": 66.066667,
+                    "recipeId": "github-trending-video",
+                    "recipeVersion": "1.0.0"
+                  },
+                  "rootTaskId": "cmw1ympfe0023w5o5n2ks3l43",
+                  "importedFrom": "agent_artifact",
+                  "retryOfTaskId": null,
+                  "batchProduction": null
+                },
+                "storageUrl": "maxsocial-artifact://cmw1ympg3002bw5o5p7uw0fix",
+                "contentType": "video/mp4",
+                "storageMode": "managed_artifact",
+                "deliveryMode": "manual_upload"
+              }
+            ],
+            "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+            "platform": "youtube",
+            "variantId": "cmw1ympc9001lw5o5o1bs3s1d",
+            "mediaStatus": "manual_upload",
+            "platformName": "YouTube",
+            "reviewStatus": "approved",
+            "manualChecklist": [
+              "Copy the platform-specific title and body.",
+              "Confirm account identity and publish time.",
+              "Confirm this is a YouTube video, Short, or community post handoff.",
+              "Attach thumbnail or video asset before publishing.",
+              "Paste the final URL back into MaxSocial after publishing."
+            ],
+            "productionTaskId": null,
+            "validationIssues": [],
+            "validationStatus": "passed",
+            "variantVersionId": "cmw1ympcu001vw5o5t48ckjnq",
+            "validationChecklist": [
+              {
+                "key": "title",
+                "label": "Title present",
+                "passed": true
+              },
+              {
+                "key": "body",
+                "label": "Body has usable length",
+                "passed": true
+              },
+              {
+                "key": "platform_fit",
+                "label": "YouTube readiness checked",
+                "passed": true
+              },
+              {
+                "key": "manual_review",
+                "label": "Manual review remains required",
+                "passed": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "stale-copy-version-package-and-current-production-fences",
+      "at": "2026-11-04T10:14:43.197Z",
+      "details": {
+        "oldVersionId": "cmw1ympd3001zw5o5mtqqv0o7",
+        "currentVersionId": "cmw1ymtay004pw5o53himsjpg",
+        "oldPackageId": "cmw1ymt7v004jw5o5f1s86t5c",
+        "replacementTaskId": "cmw1ymtvi005zw5o5f0gfq9xc",
+        "noFallbackDraftId": "cmw1ymtwo0063w5o53ynsb412",
+        "jobs": 0
+      }
+    },
+    {
+      "name": "replacement-real-render-rejection-reapproval-and-version-exact-ready-packages",
+      "at": "2026-11-04T10:15:58.880Z",
+      "details": {
+        "outputs": [
+          {
+            "projectId": "cmw1ympbg0019w5o5dltg0xfs",
+            "finalAssetId": "cmw1yo7cx006ww5o5se5rqlld",
+            "sha256": "b6252f28164e88e6e66a6d2992468ac436b62b482f1c7532a1812bcdb8f0b9a2",
+            "packageId": "cmw1yoa05007nw5o5m4f00dk8",
+            "variantVersionIds": [
+              "cmw1ymtay004pw5o53himsjpg",
+              "cmw1ympcu001vw5o5t48ckjnq"
+            ]
+          },
+          {
+            "projectId": "cmw1ympk7002rw5o5zl3tkrm8",
+            "finalAssetId": "cmw1ymppc003ow5o56zn95c7p",
+            "sha256": "5dc02df589f1aac3fd766cac836ec55b6a5482e6b26b93f5f72bbb9712703f65",
+            "packageId": "cmw1yodg0008hw5o5ba62tumx",
+            "variantVersionIds": [
+              "cmw1ympli003bw5o5dsvkyvap",
+              "cmw1ympla0037w5o5h6tnw32e"
+            ]
+          }
+        ],
+        "historicalPackageId": "cmw1ymt7v004jw5o5f1s86t5c",
+        "currentPackageIds": [
+          "cmw1yoa05007nw5o5m4f00dk8",
+          "cmw1yodg0008hw5o5ba62tumx"
+        ],
+        "importedRealVideos": 2,
+        "replacementRealRenderCount": 1,
+        "publishJobs": 0,
+        "browserErrors": []
+      }
+    },
+    {
+      "name": "same-component-archive-and-explicit-reprepare-idempotency",
+      "at": "2026-11-04T10:19:34.065Z",
+      "details": {
+        "projectId": "cmw1ympk7002rw5o5zl3tkrm8",
+        "archivedPackageIds": [
+          "cmw1yodg0008hw5o5ba62tumx",
+          "cmw1yszks008sw5o544c81atf"
+        ],
+        "currentPackageId": "cmw1yt2ae0093w5o547cbcpwx",
+        "newIntentKeys": true,
+        "additionalRenderExecutions": 0
+      }
+    }
+  ],
+  "status": "passed",
+  "completedAt": "2026-11-04T10:21:09.803Z",
+  "supplementalEvidence": {
+    "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-work-review-af0DzY",
+    "stage": {
+      "name": "canonical-review-snapshot-and-stale-handoff-ui-followup",
+      "at": "2026-11-04T10:11:53.378Z",
+      "details": {
+        "outputs": [
+          {
+            "projectId": "cmw1y82nw0019w5inh7h0a6z6",
+            "finalAssetId": "cmw1y9g5z0070w5in8dlsa20y",
+            "sha256": "3c5f820d1d700019017ba2c81edfe9bb117eb990f9a66b58a71be8df85bdfbd9",
+            "packageId": "cmw1ye6c50001w5dvot485sob",
+            "variantVersionIds": [
+              "cmw1y877z004pw5inmcvqclyb",
+              "cmw1y82q1001vw5initcgmvyx"
+            ]
+          },
+          {
+            "projectId": "cmw1y830f002rw5inpczy3iqs",
+            "finalAssetId": "cmw1y837d003ow5instc6dp0h",
+            "sha256": "5dc02df589f1aac3fd766cac836ec55b6a5482e6b26b93f5f72bbb9712703f65",
+            "packageId": "cmw1yj6uk000fw5ijebwl4wip",
+            "variantVersionIds": [
+              "cmw1yj66c0001w5ijy4u9adu5",
+              "cmw1y832y0037w5in5oycx9le"
+            ]
+          }
+        ],
+        "staleNativeEntryHidden": true,
+        "staleCopyDisabled": true,
+        "versionAcknowledgementReset": true,
+        "additionalRenderExecutions": 0,
+        "externalRequests": []
+      }
+    },
+    "queueReturnsToReview": true,
+    "manualHandoffRegression": {
+      "workspaceId": "cmw1y825y0002w5inutvuo2kc",
+      "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-work-review-af0DzY",
+      "packageId": "cmw1ye6c50001w5dvot485sob",
+      "positivePrepareAndStartVerified": true,
+      "staleStartRejected": true,
+      "localJobs": [
+        {
+          "jobId": "cmw1ywyln0099w5o5asrpv9r3",
+          "status": "cancelled"
+        },
+        {
+          "jobId": "cmw1ywyls009dw5o5ohrjyyxp",
+          "status": "cancelled"
+        }
+      ],
+      "complete": false,
+      "releaseReceipts": 0,
+      "externalDelivery": false,
+      "observedBeforeCleanup": [
+        {
+          "jobId": "cmw1ywyln0099w5o5asrpv9r3",
+          "status": "failed"
+        },
+        {
+          "jobId": "cmw1ywyls009dw5o5ohrjyyxp",
+          "status": "scheduled"
+        }
+      ],
+      "cancelledThroughUi": true,
+      "cancellationReplayVerified": true,
+      "cleanup": "Both stale local tasks cancelled; original records retained, no success receipts."
+    }
+  },
+  "currentFinalState": {
+    "works": [
+      {
+        "projectId": "cmw1ympbg0019w5o5dltg0xfs",
+        "assetId": "cmw1yo7cx006ww5o5se5rqlld",
+        "packageId": "cmw1yoa05007nw5o5m4f00dk8",
+        "variantVersionIds": [
+          "cmw1ymtay004pw5o53himsjpg",
+          "cmw1ympcu001vw5o5t48ckjnq"
+        ],
+        "releaseComplete": false
+      },
+      {
+        "projectId": "cmw1ympk7002rw5o5zl3tkrm8",
+        "assetId": "cmw1ymppc003ow5o56zn95c7p",
+        "packageId": "cmw1yt2ae0093w5o547cbcpwx",
+        "variantVersionIds": [
+          "cmw1ympli003bw5o5dsvkyvap",
+          "cmw1ympla0037w5o5h6tnw32e"
+        ],
+        "releaseComplete": false
+      }
+    ],
+    "publishJobs": 0,
+    "externalPublication": false
+  },
+  "verification": {
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "apiTests": "passed",
+    "webTests": "passed",
+    "sharedTests": "passed",
+    "batchTransactionContract": "passed",
+    "focusedEslint": "passed",
+    "diffWhitespace": "passed",
+    "manualCancellationContract": "passed",
+    "staleManualCancellationUiAndReplay": "passed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "persistent project conversation",
+    "concurrent duplicate message one record",
+    "changed payload conflict",
+    "role injection rejected",
+    "legacy append bypass blocked",
+    "viewer and workspace boundaries",
+    "database binding immutable",
+    "browser save/reload",
+    "Brief fields versioned and restored",
+    "375px no overflow"
+  ],
+  "modelExecution": false,
+  "externalPublishing": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "milestone": "M3",
+  "checks": [
+    "原 Runtime 实际渲染，非 dry-run",
+    "准备检查/授权/Task/Run/Event",
+    "并发启动同任务且一条 Run"
+  ],
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "cmw3x9nvq0031w5nod19e6sm9",
+  "externalPublishing": false
+}

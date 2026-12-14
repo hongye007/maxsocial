@@ -1,0 +1,970 @@
+{
+  "date": "2026-11-05",
+  "workflowAcceptancePassed": true,
+  "humanTrialCompleted": false,
+  "fullHumanListeningCompleted": false,
+  "humanReleaseApproval": false,
+  "externalPublication": false,
+  "businessReleaseComplete": false,
+  "operations": {
+    "startedAt": "2026-11-04T21:38:42.894Z",
+    "status": "passed",
+    "root": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105",
+    "workspaceId": "cmw2m01a10002w5265mxpnn92",
+    "trialType": "assistant-driven real UI operation, not an independent human usability study",
+    "actions": [
+      {
+        "name": "agent-workflow:open work review",
+        "category": "normal",
+        "at": "2026-11-04T21:38:43.716Z",
+        "elapsedMs": 461
+      },
+      {
+        "name": "agent-workflow:open work review",
+        "category": "normal",
+        "at": "2026-11-04T21:39:28.717Z",
+        "elapsedMs": 570
+      },
+      {
+        "name": "agent-workflow/youtube:edit",
+        "category": "normal",
+        "at": "2026-11-04T21:39:29.442Z",
+        "elapsedMs": 455
+      },
+      {
+        "name": "agent-workflow/youtube:title",
+        "category": "normal",
+        "at": "2026-11-04T21:39:29.448Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "agent-workflow/youtube:body",
+        "category": "normal",
+        "at": "2026-11-04T21:39:29.456Z",
+        "elapsedMs": 7
+      },
+      {
+        "name": "agent-workflow/youtube:revision reason",
+        "category": "normal",
+        "at": "2026-11-04T21:39:29.460Z",
+        "elapsedMs": 4
+      },
+      {
+        "name": "agent-workflow/youtube:stale save",
+        "category": "negative",
+        "at": "2026-11-04T21:39:32.393Z",
+        "elapsedMs": 30
+      },
+      {
+        "name": "agent-workflow/youtube:cancel stale draft",
+        "category": "negative",
+        "at": "2026-11-04T21:39:32.439Z",
+        "elapsedMs": 28
+      },
+      {
+        "name": "agent-workflow/youtube:reload current editor",
+        "category": "negative",
+        "at": "2026-11-04T21:39:32.474Z",
+        "elapsedMs": 34
+      },
+      {
+        "name": "restore intended title",
+        "category": "negative",
+        "at": "2026-11-04T21:39:32.478Z",
+        "elapsedMs": 4
+      },
+      {
+        "name": "restore intended body",
+        "category": "negative",
+        "at": "2026-11-04T21:39:32.489Z",
+        "elapsedMs": 9
+      },
+      {
+        "name": "restore intended edit note",
+        "category": "negative",
+        "at": "2026-11-04T21:39:32.495Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "agent-workflow/youtube:save version",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.524Z",
+        "elapsedMs": 28
+      },
+      {
+        "name": "agent-workflow/tiktok:edit",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.624Z",
+        "elapsedMs": 25
+      },
+      {
+        "name": "agent-workflow/tiktok:title",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.629Z",
+        "elapsedMs": 4
+      },
+      {
+        "name": "agent-workflow/tiktok:body",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.634Z",
+        "elapsedMs": 5
+      },
+      {
+        "name": "agent-workflow/tiktok:revision reason",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.641Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "agent-workflow/tiktok:save version",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.674Z",
+        "elapsedMs": 33
+      },
+      {
+        "name": "agent-workflow/youtube:cancel old reason",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.784Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "agent-workflow/youtube:cancel old handoff",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.825Z",
+        "elapsedMs": 41
+      },
+      {
+        "name": "agent-workflow/tiktok:cancel old reason",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.923Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "agent-workflow/tiktok:cancel old handoff",
+        "category": "normal",
+        "at": "2026-11-04T21:39:32.959Z",
+        "elapsedMs": 36
+      },
+      {
+        "name": "agent-workflow:select recipe",
+        "category": "normal",
+        "at": "2026-11-04T21:39:33.047Z",
+        "elapsedMs": 3
+      },
+      {
+        "name": "agent-workflow:revised project directory",
+        "category": "normal",
+        "at": "2026-11-04T21:39:33.053Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "agent-workflow:check revised project",
+        "category": "normal",
+        "at": "2026-11-04T21:39:34.385Z",
+        "elapsedMs": 39
+      },
+      {
+        "name": "agent-workflow:start replacement",
+        "category": "normal",
+        "at": "2026-11-04T21:39:39.733Z",
+        "elapsedMs": 32
+      },
+      {
+        "name": "agent-workflow:open work review",
+        "category": "normal",
+        "at": "2026-11-04T21:40:10.812Z",
+        "elapsedMs": 129
+      },
+      {
+        "name": "agent-workflow/tiktok:acknowledge current version",
+        "category": "normal",
+        "at": "2026-11-04T21:41:09.729Z",
+        "elapsedMs": 34
+      },
+      {
+        "name": "agent-workflow/tiktok:review note",
+        "category": "normal",
+        "at": "2026-11-04T21:41:09.734Z",
+        "elapsedMs": 5
+      },
+      {
+        "name": "agent-workflow/tiktok:submit review",
+        "category": "normal",
+        "at": "2026-11-04T21:41:09.769Z",
+        "elapsedMs": 35
+      },
+      {
+        "name": "agent-workflow/tiktok:approve version",
+        "category": "normal",
+        "at": "2026-11-04T21:41:09.924Z",
+        "elapsedMs": 43
+      },
+      {
+        "name": "agent-workflow/youtube:acknowledge current version",
+        "category": "normal",
+        "at": "2026-11-04T21:41:10.040Z",
+        "elapsedMs": 25
+      },
+      {
+        "name": "agent-workflow/youtube:review note",
+        "category": "normal",
+        "at": "2026-11-04T21:41:10.044Z",
+        "elapsedMs": 3
+      },
+      {
+        "name": "agent-workflow/youtube:submit review",
+        "category": "normal",
+        "at": "2026-11-04T21:41:10.074Z",
+        "elapsedMs": 29
+      },
+      {
+        "name": "agent-workflow/youtube:approve version",
+        "category": "normal",
+        "at": "2026-11-04T21:41:10.207Z",
+        "elapsedMs": 33
+      },
+      {
+        "name": "agent-workflow:load revised final",
+        "category": "normal",
+        "at": "2026-11-04T21:41:10.308Z",
+        "elapsedMs": 25
+      },
+      {
+        "name": "agent-workflow:play revised final",
+        "category": "normal",
+        "at": "2026-11-04T21:41:10.404Z",
+        "elapsedMs": 5
+      },
+      {
+        "name": "agent-workflow:final review note",
+        "category": "normal",
+        "at": "2026-11-04T21:41:11.283Z",
+        "elapsedMs": 4
+      },
+      {
+        "name": "agent-workflow:approve current final",
+        "category": "normal",
+        "at": "2026-11-04T21:41:11.325Z",
+        "elapsedMs": 41
+      },
+      {
+        "name": "agent-workflow:prepare replacement package",
+        "category": "normal",
+        "at": "2026-11-04T21:41:13.662Z",
+        "elapsedMs": 21
+      },
+      {
+        "name": "agent-workflow:export reviewed bundle",
+        "category": "normal",
+        "at": "2026-11-04T21:41:13.859Z",
+        "elapsedMs": 50
+      },
+      {
+        "name": "agent-workflow:open saved exports",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.025Z",
+        "elapsedMs": 61
+      },
+      {
+        "name": "agent-workflow:download revised bundle",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.060Z",
+        "elapsedMs": 35
+      },
+      {
+        "name": "tools-boundaries:open work review",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.519Z",
+        "elapsedMs": 138
+      },
+      {
+        "name": "tools-boundaries/youtube:edit",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.778Z",
+        "elapsedMs": 22
+      },
+      {
+        "name": "tools-boundaries/youtube:title",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.786Z",
+        "elapsedMs": 7
+      },
+      {
+        "name": "tools-boundaries/youtube:body",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.800Z",
+        "elapsedMs": 13
+      },
+      {
+        "name": "tools-boundaries/youtube:revision reason",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.807Z",
+        "elapsedMs": 7
+      },
+      {
+        "name": "tools-boundaries/youtube:save version",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.843Z",
+        "elapsedMs": 35
+      },
+      {
+        "name": "tools-boundaries/tiktok:edit",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.941Z",
+        "elapsedMs": 21
+      },
+      {
+        "name": "tools-boundaries/tiktok:title",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.946Z",
+        "elapsedMs": 4
+      },
+      {
+        "name": "tools-boundaries/tiktok:body",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.952Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "tools-boundaries/tiktok:revision reason",
+        "category": "normal",
+        "at": "2026-11-04T21:41:14.959Z",
+        "elapsedMs": 7
+      },
+      {
+        "name": "tools-boundaries/tiktok:save version",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.001Z",
+        "elapsedMs": 41
+      },
+      {
+        "name": "tools-boundaries/youtube:cancel old reason",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.127Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "tools-boundaries/youtube:cancel old handoff",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.159Z",
+        "elapsedMs": 32
+      },
+      {
+        "name": "tools-boundaries/tiktok:cancel old reason",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.254Z",
+        "elapsedMs": 6
+      },
+      {
+        "name": "tools-boundaries/tiktok:cancel old handoff",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.292Z",
+        "elapsedMs": 37
+      },
+      {
+        "name": "tools-boundaries:select recipe",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.381Z",
+        "elapsedMs": 4
+      },
+      {
+        "name": "tools-boundaries:revised project directory",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.391Z",
+        "elapsedMs": 10
+      },
+      {
+        "name": "tools-boundaries:check revised project",
+        "category": "normal",
+        "at": "2026-11-04T21:41:15.431Z",
+        "elapsedMs": 37
+      },
+      {
+        "name": "tools-boundaries:start replacement",
+        "category": "normal",
+        "at": "2026-11-04T21:41:20.851Z",
+        "elapsedMs": 23
+      },
+      {
+        "name": "tools-boundaries/tiktok:acknowledge current version",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.023Z",
+        "elapsedMs": 27
+      },
+      {
+        "name": "tools-boundaries/tiktok:review note",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.027Z",
+        "elapsedMs": 3
+      },
+      {
+        "name": "tools-boundaries/tiktok:submit review",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.058Z",
+        "elapsedMs": 31
+      },
+      {
+        "name": "tools-boundaries/tiktok:approve version",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.198Z",
+        "elapsedMs": 37
+      },
+      {
+        "name": "tools-boundaries/youtube:acknowledge current version",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.307Z",
+        "elapsedMs": 30
+      },
+      {
+        "name": "tools-boundaries/youtube:review note",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.311Z",
+        "elapsedMs": 3
+      },
+      {
+        "name": "tools-boundaries/youtube:submit review",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.342Z",
+        "elapsedMs": 31
+      },
+      {
+        "name": "tools-boundaries/youtube:approve version",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.475Z",
+        "elapsedMs": 26
+      },
+      {
+        "name": "tools-boundaries:load revised final",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.592Z",
+        "elapsedMs": 32
+      },
+      {
+        "name": "tools-boundaries:play revised final",
+        "category": "normal",
+        "at": "2026-11-04T21:42:23.681Z",
+        "elapsedMs": 3
+      },
+      {
+        "name": "tools-boundaries:final review note",
+        "category": "normal",
+        "at": "2026-11-04T21:42:24.052Z",
+        "elapsedMs": 5
+      },
+      {
+        "name": "tools-boundaries:approve current final",
+        "category": "normal",
+        "at": "2026-11-04T21:42:24.092Z",
+        "elapsedMs": 40
+      },
+      {
+        "name": "tools-boundaries:prepare replacement package",
+        "category": "normal",
+        "at": "2026-11-04T21:42:26.925Z",
+        "elapsedMs": 28
+      },
+      {
+        "name": "tools-boundaries:export reviewed bundle",
+        "category": "normal",
+        "at": "2026-11-04T21:42:27.091Z",
+        "elapsedMs": 29
+      },
+      {
+        "name": "tools-boundaries:open saved exports",
+        "category": "normal",
+        "at": "2026-11-04T21:42:27.240Z",
+        "elapsedMs": 49
+      },
+      {
+        "name": "tools-boundaries:download revised bundle",
+        "category": "normal",
+        "at": "2026-11-04T21:42:27.275Z",
+        "elapsedMs": 35
+      }
+    ],
+    "apiChecks": 37,
+    "runtimeWaitMs": 121879,
+    "works": {
+      "cmw2m02570024w526is4o7jhh": {
+        "projectId": "cmw2m02570024w526is4o7jhh",
+        "slug": "agent-workflow",
+        "oldTaskId": "cmw2m06qv00aow526y2m5cqzk",
+        "oldFinalId": "cmw2m1dj800bow526m02hnygp",
+        "oldFinalSha256": "ea45df7dcdaea95f12fc7edefd5af9326e2982a711fad4cfac5da7dc40d13455",
+        "oldPackageId": "cmw2m32zn015sw526ky513pzz",
+        "originalVersions": [
+          {
+            "id": "cmw2m2x2c00sow52686xp3g9s",
+            "versionId": "cmw2m30eh014jw526gcf3gh8v"
+          },
+          {
+            "id": "cmw2m2x2300slw526zvctyp6b",
+            "versionId": "cmw2m2x3100sxw526abeieiyv"
+          }
+        ],
+        "startedAt": "2026-11-04T21:38:43.254Z",
+        "concurrentEditVerified": true,
+        "newTaskId": "cmw2n3o8r0017w5vpu4wmxnze",
+        "newFinalId": "cmw2n5lkv001zw5vprkzdcqxr",
+        "newFinalSha256": "59934c91ed120bbe24600349f509f3b17a8b002ec3d53f2d7a6f933e79c467f7",
+        "newPackageId": "cmw2n5op80039w5vpj41tuo8g",
+        "export": {
+          "sha256": "8ebcb89de5d46f6cfc01b503315d70cd5f40a1329984956fb06480fb8cf737c7",
+          "byteSize": 19931136,
+          "manifestSha256": "78bc64fb3264cb8188564b5d957e9bb8545beae90dd808cd32df75dfebbb089a",
+          "exportId": "9839d2c2-c4f5-432c-bb4b-7cf4041d6b0e",
+          "filename": "maxsocial-9839d2c2-c4f5-432c-bb4b-7cf4041d6b0e.tar",
+          "requestKey": "6a5b2c60-595e-4d28-a56e-829e8418c9db",
+          "packageId": "cmw2n5op80039w5vpj41tuo8g",
+          "projectId": "cmw2m02570024w526is4o7jhh",
+          "localArchive": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/maxsocial-9839d2c2-c4f5-432c-bb4b-7cf4041d6b0e.tar",
+          "independentDirectory": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/exports/agent-workflow"
+        },
+        "completedAt": "2026-11-04T21:41:14.259Z"
+      },
+      "cmw2m025x002nw526cd7z7a76": {
+        "projectId": "cmw2m025x002nw526cd7z7a76",
+        "slug": "tools-boundaries",
+        "oldTaskId": "cmw2m2u9l00o1w526a6dtw37k",
+        "oldFinalId": "cmw2m2v9h00pvw526ywq55s58",
+        "oldFinalSha256": "ab572caf817d43caa24521f986cfdebbe3ccabc6056c23aed9d5d9685881683a",
+        "oldPackageId": "cmw2m36rx016uw526350ddtj7",
+        "originalVersions": [
+          {
+            "id": "cmw2m2x4d00tcw5262t9jbuln",
+            "versionId": "cmw2m2x5900ttw526dtl7c7dk"
+          },
+          {
+            "id": "cmw2m2x4400t9w526uq0fc7l4",
+            "versionId": "cmw2m2x5100tlw526bupdovwh"
+          }
+        ],
+        "startedAt": "2026-11-04T21:41:14.381Z",
+        "newTaskId": "cmw2n5u9g004fw5vp16ocx5d7",
+        "newFinalId": "cmw2n76590058w5vp7kjztia4",
+        "newFinalSha256": "7c21088e5ab6e10d1d59bf41ccf4c0fbc86254041bca50ba6b84b8339e33b63f",
+        "newPackageId": "cmw2n798c006hw5vphoprrf45",
+        "export": {
+          "sha256": "4db28c151caf7c38ef83ccb75053cec57693f6a4d4178f4ac224f230c3e78ddd",
+          "byteSize": 18633728,
+          "manifestSha256": "3325f09a4a506707738be451b77a8c9159052376a678e49af33991962528219a",
+          "exportId": "b1665905-cae3-4a26-a1a6-341dd6bc4410",
+          "filename": "maxsocial-b1665905-cae3-4a26-a1a6-341dd6bc4410.tar",
+          "requestKey": "a503e6c1-973b-40fc-aa2e-4be736c7b503",
+          "packageId": "cmw2n798c006hw5vphoprrf45",
+          "projectId": "cmw2m025x002nw526cd7z7a76",
+          "localArchive": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/maxsocial-b1665905-cae3-4a26-a1a6-341dd6bc4410.tar",
+          "independentDirectory": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/exports/tools-boundaries"
+        },
+        "completedAt": "2026-11-04T21:42:27.415Z"
+      }
+    },
+    "externalPublication": false,
+    "runtimeId": "cmw2n2gdv0001w5vpwjcjh08h",
+    "completedAt": "2026-11-04T21:42:27.719Z",
+    "businessReleaseComplete": false,
+    "fullHumanListeningCompleted": false,
+    "operatorHumanStudyCompleted": false,
+    "cost": {
+      "normalUiActions": 72,
+      "negativeUiActions": 6,
+      "scriptedActionElapsedMs": 3327,
+      "runtimeWaitMs": 121879,
+      "apiVerificationCalls": 37,
+      "databaseWritesOutsideProductApi": 0,
+      "note": "Machine-observed assistant UI action counts, not human reading time or benchmarked productivity."
+    }
+  },
+  "content": {
+    "date": "2026-11-05",
+    "reviewType": "assistant visual/source check and independent local full-audio ASR; not a human listener study",
+    "episodes": [
+      {
+        "slug": "agent-workflow",
+        "revisionDirectory": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/episodes/agent-workflow",
+        "sources": [
+          {
+            "repo": "thedotmack/claude-mem",
+            "url": "https://github.com/thedotmack/claude-mem",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "vercel-labs/agent-desktop",
+            "url": "https://github.com/vercel-labs/agent-desktop",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "max-sixty/worktrunk",
+            "url": "https://github.com/max-sixty/worktrunk",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "JustVugg/colibri",
+            "url": "https://github.com/JustVugg/colibri",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "mattpocock/skills",
+            "url": "https://github.com/mattpocock/skills",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          }
+        ],
+        "subtitleCues": 27,
+        "subtitleEnd": 65.44,
+        "audioDuration": 65.36,
+        "scriptMatchesSubtitles": true,
+        "asrSimilarity": 0.9824561403508771,
+        "asrDifferences": [
+          {
+            "expected": "五",
+            "asr": "5"
+          },
+          {
+            "expected": "会话",
+            "asr": "绘画"
+          },
+          {
+            "expected": "性树",
+            "asr": "信数"
+          },
+          {
+            "expected": "树",
+            "asr": "数"
+          }
+        ],
+        "fullHumanListeningCompleted": false,
+        "revision": {
+          "reviewedAt": "2026-11-05",
+          "observationDate": "2026-11-04",
+          "change": "archive-date labels only; original narration and exact SRT retained",
+          "subtitleSha256": "170b5171e5e2f4bba664ca60c8c6e822274d6f610370a0a0609e52cf4fa48432",
+          "audioSha256": "e90bd537b736e348049f32847df9e6fe9e0cb983498ad7162c81931e2c126efd",
+          "fullHumanListeningCompleted": false,
+          "localAsrModel": "whisper.cpp medium zh",
+          "asrTextSimilarity": 0.9824561403508771,
+          "performanceIndependentlyTested": false
+        }
+      },
+      {
+        "slug": "tools-boundaries",
+        "revisionDirectory": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/episodes/tools-boundaries",
+        "sources": [
+          {
+            "repo": "spotify/portal-ai-plugins",
+            "url": "https://github.com/spotify/portal-ai-plugins",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "floci-io/floci",
+            "url": "https://github.com/floci-io/floci",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "Usagi-org/ai-goofish-monitor",
+            "url": "https://github.com/Usagi-org/ai-goofish-monitor",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "anomalyco/hex",
+            "url": "https://github.com/anomalyco/hex",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          },
+          {
+            "repo": "D4Vinci/Scrapling",
+            "url": "https://github.com/D4Vinci/Scrapling",
+            "observationDate": "2026-11-04",
+            "officialDocumentRecheckedAt": "2026-11-05",
+            "checks": {
+              "readme": true,
+              "metadata": true,
+              "screenshot": true,
+              "copiedScreenshot": true,
+              "starsSnapshot": true,
+              "trendingArchive": true
+            },
+            "performanceIndependentlyTested": false
+          }
+        ],
+        "subtitleCues": 27,
+        "subtitleEnd": 71.76,
+        "audioDuration": 71.68,
+        "scriptMatchesSubtitles": true,
+        "asrSimilarity": 0.9744318181818182,
+        "asrDifferences": [
+          {
+            "expected": "维",
+            "asr": "为"
+          },
+          {
+            "expected": "只",
+            "asr": "纸"
+          },
+          {
+            "expected": "oci",
+            "asr": "uxy"
+          },
+          {
+            "expected": "ex",
+            "asr": "acks"
+          },
+          {
+            "expected": "获",
+            "asr": "或"
+          }
+        ],
+        "fullHumanListeningCompleted": false,
+        "revision": {
+          "reviewedAt": "2026-11-05",
+          "observationDate": "2026-11-04",
+          "change": "archive-date labels only; original narration and exact SRT retained",
+          "subtitleSha256": "e528382f12fea0de2a79c5e464e484639c64f7a7c21aca749d43ad6987f30f00",
+          "audioSha256": "4761461c9a954e01ce0e26fdce17aec4cb6a517c02a8a6fe24c62b758ba966b9",
+          "fullHumanListeningCompleted": false,
+          "localAsrModel": "whisper.cpp medium zh",
+          "asrTextSimilarity": 0.9744318181818182,
+          "performanceIndependentlyTested": false
+        }
+      }
+    ],
+    "externalPublication": false
+  },
+  "revisedMedia": {
+    "date": "2026-11-05",
+    "episodes": [
+      {
+        "projectId": "cmw2m02570024w526is4o7jhh",
+        "slug": "agent-workflow",
+        "taskId": "cmw2n3o8r0017w5vpu4wmxnze",
+        "finalSha256": "59934c91ed120bbe24600349f509f3b17a8b002ec3d53f2d7a6f933e79c467f7",
+        "video": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/runtime/cmw2n3o8r0017w5vpu4wmxnze/final.mp4",
+        "duration": 66.066667,
+        "dimensions": [
+          [
+            1440,
+            1920
+          ]
+        ],
+        "audioLevels": [
+          "mean_volume: -20.6 dB",
+          "max_volume: -1.2 dB"
+        ],
+        "qaFindings": [],
+        "sampledFrames": 19,
+        "contactSheet": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/revised-contact-agent-workflow.png",
+        "fullAudioAsrSimilarity": 0.9824561403508771,
+        "asrDifferences": [
+          {
+            "expected": "五",
+            "asr": "5"
+          },
+          {
+            "expected": "会话",
+            "asr": "绘画"
+          },
+          {
+            "expected": "性树",
+            "asr": "信数"
+          },
+          {
+            "expected": "树",
+            "asr": "数"
+          }
+        ],
+        "verbatimSubtitlesBurnedIn": false,
+        "subtitleStyle": "SRT-anchored semantic cards; original exact SRT retained as project sidecar",
+        "fullHumanListeningCompleted": false
+      },
+      {
+        "projectId": "cmw2m025x002nw526cd7z7a76",
+        "slug": "tools-boundaries",
+        "taskId": "cmw2n5u9g004fw5vp16ocx5d7",
+        "finalSha256": "7c21088e5ab6e10d1d59bf41ccf4c0fbc86254041bca50ba6b84b8339e33b63f",
+        "video": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/runtime/cmw2n5u9g004fw5vp16ocx5d7/final.mp4",
+        "duration": 72.4,
+        "dimensions": [
+          [
+            1440,
+            1920
+          ]
+        ],
+        "audioLevels": [
+          "mean_volume: -21.1 dB",
+          "max_volume: -1.7 dB"
+        ],
+        "qaFindings": [],
+        "sampledFrames": 19,
+        "contactSheet": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105/revised-contact-tools-boundaries.png",
+        "fullAudioAsrSimilarity": 0.9744318181818182,
+        "asrDifferences": [
+          {
+            "expected": "维",
+            "asr": "为"
+          },
+          {
+            "expected": "只",
+            "asr": "纸"
+          },
+          {
+            "expected": "oci",
+            "asr": "uxy"
+          },
+          {
+            "expected": "ex",
+            "asr": "acks"
+          },
+          {
+            "expected": "获",
+            "asr": "或"
+          }
+        ],
+        "verbatimSubtitlesBurnedIn": false,
+        "subtitleStyle": "SRT-anchored semantic cards; original exact SRT retained as project sidecar",
+        "fullHumanListeningCompleted": false
+      }
+    ],
+    "externalPublication": false,
+    "humanReleaseApproval": false
+  },
+  "terminal": {
+    "renders": [
+      {
+        "id": "cmw2n3o8r0017w5vpu4wmxnze",
+        "status": "completed",
+        "executions": 1
+      },
+      {
+        "id": "cmw2n5u9g004fw5vp16ocx5d7",
+        "status": "completed",
+        "executions": 1
+      }
+    ],
+    "counts": {
+      "waiting": 0,
+      "running": 0,
+      "blocked": 0,
+      "review_ready": 0,
+      "publish_ready": 2,
+      "completed": 0
+    },
+    "jobStates": [
+      {
+        "_count": 6,
+        "status": "cancelled"
+      }
+    ],
+    "queueCompleted": 0,
+    "productionLineagePreserved": true,
+    "historicalMediaBytes": [
+      {
+        "assetId": "cmw2m1dj800bow526m02hnygp",
+        "sha256": "ea45df7dcdaea95f12fc7edefd5af9326e2982a711fad4cfac5da7dc40d13455",
+        "preserved": true
+      },
+      {
+        "assetId": "cmw2m2v9h00pvw526ywq55s58",
+        "sha256": "ab572caf817d43caa24521f986cfdebbe3ccabc6056c23aed9d5d9685881683a",
+        "preserved": true
+      }
+    ]
+  },
+  "validation": {
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "apiTests": "passed",
+    "webTests": "passed",
+    "focusedEslint": "passed",
+    "workspaceBuild": "passed"
+  },
+  "normalReopenedWorkCount": 4,
+  "retainedRevisionRoot": "/Users/admin/Documents/MaxSocialContent/acceptance/operator-trial-20261105"
+}

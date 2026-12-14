@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { loadServerEnv } from '../../packages/config/dist/index.js';
+import { PrismaClient } from '../../packages/db/dist/index.js';
+import { seedFeedbackSources } from './helpers/feedback-source-fixture.mts';
+loadServerEnv(); const api=process.env.API_URL??'http://localhost:4000'; const video=process.env.MAXSOCIAL_FEEDBACK_TEST_VIDEO;
+if(!video)throw new Error('Set MAXSOCIAL_FEEDBACK_TEST_VIDEO to a real historical test MP4. No public posting.');
+const db=new PrismaClient(); const stamp=Date.now();
+async function raw(path:string,token?:string,body?:unknown){const response=await fetch(`${api}${path}`,{method:body===undefined?'GET':'POST',headers:{'content-type':'application/json',...(token?{authorization:`Bearer ${token}`}:{})},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(30000)});return{status:response.status,data:await response.json()};}
+async function call(path:string,token?:string,body?:unknown,expected=body===undefined?200:201){const result=await raw(path,token,body);assert.equal(result.status,expected,`${path}: ${JSON.stringify(result.data)}`);return result.data;}
+try{
+ const register=(suffix:string)=>call('/auth/register',undefined,{name:'Feedback contract',email:`feedback-contract-${stamp}-${suffix}@example.com`,password:'MaxSocial123!',workspaceName:`Feedback LOCAL ONLY ${suffix}`});
+ const owner=await register('owner');const outsider=await register('outside');const viewer=await register('viewer');
+ await call(`/workspaces/${owner.workspaceId}/members`,owner.token,{email:`feedback-contract-${stamp}-viewer@example.com`,role:'viewer'});
+ const base=`/workspaces/${owner.workspaceId}`;
+ const strategy=await call('/content-strategies/upsert',owner.token,{workspaceId:owner.workspaceId,name:'Feedback contract strategy',positioning:'Local observations',audience:'QA',audiencePromise:'No posts',contentPillars:['Evidence'],voice:'Clear',contentMix:{reach:40,trust:30,identity:30}});
+ const series=await call('/content-series',owner.token,{workspaceId:owner.workspaceId,strategyId:strategy.id,name:'Historical source series'});
+ await call(`${base}/production-defaults`,owner.token,{expectedRevision:0,recipeId:'github-trending-video',recipeVersion:'1.0.0',targetPlatforms:['youtube','tiktok']});
+ const {sources}=await seedFeedbackSources(call,api,owner,series.id,video);
+ const candidates=await call(`${base}/feedback-candidates`,owner.token);
+ assert.equal(candidates.candidates.length,2);assert.equal(candidates.excludedWorkCount,1);
+ const amp=candidates.candidates.find((entry:any)=>entry.projectId===sources[0].project.id);const weak=candidates.candidates.find((entry:any)=>entry.projectId===sources[1].project.id);
+ assert.equal(amp.evidence.action,'amplify');assert.deepEqual(amp.evidence.totals,{impressions:2000,engagements:200,clicks:0,shares:0,comments:0,saves:0});assert.equal(weak.evidence.action,'test');
+ const weekly=await call(`${base}/weekly-review`,owner.token);assert.equal(weekly.trackedPublishJobCount,4);assert.equal(weekly.totals.impressions,4000);assert.equal(weekly.totals.engagements,220);
+ await call(`${base}/feedback-candidates`,outsider.token,undefined,403);
+ const input={confirmation:'SAVE_FEEDBACK_REVIEW',requestKey:randomUUID(),windowStart:candidates.windowStart,windowEnd:candidates.windowEnd,note:'Immutable historical QA review, no real platform analytics.',decisions:[{projectId:amp.projectId,evidenceDigest:amp.evidenceDigest,action:'amplify',rationale:'Directional signal; verify repeatability, do not infer causality.'},{projectId:weak.projectId,evidenceDigest:weak.evidenceDigest,action:'stabilize',rationale:'Human override: preserve structure for a controlled follow-up despite low observed rate.'}]};
+ await call(`${base}/feedback-reviews`,viewer.token,input,403);
+ await call(`${base}/feedback-reviews`,owner.token,{...input,decisions:[...input.decisions,{projectId:sources[2].project.id,evidenceDigest:'0'.repeat(64),action:'amplify',rationale:'Partial work must not qualify.'}]},400);
+ assert.equal(await db.feedbackReview.count({where:{workspaceId:owner.workspaceId}}),0);
+ const saved=await Promise.all([call(`${base}/feedback-reviews`,owner.token,input),call(`${base}/feedback-reviews`,owner.token,input)]);assert.equal(saved[0].id,saved[1].id);
+ await call(`${base}/feedback-reviews`,owner.token,{...input,note:'Changed intent'},409);
+ const review=saved[0];const frozen=JSON.stringify(review.decisions);
+ await call(`${base}/publish-jobs/${amp.evidence.jobs[0].id}/metrics`,owner.token,{workspaceId:owner.workspaceId,publishJobId:amp.evidence.jobs[0].id,impressions:1000,engagements:2,snapshotAt:amp.evidence.jobs[0].metric.snapshotAt,source:'manual_correction',note:'Late correction with identical observation time.'});
+ await call(`${base}/feedback-reviews`,owner.token,{...input,requestKey:randomUUID()},409);
+ assert.equal(JSON.stringify((await call(`${base}/feedback-reviews`,owner.token,input)).decisions),frozen,'replay after new metrics returns the original frozen review');
+ const current=await call(`${base}/feedback-candidates?${new URLSearchParams({windowStart:candidates.windowStart,windowEnd:candidates.windowEnd})}`,owner.token);
+ const revision=await call(`${base}/feedback-reviews`,owner.token,{...input,requestKey:randomUUID(),parentReviewId:review.id,decisions:current.candidates.map((entry:any)=>({projectId:entry.projectId,evidenceDigest:entry.evidenceDigest,action:'hold',rationale:'Hold while reconciling corrected observations.'}))});
+ assert.equal(revision.parentReviewId,review.id);
+ await call(`${base}/feedback-reviews/${revision.id}/proposals`,owner.token,{requestKey:randomUUID(),strategyId:strategy.id,items:[{decisionId:revision.decisions[0].id,kind:'topic'}]},400);
+ const first=review.decisions.find((entry:any)=>entry.projectId===amp.projectId);const second=review.decisions.find((entry:any)=>entry.projectId===weak.projectId);
+ const proposal={requestKey:randomUUID(),strategyId:strategy.id,items:[{decisionId:first.id,kind:'series',seriesName:'Confirmed feedback-derived series'},{decisionId:second.id,kind:'topic'}]};
+ const projectCount=await db.contentProject.count({where:{workspaceId:owner.workspaceId}});const seriesCount=await db.contentSeries.count({where:{workspaceId:owner.workspaceId}});
+ const plans=await Promise.all([call(`${base}/feedback-reviews/${review.id}/proposals`,owner.token,proposal),call(`${base}/feedback-reviews/${review.id}/proposals`,owner.token,proposal)]);assert.equal(plans[0].id,plans[1].id);
+ assert.equal(await db.contentProject.count({where:{workspaceId:owner.workspaceId}}),projectCount);assert.equal(await db.contentSeries.count({where:{workspaceId:owner.workspaceId}}),seriesCount);
+ await call(`${base}/feedback-reviews/${review.id}/proposals`,owner.token,{...proposal,items:[{decisionId:revision.decisions[0].id,kind:'topic'}]},409);
+ const confirmations=await Promise.all([raw(`/content-plans/${plans[0].id}/confirm`,owner.token,{workspaceId:owner.workspaceId}),raw(`/content-plans/${plans[0].id}/confirm`,owner.token,{workspaceId:owner.workspaceId})]);assert.equal(confirmations.filter(entry=>entry.status===201).length,1);assert.ok(confirmations.some(entry=>[400,409].includes(entry.status)));
+ assert.equal(await db.contentProject.count({where:{workspaceId:owner.workspaceId}}),projectCount+2);assert.equal(await db.contentSeries.count({where:{workspaceId:owner.workspaceId}}),seriesCount+1);
+ const created=confirmations.find(entry=>entry.status===201)!.data.createdProjects;assert.ok(created.every((entry:any)=>entry.feedbackDecisionId));
+ const newSeries=await db.contentSeries.findFirstOrThrow({where:{workspaceId:owner.workspaceId,feedbackDecisionId:first.id},include:{productionDefault:true}});assert.equal(newSeries.productionDefault?.recipeVersion,'1.0.0');
+ const queue=await call(`${base}/production-queue`,owner.token);assert.ok(created.every((entry:any)=>queue.rows.find((row:any)=>row.projectId===entry.id).feedback.reviewId===review.id));
+ console.log('PASS: complete-target metrics only, latest cumulative observation/correction, future exclusion, RBAC, immutable review + revision lineage, stale-evidence conflict, idempotent proposals, no pre-confirm creation, concurrent confirmation and queue/default provenance. Source media reused; no follow-up rendering or external publishing in contract test.');
+}finally{await db.$disconnect();}

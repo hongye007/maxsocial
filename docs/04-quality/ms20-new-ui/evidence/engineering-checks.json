@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "externalPublishing": false,
+  "checks": {
+    "build": {
+      "log": "/tmp/ms20-new-ui-build.log",
+      "tail": [
+        "",
+        "○  (Static)   prerendered as static content",
+        "ƒ  (Dynamic)  server-rendered on demand"
+      ]
+    },
+    "typecheck": {
+      "log": "/tmp/ms20-new-ui-type.log",
+      "tail": [
+        "$ tsc -p tsconfig.json --noEmit"
+      ]
+    },
+    "lint": {
+      "log": "/tmp/ms20-new-ui-lint.log",
+      "tail": [
+        "$ eslint app src --max-warnings=0"
+      ]
+    },
+    "unit": {
+      "log": "/tmp/ms20-new-ui-tests.log",
+      "tail": [
+        "agent task progress tests passed",
+        "markdown message tests passed",
+        "queue operation results preserve work identity before production and after retries"
+      ]
+    },
+    "browser": {
+      "log": "/tmp/ms20-new-ui-smoke-final.log",
+      "tail": [
+        "PASS adopted Creator UI with persisted VS01 workflow"
+      ]
+    },
+    "productionCancellation": {
+      "log": "/tmp/ms20-new-ui-cancel.log",
+      "tail": [
+        "PASS real browser cancellation and project isolation"
+      ]
+    },
+    "electron": {
+      "log": "/tmp/ms20-new-ui-electron-final.log",
+      "tail": [
+        "PASS real Electron macOS shares current Project, FileVersion, approval and video preview"
+      ]
+    },
+    "domainRegression": {
+      "log": "/tmp/ms20-new-ui-domain-regression.log",
+      "tail": [
+        "PASS restarted services, exact approval state and legacy bypass guards"
+      ]
+    }
+  }
+}

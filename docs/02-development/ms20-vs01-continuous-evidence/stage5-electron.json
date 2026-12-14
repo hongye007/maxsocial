@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "platform": "macos",
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "realElectron": true,
+  "sharedWebApiFileVersion": true,
+  "preloadBridgePresent": true,
+  "videoPlaybackAdvanced": true,
+  "independentUserData": true,
+  "startedNewRuntime": false,
+  "externalPublishing": false
+}

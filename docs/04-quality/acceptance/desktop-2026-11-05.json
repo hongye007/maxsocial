@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-11-04T22:11:12.835Z",
+  "root": "/Users/admin/Documents/MaxSocialContent/acceptance/desktop-20261105",
+  "appPath": "/Users/admin/Applications/MaxSocial.app/Contents/MacOS/MaxSocial",
+  "status": "passed",
+  "platformDelivery": false,
+  "works": [
+    {
+      "projectId": "cmw2m02570024w526is4o7jhh",
+      "mediaPlayed": true,
+      "clipboardMatched": true,
+      "exportId": "9839d2c2-c4f5-432c-bb4b-7cf4041d6b0e",
+      "sha256": "8ebcb89de5d46f6cfc01b503315d70cd5f40a1329984956fb06480fb8cf737c7"
+    },
+    {
+      "projectId": "cmw2m025x002nw526cd7z7a76",
+      "mediaPlayed": true,
+      "clipboardMatched": true,
+      "exportId": "b1665905-cae3-4a26-a1a6-341dd6bc4410",
+      "sha256": "4db28c151caf7c38ef83ccb75053cec57693f6a4d4178f4ac224f230c3e78ddd"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.1",
+    "userData": "/Users/admin/Library/Application Support/MaxSocial",
+    "packaged": true,
+    "sandbox": true,
+    "contextIsolation": true
+  },
+  "preloadBridge": true,
+  "untrustedIpcBlocked": true,
+  "runtime": {
+    "configured": true,
+    "running": true,
+    "pid": 45618,
+    "runtimeId": "cmw2o8ebw0005w50pk7txbopi",
+    "workspaceId": "cmw2m01a10002w5265mxpnn92",
+    "name": "MaxSocial \u684c\u9762\u672c\u673a",
+    "apiUrl": "http://127.0.0.1:55576",
+    "startedAt": "2026-11-04T22:11:21.311Z",
+    "providers": [
+      {
+        "providerId": "codex_cli",
+        "configured": true
+      },
+      {
+        "providerId": "claude_cli",
+        "configured": true
+      },
+      {
+        "providerId": "opencode_cli",
+        "configured": true
+      },
+      {
+        "providerId": "doubao_voice",
+        "configured": false
+      },
+      {
+        "providerId": "hyperframes",
+        "configured": true
+      },
+      {
+        "providerId": "openmontage",
+        "configured": false
+      }
+    ]
+  },
+  "nativeRuntimeCheckTaskId": "cmw2o8hqg0009w50pcc5w0nl9",
+  "externalRequests": 0,
+  "completedAt": "2026-11-04T22:11:30.694Z",
+  "shutdownVerified": true,
+  "checks": {
+    "apiBuild": "passed",
+    "desktopTypecheck": "passed",
+    "desktopLint": "passed",
+    "desktopUnitTests": "passed",
+    "packageArm64": "passed"
+  },
+  "artifacts": {
+    "MaxSocial-0.1.1-arm64.dmg": {
+      "bytes": 114216840,
+      "sha256": "fccd123819ec05eef8e3604181c1d9770c661e8b5ecc2e1bf1de5875b919b97f"
+    },
+    "MaxSocial-0.1.1-arm64.zip": {
+      "bytes": 111987399,
+      "sha256": "6fb1d3699679289922f3f525c49dc3f0d1c35aafa8c214137b0ac809964c91bf"
+    }
+  }
+}

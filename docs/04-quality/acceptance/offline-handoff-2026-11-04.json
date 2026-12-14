@@ -1,0 +1,1816 @@
+{
+  "status": "passed",
+  "startedAt": "2026-11-04T10:59:43.123Z",
+  "root": "/Users/admin/Documents/MaxSocialContent/acceptance/offline-1793789983122",
+  "sourceAcceptance": "p1-full-chain-2026-11-04",
+  "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+  "sourceEpisodes": [
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/agent-workflow",
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/tools-boundaries"
+  ],
+  "sourceRuntimeRoot": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI",
+  "noNewProduction": true,
+  "externalPublication": false,
+  "exports": [
+    {
+      "sha256": "d073fc432e82bf4e241a668025eb7e80033c0d7187fa6c3a3c355a003151afd9",
+      "byteSize": 20007936,
+      "manifestSha256": "93902b2d6860e06bf895b5ea77690a5d719b77c489b3b3c577f1f518fb9fd8a9",
+      "exportId": "90a9e125-68d9-49dc-9752-c0b0f07308d2",
+      "filename": "maxsocial-90a9e125-68d9-49dc-9752-c0b0f07308d2.tar",
+      "requestKey": "8eb65c39-c90c-48e3-9aad-e2cd19920122",
+      "packageId": "cmw1znk3300qew55f2ic62eli",
+      "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+      "independentDirectory": "/Users/admin/Documents/MaxSocialContent/acceptance/offline-1793789983122/independent/cmw1zip3p00fdw55fuiodpbhe",
+      "verified": {
+        "status": "passed",
+        "exportId": "90a9e125-68d9-49dc-9752-c0b0f07308d2",
+        "packageId": "cmw1znk3300qew55f2ic62eli",
+        "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+        "files": 13,
+        "manifestSha256": "93902b2d6860e06bf895b5ea77690a5d719b77c489b3b3c577f1f518fb9fd8a9",
+        "businessReleaseComplete": false
+      },
+      "currentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+      "assetIds": [
+        "cmw1zl2ti00ihw55fjpgfdjou",
+        "cmw1zl2ti00igw55fwi77jxvd",
+        "cmw1zl2ti00ifw55frajxvtqs",
+        "cmw1zl2ti00iew55f1e7wtud7"
+      ]
+    },
+    {
+      "sha256": "6a48490cab4189622c495ef29b09f2e3153341a669cd8dcd85414a48771935c0",
+      "byteSize": 18668544,
+      "manifestSha256": "5c9a3a5388f75293b1fdc8b2cb2e57b440077b231c0a76b71e5a7824b54f2232",
+      "exportId": "5c0c1f19-7fd9-4c6e-ae74-983e1f01b74e",
+      "filename": "maxsocial-5c0c1f19-7fd9-4c6e-ae74-983e1f01b74e.tar",
+      "requestKey": "18e43de5-c8de-4b0a-9eac-79c4d096f9f1",
+      "packageId": "cmw1znujs00rgw55fqr0igczh",
+      "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+      "independentDirectory": "/Users/admin/Documents/MaxSocialContent/acceptance/offline-1793789983122/independent/cmw1zip5f00fnw55fbxhjuzym",
+      "verified": {
+        "status": "passed",
+        "exportId": "5c0c1f19-7fd9-4c6e-ae74-983e1f01b74e",
+        "packageId": "cmw1znujs00rgw55fqr0igczh",
+        "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+        "files": 13,
+        "manifestSha256": "5c9a3a5388f75293b1fdc8b2cb2e57b440077b231c0a76b71e5a7824b54f2232",
+        "businessReleaseComplete": false
+      },
+      "currentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+      "assetIds": [
+        "cmw1zn8c400mnw55fe59x3g22",
+        "cmw1zn8c400mlw55f3mmjftj0",
+        "cmw1zn8c400mkw55ftr0o6n56",
+        "cmw1zn8c400mjw55fcjdtz0wm"
+      ]
+    }
+  ],
+  "beforePids": {
+    "api": "8525",
+    "web": "7651"
+  },
+  "baseline": {
+    "rows": [
+      {
+        "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+        "state": "publish_ready",
+        "task": {
+          "id": "cmw1ziulu00hhw55f7zha6olo",
+          "status": "completed",
+          "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+          "retryOfTaskId": null,
+          "attempt": 1,
+          "leaseExpiresAt": null,
+          "failureReason": null,
+          "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/episodes/episode-a",
+          "lineage": [
+            {
+              "id": "cmw1ziulu00hhw55f7zha6olo",
+              "retryOfTaskId": null,
+              "status": "completed",
+              "attempt": 1
+            }
+          ],
+          "recipe": {
+            "id": "github-trending-video",
+            "fps": 30,
+            "name": "GitHub Trending V2",
+            "skill": "kvs-videocontent-maker/video",
+            "width": 1440,
+            "height": 1920,
+            "version": "1.0.0",
+            "taskKind": "render",
+            "providerId": "hyperframes",
+            "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+            "requiredRoles": [
+              "preview",
+              "final_video"
+            ],
+            "automaticRetry": false,
+            "requiredInputs": [
+              "preparedProjectDirectory"
+            ],
+            "timeoutSeconds": 1800,
+            "templateVersion": "v2",
+            "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+            "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/episodes/episode-a"
+          }
+        },
+        "packageId": "cmw1znk3300qew55f2ic62eli",
+        "batchId": "cmw1ziulk00hfw55fors74sgi"
+      },
+      {
+        "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+        "state": "publish_ready",
+        "task": {
+          "id": "cmw1zn7he00lvw55fs875gyd4",
+          "status": "completed",
+          "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+          "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+          "attempt": 4,
+          "leaseExpiresAt": null,
+          "failureReason": null,
+          "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/episodes/episode-b",
+          "lineage": [
+            {
+              "id": "cmw1zn7he00lvw55fs875gyd4",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "status": "completed",
+              "attempt": 4
+            },
+            {
+              "id": "cmw1zl8v900l0w55f875dfnoa",
+              "retryOfTaskId": "cmw1zl60v00k2w55fynzuyatg",
+              "status": "interrupted",
+              "attempt": 3
+            },
+            {
+              "id": "cmw1zl60v00k2w55fynzuyatg",
+              "retryOfTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "status": "failed",
+              "attempt": 2
+            },
+            {
+              "id": "cmw1zl5ry00jlw55ftnim8b52",
+              "retryOfTaskId": null,
+              "status": "cancelled",
+              "attempt": 1
+            }
+          ],
+          "recipe": {
+            "id": "github-trending-video",
+            "fps": 30,
+            "name": "GitHub Trending V2",
+            "skill": "kvs-videocontent-maker/video",
+            "width": 1440,
+            "height": 1920,
+            "version": "1.0.0",
+            "taskKind": "render",
+            "providerId": "hyperframes",
+            "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+            "requiredRoles": [
+              "preview",
+              "final_video"
+            ],
+            "automaticRetry": false,
+            "requiredInputs": [
+              "preparedProjectDirectory"
+            ],
+            "timeoutSeconds": 1800,
+            "templateVersion": "v2",
+            "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+            "preparedProjectDirectory": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-p1-chain-xKF7wI/episodes/episode-b"
+          }
+        },
+        "packageId": "cmw1znujs00rgw55fqr0igczh",
+        "batchId": "cmw1zl5rr00jjw55f82dojy5h"
+      }
+    ],
+    "works": [
+      {
+        "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+        "review": {
+          "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+          "archived": false,
+          "requiredPlatforms": [
+            "tiktok",
+            "youtube"
+          ],
+          "task": {
+            "id": "cmw1ziulu00hhw55f7zha6olo",
+            "kind": "render",
+            "status": "completed",
+            "retryOfTaskId": null,
+            "rootTaskId": null
+          },
+          "final": {
+            "id": "cmw1zl2ti00iew55f1e7wtud7",
+            "agentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "reviewStatus": "approved",
+            "metadata": {
+              "runId": "cmw1ziux900hrw55fzykre5jm",
+              "attempt": 1,
+              "lineage": {
+                "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "sourceRunId": "cmw1ziux900hrw55fzykre5jm",
+                "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "retryOfTaskId": null,
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "final_video",
+                "width": 1440,
+                "dryRun": false,
+                "height": 1920,
+                "sha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771",
+                "duration": 66.066667,
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": null,
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1ziulk00hfw55fors74sgi",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          "variants": [
+            {
+              "id": "cmw1znao000njw55fn7buakgf",
+              "platform": "tiktok",
+              "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+              "body": "五个开源项目，先看能力，再看边界。\nclaude-mem / agent-desktop / worktrunk / colibri / skills\n观察日期：2026-11-04；编号非热榜名次。依据官方文档与仓库截图，未作独立性能测试。\n你想先验证哪个？\n#开源 #开发工具 #工作流\n来源：https://github.com/thedotmack/claude-mem https://github.com/vercel-labs/agent-desktop https://github.com/max-sixty/worktrunk https://github.com/JustVugg/colibri https://github.com/mattpocock/skills",
+              "status": "approved",
+              "currentVersionId": "cmw1zngr700pqw55faqll38sf"
+            },
+            {
+              "id": "cmw1znant00ngw55fu1bmn0qg",
+              "platform": "youtube",
+              "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+              "body": "给 Agent 补能力：记忆、桌面、工作区与本地推理\n\n本期观察 2026-11-04 GitHub 当日榜中的五个项目。画面编号仅为本期观察顺序，并非榜单名次。\n\n1. thedotmack/claude-mem：跨会话保存工具观察与上下文\nhttps://github.com/thedotmack/claude-mem\n\n2. vercel-labs/agent-desktop：通过系统可访问性树操作桌面\nhttps://github.com/vercel-labs/agent-desktop\n\n3. max-sixty/worktrunk：管理面向并行任务的 Git 工作区\nhttps://github.com/max-sixty/worktrunk\n\n4. JustVugg/colibri：分层加载模型专家的推理引擎\nhttps://github.com/JustVugg/colibri\n\n5. mattpocock/skills：可组合的工程任务技能集合\nhttps://github.com/mattpocock/skills\n\n素材为官方仓库页面截图；本期说明依据官方文档，未独立测试性能、隐私或云端兼容性。使用前请核对权限、数据授权与部署条件。\n\n你最想先验证哪项能力？\n#开源项目 #开发工具 #工作流",
+              "status": "approved",
+              "currentVersionId": "cmw1znaop00nqw55f6vcinmko"
+            }
+          ],
+          "blockers": [],
+          "digest": "a95f45ae7ea859341a713d283880e7342ec625d7eda529c95d06875ee857a26e",
+          "ready": true,
+          "canReview": true,
+          "preparedPackageId": "cmw1znk3300qew55f2ic62eli"
+        },
+        "tasks": [
+          {
+            "id": "cmw1ziqfy00g1w55fvx0fxrcs",
+            "kind": "prepared_project_check",
+            "status": "completed",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": null
+          },
+          {
+            "id": "cmw1zitay00gzw55fhe1m5tri",
+            "kind": "prepared_project_check",
+            "status": "completed",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": null
+          },
+          {
+            "id": "cmw1ziulu00hhw55f7zha6olo",
+            "kind": "render",
+            "status": "completed",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": null
+          }
+        ],
+        "assets": [
+          {
+            "id": "cmw1zl2ti00iew55f1e7wtud7",
+            "agentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "agentArtifactId": "cmw1zl2n500i7w55fp2tevujw",
+            "role": "final_video",
+            "reviewStatus": "approved",
+            "reviewedAt": "2026-11-04T10:43:08.173Z",
+            "reviewedById": "cmw1zint600e4w55fbpbytjgy",
+            "reviewNote": "Explicit local technical/editorial acceptance only; no actual public release is approved.",
+            "metadata": {
+              "runId": "cmw1ziux900hrw55fzykre5jm",
+              "attempt": 1,
+              "lineage": {
+                "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "sourceRunId": "cmw1ziux900hrw55fzykre5jm",
+                "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "retryOfTaskId": null,
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "final_video",
+                "width": 1440,
+                "dryRun": false,
+                "height": 1920,
+                "sha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771",
+                "duration": 66.066667,
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": null,
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1ziulk00hfw55fors74sgi",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zl2ti00ifw55frajxvtqs",
+            "agentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "agentArtifactId": "cmw1zl2rr00ibw55fhvcws6vd",
+            "role": "sources",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1ziux900hrw55fzykre5jm",
+              "attempt": 1,
+              "lineage": {
+                "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "sourceRunId": "cmw1ziux900hrw55fzykre5jm",
+                "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "retryOfTaskId": null,
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "sources",
+                "dryRun": false,
+                "sha256": "07d1e5452a9f305d7f8f5672d3748e236c9db1ce26b55254b88ef4d1b105729c",
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": null,
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1ziulk00hfw55fors74sgi",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zl2ti00igw55fwi77jxvd",
+            "agentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "agentArtifactId": "cmw1zl2sg00idw55fsng82tg4",
+            "role": "qa_report",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1ziux900hrw55fzykre5jm",
+              "attempt": 1,
+              "lineage": {
+                "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "sourceRunId": "cmw1ziux900hrw55fzykre5jm",
+                "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "retryOfTaskId": null,
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "qa_report",
+                "dryRun": false,
+                "sha256": "9802c752401bd577d0aa2ed7d679d30e49bf6e48283bfd722feb777b75bcc6dd",
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": null,
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1ziulk00hfw55fors74sgi",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zl2ti00ihw55fjpgfdjou",
+            "agentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "agentArtifactId": "cmw1zl2qu00i9w55fhrn95yiy",
+            "role": "script",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1ziux900hrw55fzykre5jm",
+              "attempt": 1,
+              "lineage": {
+                "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "sourceRunId": "cmw1ziux900hrw55fzykre5jm",
+                "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "retryOfTaskId": null,
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "script",
+                "dryRun": false,
+                "sha256": "09d76b2c39827fab8f2072fb0c130949a33056bf2766e3f376d3240792114aa3",
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": null,
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1ziulk00hfw55fors74sgi",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zl2ti00iiw55fy32ogcbx",
+            "agentTaskId": "cmw1ziulu00hhw55f7zha6olo",
+            "agentArtifactId": "cmw1zl2ki00i5w55fb9t58wef",
+            "role": "preview",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1ziux900hrw55fzykre5jm",
+              "attempt": 1,
+              "lineage": {
+                "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "sourceRunId": "cmw1ziux900hrw55fzykre5jm",
+                "sourceTaskId": "cmw1ziulu00hhw55f7zha6olo",
+                "retryOfTaskId": null,
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "preview",
+                "width": 480,
+                "dryRun": false,
+                "height": 640,
+                "sha256": "81c978550957f42a52e8e6775cca491149d9900c82dda9f0afe9d5775245a9e5",
+                "duration": 66.066667,
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": null,
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1ziulk00hfw55fors74sgi",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          }
+        ],
+        "audits": [
+          {
+            "id": "cmw1zncmn00ovw55fa8hupok5",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "content_variant.approved",
+            "entityType": "ContentVariant",
+            "entityId": "cmw1znant00ngw55fu1bmn0qg",
+            "metadata": {
+              "status": "approved",
+              "platform": "youtube",
+              "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+              "versionId": "cmw1znaop00nqw55f6vcinmko",
+              "reviewNote": "Local assistant review of this exact dated copy version only; no public-release authorization."
+            },
+            "createdAt": "2026-11-04T10:43:07.055Z"
+          },
+          {
+            "id": "cmw1znd9300p5w55fhuaavvh7",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "content_variant.approved",
+            "entityType": "ContentVariant",
+            "entityId": "cmw1znao000njw55fn7buakgf",
+            "metadata": {
+              "status": "approved",
+              "platform": "tiktok",
+              "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+              "versionId": "cmw1znap200nuw55fjcc0ndyb",
+              "reviewNote": "Local assistant review of this exact dated copy version only; no public-release authorization."
+            },
+            "createdAt": "2026-11-04T10:43:07.863Z"
+          },
+          {
+            "id": "cmw1zndht00paw55f7wv1sgsu",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "asset.reviewed",
+            "entityType": "Asset",
+            "entityId": "cmw1zl2ti00iew55f1e7wtud7",
+            "metadata": {
+              "note": "Explicit local technical/editorial acceptance only; no actual public release is approved.",
+              "status": "approved",
+              "recipeId": "github-trending-video",
+              "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+              "recipeVersion": "1.0.0",
+              "previousStatus": "pending"
+            },
+            "createdAt": "2026-11-04T10:43:08.177Z"
+          },
+          {
+            "id": "cmw1znjfa00pzw55fw6alslwn",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "content_variant.approved",
+            "entityType": "ContentVariant",
+            "entityId": "cmw1znao000njw55fn7buakgf",
+            "metadata": {
+              "status": "approved",
+              "platform": "tiktok",
+              "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+              "versionId": "cmw1zngr700pqw55faqll38sf",
+              "reviewNote": "Local assistant review of this exact dated copy version only; no public-release authorization."
+            },
+            "createdAt": "2026-11-04T10:43:15.863Z"
+          }
+        ],
+        "stages": [
+          {
+            "key": "brief",
+            "label": "Brief confirmed",
+            "completed": true,
+            "detail": "Work brief is available.",
+            "status": "done"
+          },
+          {
+            "key": "script",
+            "label": "Script or variants ready",
+            "completed": true,
+            "detail": "2 variants are attached.",
+            "status": "done"
+          },
+          {
+            "key": "assets",
+            "label": "Assets prepared",
+            "completed": true,
+            "detail": "5 assets are attached.",
+            "status": "done"
+          },
+          {
+            "key": "preview",
+            "label": "Preview available",
+            "completed": true,
+            "detail": "An uploaded preview is available.",
+            "status": "done"
+          },
+          {
+            "key": "final",
+            "label": "Final media ready",
+            "completed": true,
+            "detail": "Final media has been explicitly approved.",
+            "status": "done"
+          },
+          {
+            "key": "package",
+            "label": "Publish package ready",
+            "completed": true,
+            "detail": "A ready publish package exists.",
+            "status": "done"
+          },
+          {
+            "key": "release",
+            "label": "Release completed",
+            "completed": false,
+            "detail": "0/2 publish jobs completed; resolve pending or failed delivery.",
+            "status": "active"
+          }
+        ],
+        "targets": [
+          {
+            "platform": "youtube",
+            "item": {
+              "variantVersionId": "cmw1znaop00nqw55f6vcinmko",
+              "productionTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "variantId": "cmw1znant00ngw55fu1bmn0qg",
+              "platform": "youtube",
+              "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+              "body": "给 Agent 补能力：记忆、桌面、工作区与本地推理\n\n本期观察 2026-11-04 GitHub 当日榜中的五个项目。画面编号仅为本期观察顺序，并非榜单名次。\n\n1. thedotmack/claude-mem：跨会话保存工具观察与上下文\nhttps://github.com/thedotmack/claude-mem\n\n2. vercel-labs/agent-desktop：通过系统可访问性树操作桌面\nhttps://github.com/vercel-labs/agent-desktop\n\n3. max-sixty/worktrunk：管理面向并行任务的 Git 工作区\nhttps://github.com/max-sixty/worktrunk\n\n4. JustVugg/colibri：分层加载模型专家的推理引擎\nhttps://github.com/JustVugg/colibri\n\n5. mattpocock/skills：可组合的工程任务技能集合\nhttps://github.com/mattpocock/skills\n\n素材为官方仓库页面截图；本期说明依据官方文档，未独立测试性能、隐私或云端兼容性。使用前请核对权限、数据授权与部署条件。\n\n你最想先验证哪项能力？\n#开源项目 #开发工具 #工作流",
+              "reviewStatus": "approved",
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Confirm this is a YouTube video, Short, or community post handoff.",
+                "Attach thumbnail or video asset before publishing.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "media": [
+                {
+                  "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+                  "filename": "final.mp4",
+                  "contentType": "video/mp4",
+                  "byteSize": 19961359
+                }
+              ]
+            },
+            "job": {
+              "id": "cmw1znkn800qkw55f47qcppjg",
+              "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+              "publishPackageId": "cmw1znk3300qew55f2ic62eli",
+              "channelId": "cmw1znaqu00oiw55fx5fdbjkd",
+              "platform": "youtube",
+              "targetAccount": "youtube · P1 LOCAL UNBOUND ACCOUNT",
+              "nativeUrl": "https://studio.youtube.com/",
+              "retryOfJobId": null,
+              "rootJobId": null,
+              "status": "scheduled",
+              "provider": "manual_handoff",
+              "scheduledFor": "2026-11-04T10:43:17.444Z",
+              "failureReason": null,
+              "releaseUrl": null,
+              "externalId": null,
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Confirm this is a YouTube video, Short, or community post handoff.",
+                "Attach thumbnail or video asset before publishing.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "manualNote": "Manual handoff only. No adapter invocation.",
+              "publishedAt": null,
+              "createdAt": "2026-11-04T10:43:17.445Z",
+              "updatedAt": "2026-11-04T10:43:17.445Z",
+              "channel": {
+                "id": "cmw1znaqu00oiw55fx5fdbjkd",
+                "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+                "platform": "youtube",
+                "accountName": "youtube · P1 LOCAL UNBOUND ACCOUNT",
+                "accountHandle": null,
+                "connectionMode": "manual",
+                "authStatus": "manual",
+                "publishingMode": "manual_package",
+                "capabilities": {
+                  "metrics": true,
+                  "validation": true,
+                  "manualPackage": true,
+                  "automaticPublishing": true
+                },
+                "settings": null,
+                "lastPublishAt": null,
+                "issue": null,
+                "createdAt": "2026-11-04T10:43:04.614Z",
+                "updatedAt": "2026-11-04T10:43:04.614Z"
+              }
+            }
+          },
+          {
+            "platform": "tiktok",
+            "item": {
+              "variantVersionId": "cmw1zngr700pqw55faqll38sf",
+              "productionTaskId": "cmw1ziulu00hhw55f7zha6olo",
+              "variantId": "cmw1znao000njw55fn7buakgf",
+              "platform": "tiktok",
+              "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+              "body": "五个开源项目，先看能力，再看边界。\nclaude-mem / agent-desktop / worktrunk / colibri / skills\n观察日期：2026-11-04；编号非热榜名次。依据官方文档与仓库截图，未作独立性能测试。\n你想先验证哪个？\n#开源 #开发工具 #工作流\n来源：https://github.com/thedotmack/claude-mem https://github.com/vercel-labs/agent-desktop https://github.com/max-sixty/worktrunk https://github.com/JustVugg/colibri https://github.com/mattpocock/skills",
+              "reviewStatus": "approved",
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Attach final short video asset.",
+                "Check cover frame, caption, hashtags, and sound usage in TikTok.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "media": [
+                {
+                  "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+                  "filename": "final.mp4",
+                  "contentType": "video/mp4",
+                  "byteSize": 19961359
+                }
+              ]
+            },
+            "job": {
+              "id": "cmw1znknw00qow55f6qixooyx",
+              "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+              "publishPackageId": "cmw1znk3300qew55f2ic62eli",
+              "channelId": "cmw1znar400omw55fjgkqzamy",
+              "platform": "tiktok",
+              "targetAccount": "tiktok · P1 LOCAL UNBOUND ACCOUNT",
+              "nativeUrl": "https://www.tiktok.com/tiktokstudio",
+              "retryOfJobId": null,
+              "rootJobId": null,
+              "status": "scheduled",
+              "provider": "manual_handoff",
+              "scheduledFor": "2026-11-04T10:43:17.467Z",
+              "failureReason": null,
+              "releaseUrl": null,
+              "externalId": null,
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Attach final short video asset.",
+                "Check cover frame, caption, hashtags, and sound usage in TikTok.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "manualNote": "Manual handoff only. No adapter invocation.",
+              "publishedAt": null,
+              "createdAt": "2026-11-04T10:43:17.468Z",
+              "updatedAt": "2026-11-04T10:43:17.468Z",
+              "channel": {
+                "id": "cmw1znar400omw55fjgkqzamy",
+                "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+                "platform": "tiktok",
+                "accountName": "tiktok · P1 LOCAL UNBOUND ACCOUNT",
+                "accountHandle": null,
+                "connectionMode": "manual",
+                "authStatus": "manual",
+                "publishingMode": "manual_package",
+                "capabilities": {
+                  "metrics": true,
+                  "validation": true,
+                  "manualPackage": true,
+                  "automaticPublishing": true
+                },
+                "settings": null,
+                "lastPublishAt": null,
+                "issue": null,
+                "createdAt": "2026-11-04T10:43:04.625Z",
+                "updatedAt": "2026-11-04T10:43:04.625Z"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+        "review": {
+          "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+          "archived": false,
+          "requiredPlatforms": [
+            "tiktok",
+            "youtube"
+          ],
+          "task": {
+            "id": "cmw1zn7he00lvw55fs875gyd4",
+            "kind": "render",
+            "status": "completed",
+            "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+            "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52"
+          },
+          "final": {
+            "id": "cmw1zn8c400mjw55fcjdtz0wm",
+            "agentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "reviewStatus": "approved",
+            "metadata": {
+              "runId": "cmw1zn7wl00m4w55f0tz8x9fn",
+              "attempt": 4,
+              "lineage": {
+                "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+                "sourceRunId": "cmw1zl90r00l9w55f51migh48",
+                "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "final_video",
+                "width": 1440,
+                "dryRun": false,
+                "height": 1920,
+                "sha256": "f6bb7a000fbcc11a98891a97f5f69cadcc1095b38dbe2d2f2649904b0fc47265",
+                "duration": 72.4,
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1zl5rr00jjw55f82dojy5h",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          "variants": [
+            {
+              "id": "cmw1znapn00o3w55f4p810gvb",
+              "platform": "tiktok",
+              "title": "五个开源工具：插件、云模拟、监控与语音的边界",
+              "body": "五个开源项目，先看能力，再看边界。\nportal-ai-plugins / floci / ai-goofish-monitor / hex / Scrapling\n观察日期：2026-11-04；编号非热榜名次。依据官方文档与仓库截图，未作独立性能测试。\n你想先验证哪个？\n#开源 #开发工具 #工作流\n来源：https://github.com/spotify/portal-ai-plugins https://github.com/floci-io/floci https://github.com/Usagi-org/ai-goofish-monitor https://github.com/anomalyco/hex https://github.com/D4Vinci/Scrapling",
+              "status": "approved",
+              "currentVersionId": "cmw1znaqk00oew55fco2aesaa"
+            },
+            {
+              "id": "cmw1znapk00o0w55f2r4lnw09",
+              "platform": "youtube",
+              "title": "五个开源工具：插件、云模拟、监控与语音的边界",
+              "body": "五个开源工具：插件、云模拟、监控与语音的边界\n\n本期观察 2026-11-04 GitHub 当日榜中的五个项目。画面编号仅为本期观察顺序，并非榜单名次。\n\n1. spotify/portal-ai-plugins：把 Portal 工作流接入编码助手\nhttps://github.com/spotify/portal-ai-plugins\n\n2. floci-io/floci：面向开发和测试的本地 AWS 模拟器\nhttps://github.com/floci-io/floci\n\n3. Usagi-org/ai-goofish-monitor：带网页管理界面的商品监控工具\nhttps://github.com/Usagi-org/ai-goofish-monitor\n\n4. anomalyco/hex：在设备上转写并粘贴语音\nhttps://github.com/anomalyco/hex\n\n5. D4Vinci/Scrapling：从网页请求到抓取流程的 Python 框架\nhttps://github.com/D4Vinci/Scrapling\n\n素材为官方仓库页面截图；本期说明依据官方文档，未独立测试性能、隐私或云端兼容性。使用前请核对权限、数据授权与部署条件。\n\n你最想先验证哪项能力？\n#开源项目 #开发工具 #工作流",
+              "status": "approved",
+              "currentVersionId": "cmw1znaqa00oaw55fqlwohjkl"
+            }
+          ],
+          "blockers": [],
+          "digest": "da3ee92a686333425a89e417678edf3682b9afd114533d8fb3be5695bd3ee848",
+          "ready": true,
+          "canReview": true,
+          "preparedPackageId": "cmw1znujs00rgw55fqr0igczh"
+        },
+        "tasks": [
+          {
+            "id": "cmw1ziqgc00g5w55fp089236o",
+            "kind": "prepared_project_check",
+            "status": "completed",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": null
+          },
+          {
+            "id": "cmw1zl2xo00j3w55frs7aap2o",
+            "kind": "prepared_project_check",
+            "status": "completed",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": null
+          },
+          {
+            "id": "cmw1zl5ry00jlw55ftnim8b52",
+            "kind": "render",
+            "status": "cancelled",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": "cancelled"
+          },
+          {
+            "id": "cmw1zl60v00k2w55fynzuyatg",
+            "kind": "render",
+            "status": "failed",
+            "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+            "retryOfTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+            "retryMode": "checkpoint",
+            "attempt": 2,
+            "failureCode": "execution_failed"
+          },
+          {
+            "id": "cmw1zl6ar00kkw55fbjdza6a0",
+            "kind": "prepared_project_check",
+            "status": "completed",
+            "rootTaskId": null,
+            "retryOfTaskId": null,
+            "retryMode": null,
+            "attempt": 1,
+            "failureCode": null
+          },
+          {
+            "id": "cmw1zl8v900l0w55f875dfnoa",
+            "kind": "render",
+            "status": "interrupted",
+            "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+            "retryOfTaskId": "cmw1zl60v00k2w55fynzuyatg",
+            "retryMode": "restart",
+            "attempt": 3,
+            "failureCode": "lease_expired"
+          },
+          {
+            "id": "cmw1zn7he00lvw55fs875gyd4",
+            "kind": "render",
+            "status": "completed",
+            "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+            "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+            "retryMode": "checkpoint",
+            "attempt": 4,
+            "failureCode": null
+          }
+        ],
+        "assets": [
+          {
+            "id": "cmw1zn8c400mjw55fcjdtz0wm",
+            "agentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "agentArtifactId": "cmw1zn82m00mcw55f8855svwr",
+            "role": "final_video",
+            "reviewStatus": "approved",
+            "reviewedAt": "2026-11-04T10:43:27.312Z",
+            "reviewedById": "cmw1zint600e4w55fbpbytjgy",
+            "reviewNote": "Explicit local technical/editorial acceptance only; no actual public release is approved.",
+            "metadata": {
+              "runId": "cmw1zn7wl00m4w55f0tz8x9fn",
+              "attempt": 4,
+              "lineage": {
+                "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+                "sourceRunId": "cmw1zl90r00l9w55f51migh48",
+                "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "final_video",
+                "width": 1440,
+                "dryRun": false,
+                "height": 1920,
+                "sha256": "f6bb7a000fbcc11a98891a97f5f69cadcc1095b38dbe2d2f2649904b0fc47265",
+                "duration": 72.4,
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1zl5rr00jjw55f82dojy5h",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zn8c400mkw55ftr0o6n56",
+            "agentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "agentArtifactId": "cmw1zn8ad00miw55f32bw6y65",
+            "role": "qa_report",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1zn7wl00m4w55f0tz8x9fn",
+              "attempt": 4,
+              "lineage": {
+                "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+                "sourceRunId": "cmw1zl90r00l9w55f51migh48",
+                "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "qa_report",
+                "dryRun": false,
+                "sha256": "a2475fc52dd1dfa995c036fa16c8171d60f9f8d531cb7088dfb222e13c331bbc",
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1zl5rr00jjw55f82dojy5h",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zn8c400mlw55f3mmjftj0",
+            "agentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "agentArtifactId": "cmw1zn88000mew55fyzzeu2sq",
+            "role": "script",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1zn7wl00m4w55f0tz8x9fn",
+              "attempt": 4,
+              "lineage": {
+                "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+                "sourceRunId": "cmw1zl90r00l9w55f51migh48",
+                "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "script",
+                "dryRun": false,
+                "sha256": "c359f8f095639829c0c9afaa5bbe1027484e2f5ab15fe6d893fa7edd51d532e5",
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1zl5rr00jjw55f82dojy5h",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zn8c400mmw55fqhu3px8g",
+            "agentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "agentArtifactId": "cmw1zn7z700maw55f8uj9p89k",
+            "role": "preview",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1zn7wl00m4w55f0tz8x9fn",
+              "attempt": 4,
+              "lineage": {
+                "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+                "sourceRunId": "cmw1zl90r00l9w55f51migh48",
+                "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "sourceArtifactId": "cmw1zn5l900lnw55f5q5vxsyv"
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "preview",
+                "width": 480,
+                "dryRun": false,
+                "height": 640,
+                "sha256": "2d73468f9a276c95d5b172df5899850034aac3609694ed4cc6653132f43ec06f",
+                "duration": 72.4,
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1zl5rr00jjw55f82dojy5h",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          },
+          {
+            "id": "cmw1zn8c400mnw55fe59x3g22",
+            "agentTaskId": "cmw1zn7he00lvw55fs875gyd4",
+            "agentArtifactId": "cmw1zn89900mgw55fmasbdnlv",
+            "role": "sources",
+            "reviewStatus": "pending",
+            "reviewedAt": null,
+            "reviewedById": null,
+            "reviewNote": null,
+            "metadata": {
+              "runId": "cmw1zn7wl00m4w55f0tz8x9fn",
+              "attempt": 4,
+              "lineage": {
+                "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+                "sourceRunId": "cmw1zl90r00l9w55f51migh48",
+                "sourceTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+                "sourceArtifactId": null
+              },
+              "feedback": null,
+              "taskKind": "render",
+              "runtimeId": "cmw1zip7100fxw55fjfgpkuae",
+              "production": {
+                "role": "sources",
+                "dryRun": false,
+                "sha256": "a377931d521fe4f40d80e37bfd45c559b56ed4f2d7fa7f0de7bf041f60319800",
+                "recipeId": "github-trending-video",
+                "recipeVersion": "1.0.0"
+              },
+              "rootTaskId": "cmw1zl5ry00jlw55ftnim8b52",
+              "importedFrom": "agent_artifact",
+              "retryOfTaskId": "cmw1zl8v900l0w55f875dfnoa",
+              "batchProduction": {
+                "recipe": {
+                  "id": "github-trending-video",
+                  "fps": 30,
+                  "name": "GitHub Trending V2",
+                  "skill": "kvs-videocontent-maker/video",
+                  "width": 1440,
+                  "height": 1920,
+                  "version": "1.0.0",
+                  "taskKind": "render",
+                  "providerId": "hyperframes",
+                  "builderSha256": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+                  "requiredRoles": [
+                    "preview",
+                    "final_video"
+                  ],
+                  "automaticRetry": false,
+                  "requiredInputs": [
+                    "preparedProjectDirectory"
+                  ],
+                  "timeoutSeconds": 1800,
+                  "templateVersion": "v2",
+                  "validatorSha256": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8"
+                },
+                "batchId": "cmw1zl5rr00jjw55f82dojy5h",
+                "position": 0,
+                "revision": 1,
+                "defaultId": "cmw1zip6m00ftw55fl9rh1sr8",
+                "targetPlatforms": [
+                  "youtube",
+                  "tiktok"
+                ]
+              }
+            }
+          }
+        ],
+        "audits": [
+          {
+            "id": "cmw1znp7l00qsw55f4iou47o7",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "asset.reviewed",
+            "entityType": "Asset",
+            "entityId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "metadata": {
+              "note": "Local negative case: current final rejected before explicit reconsideration.",
+              "status": "rejected",
+              "recipeId": "github-trending-video",
+              "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+              "recipeVersion": "1.0.0",
+              "previousStatus": "pending"
+            },
+            "createdAt": "2026-11-04T10:43:23.361Z"
+          },
+          {
+            "id": "cmw1znq6f00qzw55fb43abh8g",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "content_variant.approved",
+            "entityType": "ContentVariant",
+            "entityId": "cmw1znapk00o0w55f2r4lnw09",
+            "metadata": {
+              "status": "approved",
+              "platform": "youtube",
+              "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+              "versionId": "cmw1znaqa00oaw55fqlwohjkl",
+              "reviewNote": "Local assistant review of this exact dated copy version only; no public-release authorization."
+            },
+            "createdAt": "2026-11-04T10:43:24.615Z"
+          },
+          {
+            "id": "cmw1znrzc00r9w55f1dsb5ayj",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "content_variant.approved",
+            "entityType": "ContentVariant",
+            "entityId": "cmw1znapn00o3w55f4p810gvb",
+            "metadata": {
+              "status": "approved",
+              "platform": "tiktok",
+              "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+              "versionId": "cmw1znaqk00oew55fco2aesaa",
+              "reviewNote": "Local assistant review of this exact dated copy version only; no public-release authorization."
+            },
+            "createdAt": "2026-11-04T10:43:26.953Z"
+          },
+          {
+            "id": "cmw1zns9f00rew55ffe8lenke",
+            "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+            "actorUserId": "cmw1zint600e4w55fbpbytjgy",
+            "action": "asset.reviewed",
+            "entityType": "Asset",
+            "entityId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "metadata": {
+              "note": "Explicit local technical/editorial acceptance only; no actual public release is approved.",
+              "status": "approved",
+              "recipeId": "github-trending-video",
+              "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+              "recipeVersion": "1.0.0",
+              "previousStatus": "rejected"
+            },
+            "createdAt": "2026-11-04T10:43:27.316Z"
+          }
+        ],
+        "stages": [
+          {
+            "key": "brief",
+            "label": "Brief confirmed",
+            "completed": true,
+            "detail": "Work brief is available.",
+            "status": "done"
+          },
+          {
+            "key": "script",
+            "label": "Script or variants ready",
+            "completed": true,
+            "detail": "2 variants are attached.",
+            "status": "done"
+          },
+          {
+            "key": "assets",
+            "label": "Assets prepared",
+            "completed": true,
+            "detail": "5 assets are attached.",
+            "status": "done"
+          },
+          {
+            "key": "preview",
+            "label": "Preview available",
+            "completed": true,
+            "detail": "An uploaded preview is available.",
+            "status": "done"
+          },
+          {
+            "key": "final",
+            "label": "Final media ready",
+            "completed": true,
+            "detail": "Final media has been explicitly approved.",
+            "status": "done"
+          },
+          {
+            "key": "package",
+            "label": "Publish package ready",
+            "completed": true,
+            "detail": "A ready publish package exists.",
+            "status": "done"
+          },
+          {
+            "key": "release",
+            "label": "Release completed",
+            "completed": false,
+            "detail": "0/2 publish jobs completed; resolve pending or failed delivery.",
+            "status": "active"
+          }
+        ],
+        "targets": [
+          {
+            "platform": "youtube",
+            "item": {
+              "variantVersionId": "cmw1znaqa00oaw55fqlwohjkl",
+              "productionTaskId": "cmw1zn7he00lvw55fs875gyd4",
+              "variantId": "cmw1znapk00o0w55f2r4lnw09",
+              "platform": "youtube",
+              "title": "五个开源工具：插件、云模拟、监控与语音的边界",
+              "body": "五个开源工具：插件、云模拟、监控与语音的边界\n\n本期观察 2026-11-04 GitHub 当日榜中的五个项目。画面编号仅为本期观察顺序，并非榜单名次。\n\n1. spotify/portal-ai-plugins：把 Portal 工作流接入编码助手\nhttps://github.com/spotify/portal-ai-plugins\n\n2. floci-io/floci：面向开发和测试的本地 AWS 模拟器\nhttps://github.com/floci-io/floci\n\n3. Usagi-org/ai-goofish-monitor：带网页管理界面的商品监控工具\nhttps://github.com/Usagi-org/ai-goofish-monitor\n\n4. anomalyco/hex：在设备上转写并粘贴语音\nhttps://github.com/anomalyco/hex\n\n5. D4Vinci/Scrapling：从网页请求到抓取流程的 Python 框架\nhttps://github.com/D4Vinci/Scrapling\n\n素材为官方仓库页面截图；本期说明依据官方文档，未独立测试性能、隐私或云端兼容性。使用前请核对权限、数据授权与部署条件。\n\n你最想先验证哪项能力？\n#开源项目 #开发工具 #工作流",
+              "reviewStatus": "approved",
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Confirm this is a YouTube video, Short, or community post handoff.",
+                "Attach thumbnail or video asset before publishing.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "media": [
+                {
+                  "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+                  "filename": "final.mp4",
+                  "contentType": "video/mp4",
+                  "byteSize": 18620433
+                }
+              ]
+            },
+            "job": {
+              "id": "cmw1znv3m00rmw55fmm7mz234",
+              "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+              "publishPackageId": "cmw1znujs00rgw55fqr0igczh",
+              "channelId": "cmw1znaqu00oiw55fx5fdbjkd",
+              "platform": "youtube",
+              "targetAccount": "youtube · P1 LOCAL UNBOUND ACCOUNT",
+              "nativeUrl": "https://studio.youtube.com/",
+              "retryOfJobId": null,
+              "rootJobId": null,
+              "status": "failed",
+              "provider": "manual_handoff",
+              "scheduledFor": "2026-11-04T10:43:30.993Z",
+              "failureReason": "Local acceptance stopped before any platform upload.",
+              "releaseUrl": null,
+              "externalId": null,
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Confirm this is a YouTube video, Short, or community post handoff.",
+                "Attach thumbnail or video asset before publishing.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "manualNote": "Local state test only; actual platform upload is disabled.",
+              "publishedAt": null,
+              "createdAt": "2026-11-04T10:43:30.994Z",
+              "updatedAt": "2026-11-04T10:43:34.810Z",
+              "channel": {
+                "id": "cmw1znaqu00oiw55fx5fdbjkd",
+                "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+                "platform": "youtube",
+                "accountName": "youtube · P1 LOCAL UNBOUND ACCOUNT",
+                "accountHandle": null,
+                "connectionMode": "manual",
+                "authStatus": "manual",
+                "publishingMode": "manual_package",
+                "capabilities": {
+                  "metrics": true,
+                  "validation": true,
+                  "manualPackage": true,
+                  "automaticPublishing": true
+                },
+                "settings": null,
+                "lastPublishAt": null,
+                "issue": null,
+                "createdAt": "2026-11-04T10:43:04.614Z",
+                "updatedAt": "2026-11-04T10:43:04.614Z"
+              }
+            }
+          },
+          {
+            "platform": "tiktok",
+            "item": {
+              "variantVersionId": "cmw1znaqk00oew55fco2aesaa",
+              "productionTaskId": "cmw1zn7he00lvw55fs875gyd4",
+              "variantId": "cmw1znapn00o3w55f4p810gvb",
+              "platform": "tiktok",
+              "title": "五个开源工具：插件、云模拟、监控与语音的边界",
+              "body": "五个开源项目，先看能力，再看边界。\nportal-ai-plugins / floci / ai-goofish-monitor / hex / Scrapling\n观察日期：2026-11-04；编号非热榜名次。依据官方文档与仓库截图，未作独立性能测试。\n你想先验证哪个？\n#开源 #开发工具 #工作流\n来源：https://github.com/spotify/portal-ai-plugins https://github.com/floci-io/floci https://github.com/Usagi-org/ai-goofish-monitor https://github.com/anomalyco/hex https://github.com/D4Vinci/Scrapling",
+              "reviewStatus": "approved",
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Attach final short video asset.",
+                "Check cover frame, caption, hashtags, and sound usage in TikTok.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "media": [
+                {
+                  "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+                  "filename": "final.mp4",
+                  "contentType": "video/mp4",
+                  "byteSize": 18620433
+                }
+              ]
+            },
+            "job": {
+              "id": "cmw1znv3x00rqw55fbla7m3sb",
+              "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+              "publishPackageId": "cmw1znujs00rgw55fqr0igczh",
+              "channelId": "cmw1znar400omw55fjgkqzamy",
+              "platform": "tiktok",
+              "targetAccount": "tiktok · P1 LOCAL UNBOUND ACCOUNT",
+              "nativeUrl": "https://www.tiktok.com/tiktokstudio",
+              "retryOfJobId": null,
+              "rootJobId": null,
+              "status": "scheduled",
+              "provider": "manual_handoff",
+              "scheduledFor": "2026-11-04T10:43:31.004Z",
+              "failureReason": null,
+              "releaseUrl": null,
+              "externalId": null,
+              "manualChecklist": [
+                "Copy the platform-specific title and body.",
+                "Confirm account identity and publish time.",
+                "Attach final short video asset.",
+                "Check cover frame, caption, hashtags, and sound usage in TikTok.",
+                "Paste the final URL back into MaxSocial after publishing."
+              ],
+              "manualNote": "Manual handoff only. No adapter invocation.",
+              "publishedAt": null,
+              "createdAt": "2026-11-04T10:43:31.005Z",
+              "updatedAt": "2026-11-04T10:43:31.005Z",
+              "channel": {
+                "id": "cmw1znar400omw55fjgkqzamy",
+                "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+                "platform": "tiktok",
+                "accountName": "tiktok · P1 LOCAL UNBOUND ACCOUNT",
+                "accountHandle": null,
+                "connectionMode": "manual",
+                "authStatus": "manual",
+                "publishingMode": "manual_package",
+                "capabilities": {
+                  "metrics": true,
+                  "validation": true,
+                  "manualPackage": true,
+                  "automaticPublishing": true
+                },
+                "settings": null,
+                "lastPublishAt": null,
+                "issue": null,
+                "createdAt": "2026-11-04T10:43:04.625Z",
+                "updatedAt": "2026-11-04T10:43:04.625Z"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "batches": [
+      {
+        "id": "cmw1zl5rr00jjw55f82dojy5h",
+        "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+        "createdAt": "2026-11-04T10:41:24.856Z",
+        "itemCount": 1,
+        "completed": false,
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 0,
+          "publish_ready": 1,
+          "completed": 0
+        }
+      },
+      {
+        "id": "cmw1ziulk00hfw55fors74sgi",
+        "seriesId": "cmw1zip2k00f5w55fs3mx4fv9",
+        "createdAt": "2026-11-04T10:39:37.065Z",
+        "itemCount": 1,
+        "completed": false,
+        "counts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 0,
+          "publish_ready": 1,
+          "completed": 0
+        }
+      }
+    ],
+    "counts": {
+      "waiting": 0,
+      "running": 0,
+      "blocked": 0,
+      "review_ready": 0,
+      "publish_ready": 2,
+      "completed": 0
+    }
+  },
+  "renderTaskCount": 5,
+  "negativeChecks": [
+    "viewer export forbidden",
+    "outsider forbidden",
+    "stale package rejected",
+    "request key bound to package",
+    "same-size payload tamper rejected",
+    "missing server bytes rejected",
+    "corrupt server bytes rejected",
+    "corrupt saved archive rejected"
+  ],
+  "runtimeDirectoriesHidden": true,
+  "afterPids": {
+    "api": "9261",
+    "web": "9260"
+  },
+  "restartedRuntimeStatus": "idle",
+  "completedAt": "2026-11-04T11:00:53.099Z",
+  "serviceRestartVerified": true,
+  "snapshotUnchanged": true,
+  "businessReleaseComplete": false,
+  "persistedPublishedJobs": 0,
+  "runtimeDirectoriesRestored": true,
+  "verification": {
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "apiTests": "passed",
+    "webTests": "passed",
+    "focusedEslint": "passed, zero warnings",
+    "postRestartBrowserDownloads": "passed, both archives checksum-matched; compact labels and no duplicate React keys",
+    "postRestartScreenshots": [
+      "/Users/admin/Documents/MaxSocialContent/acceptance/offline-1793789983122/after-restart-cmw1zip3p00fdw55fuiodpbhe.png",
+      "/Users/admin/Documents/MaxSocialContent/acceptance/offline-1793789983122/after-restart-cmw1zip5f00fnw55fbxhjuzym.png"
+    ]
+  }
+}

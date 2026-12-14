@@ -1,0 +1,35 @@
+{
+  "id": "news-spotlight",
+  "version": "4.0.0",
+  "name": "竖屏快讯放大镜",
+  "description": "对标头部 AI 快讯与实测号：9:16 原生竖屏暗色编辑底、顶部斜贴徽标与双行斜体大标题常驻、居中产品实录窗叠加弹出放大白卡，无框干净字幕，适合新品速报与功能实测。",
+  "category": "热点与实测",
+  "backdrop": "dots",
+  "motion": "punchy",
+  "surface": "elevated",
+  "layout": "poster",
+  "artDirection": "Sleek dark newsroom studio backdrop (#101218) with subtle halftone texture, crisp emerald-cyan spotlight accent, modern tech broadcast aesthetic, high contrast, no text",
+  "color": {
+    "ground": "#101218",
+    "paper": "#191D26",
+    "ink": "#F6F7FA",
+    "muted": "#9AA1B2",
+    "line": "#2C3242",
+    "accent": "#34D399",
+    "accentSoft": "#123329",
+    "onAccent": "#071712",
+    "caption": "#101218",
+    "captionInk": "#F6F7FA"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": { "card": 16, "small": 10 },
+  "shadow": {
+    "card": "0 16px 40px #00000044",
+    "floating": "0 24px 60px #00000066",
+    "caption": "none"
+  },
+  "pace": { "enterSeconds": 0.22, "holdSeconds": 0.9 }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "default home replaces dashboard",
+    "new shared navigation and settings shell",
+    "real project/inspiration/task data",
+    "Inbox sources preselected on creation",
+    "new UI creates real two-source project, confirms Brief and survives reload",
+    "edge-to-edge project list/activity/inspector",
+    "collapsed rail and canvas resize",
+    "real approved version playback",
+    "real asset versions",
+    "1440/1280/1024/768/430/375 no horizontal overflow",
+    "Chinese/English shell and home"
+  ],
+  "externalPublishing": false
+}

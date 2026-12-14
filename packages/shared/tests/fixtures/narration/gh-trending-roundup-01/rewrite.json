@@ -1,0 +1,13 @@
+{
+  "note": "Good-direction rewrite using only facts already in draft.json. Neutral frame instead of an invented theme; each item = Chinese identity + one demonstrable highlight; one proper noun per sentence.",
+  "direction": { "genre": "roundup", "audience": "每天用编码 Agent 写代码的开发者", "promise": "热榜前五，挑一个明天就用", "targetSeconds": 60, "basis": "按每秒 4.2 字，约 230 字", "narrationDensity": "full", "narrationTone": "conversational", "takeaway": "热榜前五，挑一个明天就用", "throughline": "frame", "hookPayoff": [2, 3, 4, 5, 6] },
+  "narration": [
+    "本周 GitHub 热榜，前五全是 AI 编程工具，挑你明天就能装上的。",
+    "第五名，阿里开源的审码工具，叫 Open Code Review。代码交给它，空指针和 XSS 直接标到具体哪一行。",
+    "再往前一名，是自动化平台 n8n 出的本机助手。它叫 nod，催发票、取消试用这种杂事交给它，动手前会先问你。",
+    "第三名来自浏览器团队，叫 Modern Web Guidance。它把现代网页写法教给编码助手，还能扫出旧写法。",
+    "榜二是谷歌实验室的 Stitch Design Skills。一行命令装上，编码助手就会做界面了。",
+    "榜首 Plannotator。AI 交出的方案，你直接在浏览器里圈点批注，一键发回去让它改。",
+    "挑一个，今晚装上试试。"
+  ]
+}

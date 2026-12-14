@@ -1,0 +1,123 @@
+{
+  "status": "passed_design_static_checks_only",
+  "contractVersion": "ms20-domain.v1",
+  "implementationStatus": "not_implemented",
+  "inputCommit": "ac6a122d9640dc885854c83ad157faf709f2cddc",
+  "date": "2026-11-05",
+  "timezone": "Asia/Shanghai",
+  "apiOperations": 50,
+  "criteriaTotal": 47,
+  "crossScenarios": 27,
+  "sourceFilesVerifiedUnchanged": 200,
+  "contracts": {
+    "006": {
+      "file": "MS20-006-project-lifecycle.md",
+      "criteria": 6,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    },
+    "007": {
+      "file": "MS20-007-sources-conversations-revisions.md",
+      "criteria": 6,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    },
+    "008": {
+      "file": "MS20-008-file-system.md",
+      "criteria": 7,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    },
+    "009": {
+      "file": "MS20-009-skills-templates-authorization.md",
+      "criteria": 6,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    },
+    "010": {
+      "file": "MS20-010-tasks-runs-events-approvals.md",
+      "criteria": 6,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    },
+    "011": {
+      "file": "MS20-011-cloud-local-electron.md",
+      "criteria": 9,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    },
+    "012": {
+      "file": "MS20-012-migration-rehearsal.md",
+      "criteria": 7,
+      "sections": "relation/state/API/permission/error/compatibility/acceptance"
+    }
+  },
+  "dependencies": {
+    "006": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "005"
+    ],
+    "007": [
+      "006"
+    ],
+    "010": [
+      "003",
+      "006"
+    ],
+    "008": [
+      "004",
+      "007",
+      "010"
+    ],
+    "009": [
+      "005",
+      "007",
+      "010"
+    ],
+    "011": [
+      "003",
+      "004",
+      "008",
+      "009",
+      "037-design-input"
+    ],
+    "012": [
+      "006",
+      "007",
+      "008",
+      "009",
+      "010",
+      "011"
+    ]
+  },
+  "checks": [
+    "JSON syntax/unique operation IDs",
+    "all catalog IDs match the unified API table",
+    "existing HTTP route alignment",
+    "all seven contract sections and acceptance IDs",
+    "document links and code-fence balance",
+    "shared project permission/digest/version references reviewed in 27 scenario specifications",
+    "seven-task dependency DAG acyclic",
+    "200 audited source hashes unchanged",
+    "documentation-only changed paths",
+    "git diff --check"
+  ],
+  "notRun": [
+    "database connection/schema/migration/rehearsal",
+    "runtime or Electron execution",
+    "real generation or external-send",
+    "new API/ACL/GC/sync implementation tests",
+    "Mermaid renderer"
+  ],
+  "documentSha256": {
+    "docs/01-architecture/maxsocial-2.0-contracts/00-unified-domain-contract.md": "b04eae5ed17e5314949b8adc2c9a8133119a78744a9bc6f8e7d73bc76916d726",
+    "docs/01-architecture/maxsocial-2.0-contracts/08-cross-contract-validation.md": "1ad87380fd13ca1224469faf16b1223a0f14cdf883e0d47bec31031b4ea84b69",
+    "docs/01-architecture/maxsocial-2.0-contracts/09-task-dependencies-and-acceptance.md": "d69702cc0d3ffa61d3a07d88e5076f770ad63ea399a3d2ad0d6af4c8608dc287",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-006-project-lifecycle.md": "a19e8e1a9b6ae5e4bb5fa8d829da2e2194ce0032da3309367ee0e1de40d23163",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-007-sources-conversations-revisions.md": "ebfb3a1958bd560b2b4571c99b10c1378106a6548199263ad36741b9967eb107",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-008-file-system.md": "07fe6e4dadd3eb09f1f8326f31b5dd489bbbe3577721d07fbbd4f4ec7beb38c0",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-009-skills-templates-authorization.md": "ccc486ece8a6ffe8c95475660dc57cc51e66d7968d99ec7e52311e6018bcc4a4",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-010-tasks-runs-events-approvals.md": "c48018ab9ca6e11427fc08773f0312ca8048ff3375118a37099e925a73b97a4e",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-011-cloud-local-electron.md": "3b5c5fa789119a46f1086303571ba39397f4262b10162676d53f326a0b1f8dd9",
+    "docs/01-architecture/maxsocial-2.0-contracts/MS20-012-migration-rehearsal.md": "f464f262e996f1efc7b096cfa123d92a293cac41049d62c4bdf25ec5b6dcd416",
+    "docs/01-architecture/maxsocial-2.0-contracts/README.md": "609fa765e22072c7897dea42f5a33be8ba2eeaabbee71f5a0b4fe2fa04c441b2",
+    "docs/01-architecture/maxsocial-2.0-contracts/api-contracts.json": "103a930d346290c97f0aae59d38c1b0b3cb30df3171873a825957b6479fb5d31"
+  }
+}

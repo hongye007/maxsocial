@@ -1,0 +1,23 @@
+{
+  "name": "@maxsocial/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "notification:digest-once": "MAXSOCIAL_WORKER_MODE=notification-digest-once tsx src/main.ts",
+    "notification:digest-scheduler": "MAXSOCIAL_WORKER_MODE=notification-digest-scheduler tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "test": "echo \"@maxsocial/worker: no tests yet\""
+  },
+  "dependencies": {
+    "@maxsocial/config": "workspace:*",
+    "@maxsocial/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

@@ -1,0 +1,16 @@
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'google_business';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'dribbble';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'slack';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'discord';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'lemmy';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'warpcast';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'nostr';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'vk';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'devto';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'hashnode';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'whop';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'kick';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'mewe';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'twitch';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'listmonk';
+ALTER TYPE "ChannelPlatform" ADD VALUE IF NOT EXISTS 'skool';

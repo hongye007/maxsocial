@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MaxSocial 新旧领域模型兼容映射",
+    "locale": "zh-CN",
+    "output": "docs/01-architecture/maxsocial-integration-contract/domain-model-map.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:hongye007/maxsocial.git",
+      "revision": "3399617549fe1695c47bceb98b25938736e44dd8",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "target_chain",
+        "label": "目标业务主链",
+        "focus": ["project", "content", "channel_post", "publication"],
+        "note": "Project 聚合多个 Content；每个 Content 的渠道发布和最终 Publication 独立。"
+      },
+      {
+        "id": "compatibility",
+        "label": "渐进兼容",
+        "focus": ["content", "compatibility_adapter", "content_project", "project_revision"],
+        "note": "第一阶段保留 ContentProject ID，以 DTO 和投影器提供新语义。"
+      },
+      {
+        "id": "publishing",
+        "label": "发布与回执",
+        "focus": ["channel_post", "publication", "variant", "publish_package", "publish_job", "metrics"],
+        "note": "Package 是快照，Job 是尝试；有效回执才派生 Publication。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "project",
+      "type": "backend",
+      "label": "Project",
+      "sublabel": "创作聚合 · 多 Content",
+      "tag": "目标契约",
+      "pos": [40, 50],
+      "size": [180, 68],
+      "sources": [
+        {"path": "docs/01-architecture/maxsocial-integration-audit/04-DATABASE-DOMAIN-MAP.md", "line": 84, "end_line": 96, "label": "目标投影"},
+        {"path": "docs/01-architecture/maxsocial-integration-audit/07-GAPS-AND-RISKS.md", "line": 63, "end_line": 71, "label": "产品模型差异"}
+      ]
+    },
+    {
+      "id": "content",
+      "type": "backend",
+      "label": "Content",
+      "sublabel": "作品 · 独立生产审批",
+      "tag": "目标契约",
+      "pos": [310, 50],
+      "size": [180, 68],
+      "sources": [
+        {"path": "docs/01-architecture/maxsocial-integration-audit/06-END-TO-END-WORKFLOW-AUDIT.md", "line": 34, "end_line": 39, "label": "Project 到 Content"},
+        {"path": "docs/01-architecture/maxsocial-integration-audit/04-DATABASE-DOMAIN-MAP.md", "line": 84, "end_line": 96, "label": "目标投影"}
+      ]
+    },
+    {
+      "id": "channel_post",
+      "type": "backend",
+      "label": "ChannelPost",
+      "sublabel": "作品 × 渠道 × 账号",
+      "tag": "目标契约",
+      "pos": [580, 50],
+      "size": [190, 68],
+      "sources": [
+        {"path": "docs/01-architecture/maxsocial-integration-audit/04-DATABASE-DOMAIN-MAP.md", "line": 49, "end_line": 51, "label": "当前缺口"},
+        {"path": "docs/01-architecture/maxsocial-integration-audit/05-UI-API-INTEGRATION-MATRIX.md", "line": 48, "end_line": 55, "label": "UI API 映射"}
+      ]
+    },
+    {
+      "id": "publication",
+      "type": "backend",
+      "label": "Publication",
+      "sublabel": "有效发布回执事实",
+      "tag": "目标契约",
+      "pos": [860, 50],
+      "size": [190, 68],
+      "sources": [
+        {"path": "docs/01-architecture/maxsocial-integration-audit/04-DATABASE-DOMAIN-MAP.md", "line": 90, "end_line": 96, "label": "Publication 语义"},
+        {"path": "docs/01-architecture/maxsocial-integration-audit/06-END-TO-END-WORKFLOW-AUDIT.md", "line": 93, "end_line": 101, "label": "回执与指标"}
+      ]
+    },
+    {
+      "id": "compatibility_adapter",
+      "type": "backend",
+      "label": "Compatibility Projector",
+      "sublabel": "native / legacy_1to1 / derived / ambiguous",
+      "tag": "API 读模型",
+      "pos": [350, 210],
+      "size": [390, 78],
+      "sources": [
+        {"path": "docs/01-architecture/maxsocial-integration-audit/04-DATABASE-DOMAIN-MAP.md", "line": 136, "end_line": 140, "label": "兼容优先"},
+        {"path": "docs/01-architecture/maxsocial-integration-audit/07-GAPS-AND-RISKS.md", "line": 83, "end_line": 92, "label": "迁移风险"}
+      ]
+    },
+    {
+      "id": "content_project",
+      "type": "database",
+      "label": "ContentProject",
+      "sublabel": "兼容期 Content 承载",
+      "tag": "现有模型",
+      "pos": [40, 400],
+      "size": [180, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 686, "end_line": 745, "label": "ContentProject"}
+      ]
+    },
+    {
+      "id": "project_revision",
+      "type": "database",
+      "label": "ProjectRevision",
+      "sublabel": "ContentRevision 适配",
+      "tag": "Brief + pins",
+      "pos": [280, 400],
+      "size": [180, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1628, "end_line": 1656, "label": "Revision"}
+      ]
+    },
+    {
+      "id": "files",
+      "type": "database",
+      "label": "File / FileVersion",
+      "sublabel": "精确素材与成品版本",
+      "tag": "现有模型",
+      "pos": [520, 400],
+      "size": [200, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1732, "end_line": 1794, "label": "文件版本"},
+        {"path": "packages/db/prisma/schema.prisma", "line": 1795, "end_line": 1812, "label": "精确引用"}
+      ]
+    },
+    {
+      "id": "execution",
+      "type": "database",
+      "label": "Task / Run / Artifact",
+      "sublabel": "执行和重试血缘",
+      "tag": "现有模型",
+      "pos": [780, 400],
+      "size": [210, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1108, "end_line": 1162, "label": "Task"},
+        {"path": "packages/db/prisma/schema.prisma", "line": 1210, "end_line": 1272, "label": "Run Event Artifact"}
+      ]
+    },
+    {
+      "id": "approval",
+      "type": "database",
+      "label": "ReviewDecision",
+      "sublabel": "精确版本审批",
+      "tag": "现有模型",
+      "pos": [1030, 400],
+      "size": [180, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1813, "end_line": 1832, "label": "审批决定"}
+      ]
+    },
+    {
+      "id": "variant",
+      "type": "database",
+      "label": "ContentVariant / Version",
+      "sublabel": "平台文案与版本",
+      "tag": "现有模型",
+      "pos": [40, 560],
+      "size": [220, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 863, "end_line": 897, "label": "平台文案"}
+      ]
+    },
+    {
+      "id": "publish_package",
+      "type": "database",
+      "label": "PublishPackage",
+      "sublabel": "内部不可变交接快照",
+      "tag": "不是作品身份",
+      "pos": [330, 560],
+      "size": [210, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1031, "end_line": 1053, "label": "发布包"},
+        {"path": "apps/api/src/publishing/publishing.service.ts", "line": 521, "end_line": 533, "label": "当前发包门禁"}
+      ]
+    },
+    {
+      "id": "publish_job",
+      "type": "database",
+      "label": "PublishJob",
+      "sublabel": "PublishAttempt 适配",
+      "tag": "尝试与回执字段",
+      "pos": [610, 560],
+      "size": [200, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1308, "end_line": 1338, "label": "发布任务"},
+        {"path": "apps/api/src/publishing/publishing.service.ts", "line": 804, "end_line": 836, "label": "人工回执"}
+      ]
+    },
+    {
+      "id": "metrics",
+      "type": "database",
+      "label": "PublishMetricSnapshot",
+      "sublabel": "按 attempt 保留历史",
+      "tag": "现有模型",
+      "pos": [880, 560],
+      "size": [220, 68],
+      "sources": [
+        {"path": "packages/db/prisma/schema.prisma", "line": 1340, "end_line": 1361, "label": "指标快照"},
+        {"path": "apps/api/src/publishing/publishing.service.ts", "line": 1002, "end_line": 1037, "label": "指标门禁"}
+      ]
+    }
+  ],
+  "boundaries": [
+    {"kind": "region", "label": "目标业务契约", "wraps": ["project", "content", "channel_post", "publication"], "pad": 18},
+    {"kind": "region", "label": "现有持久化模型", "wraps": ["content_project", "project_revision", "files", "execution", "approval", "variant", "publish_package", "publish_job", "metrics"], "pad": 18}
+  ],
+  "connections": [
+    {"id": "project_contents", "from": "project", "to": "content", "label": "聚合多个作品", "variant": "emphasis"},
+    {"id": "content_posts", "from": "content", "to": "channel_post", "label": "多个渠道工作单", "variant": "emphasis"},
+    {"id": "post_publication", "from": "channel_post", "to": "publication", "label": "有效回执", "variant": "emphasis"},
+    {"id": "target_to_adapter", "from": "content", "to": "compatibility_adapter", "label": "统一 Workspace DTO", "variant": "security"},
+    {"id": "adapter_project", "from": "compatibility_adapter", "to": "content_project", "label": "legacy 1:1 / grouping"},
+    {"id": "adapter_revision", "from": "compatibility_adapter", "to": "project_revision", "label": "ContentRevision"},
+    {"id": "adapter_files", "from": "compatibility_adapter", "to": "files", "label": "exact version refs"},
+    {"id": "adapter_execution", "from": "compatibility_adapter", "to": "execution", "label": "lineage"},
+    {"id": "adapter_approval", "from": "compatibility_adapter", "to": "approval", "label": "current / stale"},
+    {"id": "adapter_variant", "from": "compatibility_adapter", "to": "variant", "label": "platform copy"},
+    {"id": "adapter_package", "from": "compatibility_adapter", "to": "publish_package", "label": "ReleaseSnapshot"},
+    {"id": "adapter_job", "from": "compatibility_adapter", "to": "publish_job", "label": "PublishAttempt"},
+    {"id": "adapter_metrics", "from": "compatibility_adapter", "to": "metrics", "label": "Publication metrics"}
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "第一阶段",
+      "items": [
+        "保留 ContentProject、ProjectRevision、PublishPackage 和 PublishJob。",
+        "用服务端兼容投影器生成 Project Workspace 聚合。",
+        "不按标题自动合并历史记录。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "发布真相",
+      "items": [
+        "PublishPackage 是版本冻结快照，不是作品。",
+        "PublishJob 是执行尝试，不等于最终发布事实。",
+        "只有有效 URL 或 external ID 回执才派生 Publication。"
+      ]
+    }
+  ]
+}

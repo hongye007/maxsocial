@@ -1,0 +1,29 @@
+{
+  "name": "@maxsocial/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p ${WEB_PORT:-3000}",
+    "build": "next build",
+    "start": "next start -p ${WEB_PORT:-3000}",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint app src --max-warnings=0",
+    "test": "tsx src/lib/api/client.test.ts && tsx src/features/agents/pasted-text-attachment.test.ts && tsx src/features/agents/agent-task-progress.test.ts && tsx src/ui/patterns/markdown-message.test.ts && tsx src/features/publishing/queue-operation-results.test.ts && tsx src/features/publishing/publishing-workspace-model.test.ts && tsx src/features/publishing/analytics-model.test.ts && tsx src/features/publishing/review-checkpoints.test.ts && tsx src/features/creator-projects/inspiration-intake.test.ts && tsx src/features/creator-projects/project-list-model.test.ts && tsx src/features/creator-projects/project-workspace-api.test.ts && tsx src/features/creator-projects/creator-workflow-model.test.ts && tsx src/features/creator-projects/runtime-connection.test.ts && tsx src/features/creator-projects/material-preparation.test.ts && tsx src/features/creator-projects/conversation-execution.test.ts && tsx src/features/creator-projects/conversation-timeline.test.ts && tsx src/features/creator-projects/conversation-decision.test.ts && tsx src/features/creator-projects/release-kit-model.test.ts && tsx src/features/agents/agent-chat-page.test.ts && tsx src/lib/app-info.test.ts && tsx src/features/logs/audit-filters.test.ts && tsx --tsconfig tsconfig.test.json src/ui/patterns/assistant-reply.test.tsx && tsx src/features/creator-ui/asset-filters.test.ts && tsx src/features/creator-ui/home-attention.test.ts && tsx src/features/character-swap/motion-pipeline.test.ts"
+  },
+  "dependencies": {
+    "@assistant-ui/react": "^0.15.32",
+    "@maxsocial/shared": "workspace:*",
+    "lucide-react": "^1.70.0",
+    "next": "^16.0.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "tsx": "^4.21.0"
+  }
+}

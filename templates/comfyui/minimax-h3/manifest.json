@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "family": "minimax-h3",
+  "syncedFrom": {
+    "provider": "compshare",
+    "instanceId": "cpod-1y8ok2f4w8mi",
+    "gpu": "RTX 5090 (32GB)",
+    "sourceDir": "/root/ComfyUI/user/default/workflows"
+  },
+  "workflows": [
+    {
+      "id": "motion-transfer-tara-native",
+      "file": "motion-transfer-tara-native.workflow.json",
+      "sourceName": "使用参考图人物和背景_复刻视频动作_TARA_Native.json",
+      "taskType": "motion_transfer_replace_bg",
+      "route": "TARA Native (single-pass)",
+      "apiAutomationFriendliness": "high",
+      "summary": "整段单次生成：使用参考图的人物和目标背景，复刻动作参考视频的动作、表情与运镜，适合 8~12 秒单镜头。",
+      "inputs": [
+        {
+          "key": "referenceImage",
+          "nodeId": 10,
+          "nodeType": "LoadImage",
+          "widget": "image",
+          "placeholder": "reference_subject_and_bg.jpg",
+          "notes": "目标人物 + 目标背景合图 (<Picture 1>)；经 #11 缩放到 768x1344 并以 ref_image_size=max 高清注入"
+        },
+        {
+          "key": "motionVideo",
+          "nodeId": 12,
+          "nodeType": "VHS_LoadVideo",
+          "widget": "video",
+          "placeholder": "motion_guide.mp4",
+          "constraints": {
+            "force_rate": 24,
+            "frame_load_cap": "192 (must align with #14 length = 17n+5)"
+          },
+          "notes": "动作参考视频 (<Video 1>)；经 #13 居中裁剪降采样至 320x576 以省显存并减弱原背景泄漏"
+        },
+        {
+          "key": "promptAndLength",
+          "nodeId": 14,
+          "nodeType": "MiniMaxH3ReferenceToVideo",
+          "widgets": ["prompt", "width", "height", "length", "ref_image_size"],
+          "defaults": {
+            "width": 480,
+            "height": 832,
+            "length": 192,
+            "ref_image_size": "max"
+          },
+          "constraints": {
+            "lengthGrid": "17n + 5 (e.g. 124=5s, 192=8s, 243=10s, 277=11.5s, 294=12.25s)"
+          }
+        },
+        {
+          "key": "filenamePrefix",
+          "nodeId": 22,
+          "nodeType": "VHS_VideoCombine",
+          "widget": "filename_prefix",
+          "default": "tara_native_motion_transfer"
+        }
+      ],
+      "outputs": [
+        {
+          "nodeId": 22,
+          "nodeType": "VHS_VideoCombine",
+          "format": "video/h264-mp4",
+          "fps": 24,
+          "crf": 16,
+          "audio": "passthrough_from_node_12"
+        }
+      ],
+      "models": {
+        "diffusion_models": ["minimax_h3_ref2va_pruned_int8_convrot.safetensors"],
+        "loras": [
+          "minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors",
+          "minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors"
+        ],
+        "text_encoders": ["qwen3vl_32b_minimax_h3_int8_convrot.safetensors"],
+        "vae": [
+          "minimax_h3_video_vae_fp16.safetensors",
+          "minimax_h3_audio_vae_fp32.safetensors"
+        ]
+      },
+      "customNodes": [
+        "ComfyUI-BFSNodes (>=1.115.33)",
+        "ComfyUI-VideoHelperSuite",
+        "ComfyUI-KJNodes"
+      ]
+    },
+    {
+      "id": "character-swap-relay-v2",
+      "file": "character-swap-relay-v2.workflow.json",
+      "sourceName": "人物替换H3-Character-Swap-Relay-V2.json",
+      "taskType": "character_swap_preserve_bg",
+      "route": "SAM 3.1 Mask + H3 Relay Sliding Window + Dual Upscaler",
+      "apiAutomationFriendliness": "medium",
+      "summary": "严格保留原视频背景与其他人物，仅通过 SAM 3.1 追踪遮罩将目标人物替换为参考角色，并附带 H3VideoUpsampler (1.5x) + RelayVSR (2x) 双级放大。",
+      "inputs": [
+        {
+          "key": "sourceVideo",
+          "nodeId": "source",
+          "nodeType": "LoadVideo",
+          "widget": "file",
+          "placeholder": "source_video.mp4",
+          "constraints": {
+            "sliceNodeId": 99,
+            "sliceDefault": "0~9s (<=15s, <=720p, avoid long frames without subject)"
+          }
+        },
+        {
+          "key": "baseResolution",
+          "nodeId": "prepare",
+          "nodeType": "H3RelayPrepareSource",
+          "widget": "short_side",
+          "options": ["480", "768"],
+          "default": "768"
+        },
+        {
+          "key": "characterReference",
+          "nodeId": "reference",
+          "nodeType": "LoadImage",
+          "widget": "image",
+          "placeholder": "character_sheet.png",
+          "notes": "建议传人物三视图与特写（无需背景）"
+        },
+        {
+          "key": "samTargetPrompt",
+          "nodeId": 103,
+          "nodeType": "easy positive",
+          "widget": "positive",
+          "default": "person"
+        },
+        {
+          "key": "swapPrompt",
+          "nodeId": 92,
+          "nodeType": "easy positive",
+          "widget": "positive"
+        },
+        {
+          "key": "enableH3Upsampler",
+          "nodeId": 48,
+          "nodeType": "GroupBypassBoolean",
+          "widget": "value",
+          "default": true,
+          "notes": "控制是否开启 1.5x H3VideoUpsampler 重绘放大；显存不足或快速测试时关闭"
+        },
+        {
+          "key": "relayVsrBatchSeconds",
+          "nodeId": 81,
+          "nodeType": "PrimitiveInt",
+          "widget": "value",
+          "default": 3
+        }
+      ],
+      "outputs": [
+        {
+          "nodeId": 86,
+          "nodeType": "SaveVideo",
+          "format": "mp4 (h264)",
+          "filenamePrefix": "video/result",
+          "audio": "passthrough_from_source"
+        }
+      ],
+      "models": {
+        "diffusion_models": [
+          "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+          "relayvsr_x2_lightx2v_int8_convrot.safetensors"
+        ],
+        "loras": [
+          "minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+          "h3_character_swap_v1.5.safetensors",
+          "open_h3_regenerate_2k_r256pp_bf16.safetensors"
+        ],
+        "latent_upscale_models": ["minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors"],
+        "checkpoints": ["sam3.1_multiplex_fp16.safetensors"],
+        "text_encoders": ["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"],
+        "vae": [
+          "minimax_h3_video_vae_fp16.safetensors",
+          "minimax_h3_video_vae_int8_convrot.safetensors",
+          "minimax_h3_audio_vae_fp32.safetensors",
+          "relayvsr_flash_vae_x2_fp32.safetensors"
+        ]
+      },
+      "customNodes": [
+        "h3-relay",
+        "ComfyUI-H3-Video-Upsampler",
+        "ComfyUI-Easy-Use",
+        "comfy-kitchen",
+        "comfyui-pixaroma (optional UI labels/timer)"
+      ]
+    }
+  ]
+}

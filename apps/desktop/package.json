@@ -1,0 +1,32 @@
+{
+  "name": "@maxsocial/desktop",
+  "version": "1.0.0-beta.28",
+  "description": "MaxSocial desktop client and local Runtime manager",
+  "author": "MaxSocial",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "build:runtime": "node scripts/build-runtime.mjs",
+    "dev": "node scripts/check-web.mjs && pnpm build:runtime && electron-vite dev",
+    "build": "pnpm build:runtime && electron-vite build",
+    "package:mac": "pnpm build && electron-builder --mac dmg zip --arm64",
+    "package:mac:all": "pnpm build && electron-builder --mac dmg zip --arm64 --x64",
+    "publish:s3": "node ../../scripts/upload-release-s3.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx src/main/runtime-manager.test.ts && tsx src/main/runtime-bundle.test.ts && tsx src/main/local-services.test.ts && tsx src/main/publishing-browser.test.ts",
+    "lint": "eslint src --max-warnings=0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "esbuild": "^0.27.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

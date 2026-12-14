@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { recommendFeedback } from './feedback-policy.js';
+const full = { measuredJobs: 2, requiredJobs: 2 };
+assert.equal(recommendFeedback({ ...full, impressions: 1000, engagements: 80 }).action, 'amplify');
+assert.equal(recommendFeedback({ ...full, impressions: 1000, engagements: 30 }).action, 'stabilize');
+assert.equal(recommendFeedback({ ...full, impressions: 1000, engagements: 29 }).action, 'test');
+assert.equal(recommendFeedback({ ...full, impressions: 0, engagements: 10 }).action, 'hold');
+assert.equal(recommendFeedback({ ...full, measuredJobs: 1, impressions: 1000, engagements: 900 }).action, 'hold');
+assert.equal(recommendFeedback({ ...full, requiredJobs: 0, impressions: 1000, engagements: 900 }).action, 'hold');
+console.log('feedback policy boundary and incomplete-observation tests passed');

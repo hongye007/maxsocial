@@ -1,0 +1,33 @@
+{
+  "name": "@maxsocial/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "test": "tsx src/recommendations/github-trending.parsers.test.ts && tsx src/recommendations/social-trending.parsers.test.ts && tsx src/recommendations/platform-trending.parsers.test.ts && tsx src/recommendations/media-capture.parsers.test.ts && tsx src/recommendations/mobile-telegram-capture.test.ts && tsx src/projects/production-preflight.test.ts && tsx src/projects/production-publishing.test.ts && tsx src/projects/creator-release-compat.test.ts && tsx src/publishing/manual-handoff.test.ts && tsx src/projects/production-queue-state.test.ts && tsx src/feedback/feedback-policy.test.ts && tsx src/projects/prepared-project-gate.test.ts && tsx src/projects/queue-preparation.test.ts && tsx src/publishing/work-review.test.ts && tsx src/publishing/offline-bundle.test.ts && tsx src/operations/backup.test.ts && tsx src/creator-projects/creator-contract.test.ts && tsx src/creator-projects/remotion-approval-contract.test.ts && tsx src/creator-projects/narration-voice.test.ts && tsx src/creator-projects/project-research.test.ts && tsx src/creator-projects/creator-files.website.test.ts && tsx src/creator-projects/project-library.service.test.ts && tsx src/creator-projects/conversation-voice-review.test.ts && tsx src/creator-projects/release-video-check.test.ts && tsx src/project-workspace/project-compatibility.projector.test.ts && tsx src/project-workspace/project-publishing.projector.test.ts && tsx src/project-workspace/project-workspace.service.test.ts && tsx src/project-workspace/project-workspace.contract.test.ts && tsx src/project-workspace/project-migration-inventory.test.ts && tsx src/system-settings/creation-channels.test.ts && tsx src/system-settings/cloud-storage-connection.test.ts && tsx src/system-settings/s3-storage.test.ts && tsx src/publishing/youtube-api.test.ts && tsx src/local-runtime/local-runtime.service.test.ts && tsx src/system-settings/product-feedback.test.ts && tsx src/publishing/audit-history.test.ts && tsx src/local-runtime/skill-packages.test.ts && tsx src/creator-projects/reference-extraction.test.ts && tsx src/creator-projects/workspace-assistant.test.ts && tsx src/retrospective/retrospective-analyzer.test.ts && tsx src/publishing/release-freeze.test.ts && tsx src/projects/work-finalization.test.ts && tsx src/creator-projects/tool-jobs/tool-job-store.test.ts"
+  },
+  "dependencies": {
+    "@maxsocial/config": "workspace:*",
+    "@maxsocial/db": "workspace:*",
+    "@maxsocial/shared": "workspace:*",
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/platform-express": "^11.1.9",
+    "bcryptjs": "^3.0.3",
+    "cheerio": "^1.2.0",
+    "https-proxy-agent": "^7.0.6",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "tar": "7.5.22",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "tsx": "^4.21.0"
+  }
+}

@@ -1,0 +1,713 @@
+{
+  "contractVersion": "ms20-domain.v1",
+  "implementationStatus": "design-only; existing means baseline endpoint exists, not new semantics implemented",
+  "inputCommit": "ac6a122d9640dc885854c83ad157faf709f2cddc",
+  "operations": [
+    {
+      "id": "P01",
+      "owner": "006",
+      "method": "GET",
+      "path": "/workspaces/:w/content-projects/:p/context",
+      "status": "proposed",
+      "request": "query: include=brief,sources,files,tasks,release",
+      "response": "ProjectContext{generation,headRevisionId,confirmedRevisionId,viewDigest,lifecycle,blockers,nextActions}",
+      "permission": "read",
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    {
+      "id": "P02",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:w/content-project-intakes",
+      "status": "proposed",
+      "request": "Intake{sources[1..50],briefDraft,conversationImport?,platforms,seriesId?}",
+      "response": "201 {projectId,topicId,revisionId,generation,sourceIds,conversationId?}",
+      "permission": "edit",
+      "errors": [
+        "SOURCE_UNAVAILABLE",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "P03",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/revisions",
+      "status": "proposed",
+      "request": "RevisionDraft{baseRevisionId,brief,sourceIds,skillSelection?,reason,suggestionId?}",
+      "response": "201 ProjectRevision{revisionId,ordinal,contentDigest,productionDigest}",
+      "permission": "edit",
+      "errors": [
+        "CONTEXT_CONFLICT",
+        "SOURCE_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "P04",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/revisions/:r/confirm",
+      "status": "proposed",
+      "request": "ConfirmRevision{expectedDigest,decisions[],acknowledgedWarnings[]}",
+      "response": "200 {confirmedRevisionId,generation,invalidatedEligibility[]}",
+      "permission": "edit",
+      "errors": [
+        "CONTEXT_CONFLICT",
+        "REVISION_NOT_HEAD"
+      ]
+    },
+    {
+      "id": "P05",
+      "owner": "006",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/lifecycle-commands",
+      "status": "proposed",
+      "request": "LifecycleCommand{command,reason,expectedContextDigest}",
+      "response": "200 ProjectContext",
+      "permission": "edit",
+      "errors": [
+        "TRANSITION_BLOCKED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "S01",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/sources",
+      "status": "proposed",
+      "request": "AddSources{baseRevisionId,sources[1..50]}",
+      "response": "201 {sourceIds,draftRevisionId,generation}",
+      "permission": "edit",
+      "errors": [
+        "SOURCE_UNAVAILABLE",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "S02",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/conversation-binding",
+      "status": "proposed",
+      "request": "BindConversation{conversationId?,importMessageIds?,reason}",
+      "response": "200 {conversationId,importedSourceId?,generation}",
+      "permission": "edit",
+      "errors": [
+        "CONVERSATION_BOUND",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "S03",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-conversations/:conversationId/messages",
+      "status": "existing-extension",
+      "request": "Existing message schema + expectedProjectId + clientMessageId; user role only",
+      "response": "201 existing message record",
+      "permission": "edit",
+      "errors": [
+        "CONVERSATION_BOUND",
+        "NOT_FOUND"
+      ]
+    },
+    {
+      "id": "S04",
+      "owner": "007",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/suggestions",
+      "status": "proposed",
+      "request": "Suggestion{baseRevisionId,patch,sourceMessageId,producerTaskId}",
+      "response": "201 {suggestionId,status:proposed} (AgentEvent metadata, no canonical edit)",
+      "permission": "task-propose",
+      "errors": [
+        "RUN_FENCED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F01",
+      "owner": "008",
+      "method": "GET",
+      "path": "/workspaces/:w/files",
+      "status": "proposed",
+      "request": "query: projectId?,folderId?,cursor?,limit=1..100,state=active|trash",
+      "response": "200 {items:FileView[],nextCursor}",
+      "permission": "read",
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    {
+      "id": "F02",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/folders",
+      "status": "proposed",
+      "request": "FolderCreate{projectId?,parentId?,name}",
+      "response": "201 Folder",
+      "permission": "edit",
+      "errors": [
+        "FOLDER_CYCLE",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F03",
+      "owner": "008",
+      "method": "PATCH",
+      "path": "/workspaces/:w/folders/:f",
+      "status": "proposed",
+      "request": "FolderMove{expectedRevision,parentId?,name?}",
+      "response": "200 Folder",
+      "permission": "edit",
+      "errors": [
+        "FOLDER_CYCLE",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F04",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/file-upload-intents",
+      "status": "proposed",
+      "request": "UploadIntent{projectId?,fileId?,parentVersionId?,filename,byteSize,declaredMime,sha256}",
+      "response": "201 {uploadId,expiresAt,byteEndpoint,maxBytes}",
+      "permission": "edit",
+      "errors": [
+        "QUOTA_EXCEEDED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F05",
+      "owner": "011",
+      "method": "PUT",
+      "path": "/workspaces/:w/file-upload-intents/:u/content",
+      "status": "proposed",
+      "request": "application/octet-stream, exact bounded bytes, server session or scoped upload ticket",
+      "response": "200 {uploadId,state:verified,sha256,byteSize}",
+      "permission": "upload",
+      "errors": [
+        "CHECKSUM_MISMATCH",
+        "MEDIA_INVALID",
+        "GRANT_REVOKED"
+      ]
+    },
+    {
+      "id": "F06",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/file-upload-intents/:u/commit",
+      "status": "proposed",
+      "request": "CommitVersion{fileId?,expectedHeadVersionId,projectId?,intent:library_import|project_reference|edit_bound_input,role,provenance}",
+      "response": "201 {fileId,fileVersionId,storageObjectId,referenceId,draftRevisionId?} or same result",
+      "permission": "edit",
+      "errors": [
+        "CONTEXT_CONFLICT",
+        "UPLOAD_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "F07",
+      "owner": "011",
+      "method": "GET",
+      "path": "/workspaces/:w/files/:f/versions/:v/content",
+      "status": "proposed",
+      "request": "scopeReferenceId; Range?; If-None-Match?",
+      "response": "200/206 binary; ETag=sha256, Content-Range/Length; 304 allowed",
+      "permission": "read-version",
+      "errors": [
+        "NOT_FOUND",
+        "INTEGRITY_ERROR",
+        "RANGE_INVALID"
+      ]
+    },
+    {
+      "id": "F08",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/file-references",
+      "status": "proposed",
+      "request": "FileReferenceCreate{scope:project|workspace_library,projectId?,fileId,versionId?,mode:follow_head|pinned,role,slot}",
+      "response": "201 FileReference",
+      "permission": "edit",
+      "errors": [
+        "REFERENCE_FORBIDDEN",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F09",
+      "owner": "008",
+      "method": "DELETE",
+      "path": "/workspaces/:w/file-references/:ref",
+      "status": "proposed",
+      "request": "Detach{expectedReferenceRevision,confirmationToken}",
+      "response": "200 {detached:true,bytesDeleted:false}",
+      "permission": "edit-confirm",
+      "errors": [
+        "REFERENCE_PINNED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F10",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/files/:f/trash",
+      "status": "proposed",
+      "request": "Trash{expectedFileRevision,confirmationToken,reason}",
+      "response": "200 {state:trashed,purgeEligibleAfter,blockers[]}",
+      "permission": "edit-confirm",
+      "errors": [
+        "REFERENCE_PINNED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "F11",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/files/:f/restore",
+      "status": "proposed",
+      "request": "Restore{expectedFileRevision,targetFolderId?}",
+      "response": "200 FileView",
+      "permission": "edit",
+      "errors": [
+        "CONTEXT_CONFLICT",
+        "STORAGE_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "F12",
+      "owner": "008",
+      "method": "GET",
+      "path": "/workspaces/:w/files/:f/deletion-plan",
+      "status": "proposed",
+      "request": "query: scope=reference|file|bytes",
+      "response": "200 {planDigest,pins[],references[],eligibleAfter,expiresAt}",
+      "permission": "read",
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    {
+      "id": "F13",
+      "owner": "008",
+      "method": "POST",
+      "path": "/workspaces/:w/storage-gc-requests",
+      "status": "proposed",
+      "request": "GcRequest{objectIds,planDigest,explicitConfirmation}",
+      "response": "202 {requestId,state:pending}; worker rechecks pins transactionally",
+      "permission": "admin-gc",
+      "errors": [
+        "REFERENCE_PINNED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "K01",
+      "owner": "009",
+      "method": "POST",
+      "path": "/workspaces/:w/skills/:s/versions",
+      "status": "proposed",
+      "request": "PublishSkill{manifest,promptSnapshot,expectedSkillRevision}",
+      "response": "201 SkillVersion{versionId,manifestDigest,trust:untrusted|approved_builtin}",
+      "permission": "admin-registry",
+      "errors": [
+        "MANIFEST_INVALID",
+        "VERSION_EXISTS"
+      ]
+    },
+    {
+      "id": "K02",
+      "owner": "009",
+      "method": "POST",
+      "path": "/workspaces/:w/templates/:t/versions",
+      "status": "proposed",
+      "request": "PublishTemplate{skillVersionId,configSchema,slots,defaults,expectedTemplateRevision}",
+      "response": "201 TemplateVersion{versionId,digest}",
+      "permission": "edit-template",
+      "errors": [
+        "MANIFEST_INVALID",
+        "VERSION_EXISTS"
+      ]
+    },
+    {
+      "id": "K03",
+      "owner": "009",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/execution-plans",
+      "status": "proposed",
+      "request": "Resolve{confirmedRevisionId,skillVersionId,templateVersionId,overrides,fileBindings[],runtimeId}",
+      "response": "200 ExecutionPlan{planDigest,ready,blockers,resolved,requestedPermissions} (no task)",
+      "permission": "edit",
+      "errors": [
+        "MANIFEST_INVALID",
+        "RUNTIME_NOT_READY",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "K04",
+      "owner": "009",
+      "method": "POST",
+      "path": "/workspaces/:w/capability-grants",
+      "status": "proposed",
+      "request": "Grant{projectId,runtimeId,planDigest,operations,localGrantHandles[],limits,expiresAt,explicitConfirmation}",
+      "response": "201 {grantId,status:active,expiresAt} (no raw path or reusable secret)",
+      "permission": "grant",
+      "errors": [
+        "GRANT_DENIED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "K05",
+      "owner": "009",
+      "method": "POST",
+      "path": "/workspaces/:w/capability-grants/:g/revoke",
+      "status": "proposed",
+      "request": "Revoke{reason,expectedRevision}",
+      "response": "200 {status:revoked,cancelRequestedTaskIds[]}",
+      "permission": "grant-revoke",
+      "errors": [
+        "NOT_FOUND",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "T01",
+      "owner": "010",
+      "method": "POST",
+      "path": "/content-project-media-tasks",
+      "status": "existing-extension",
+      "request": "Existing recipe input + contractVersion + confirmedRevisionId,planDigest,grantId,expectedGeneration",
+      "response": "201 existing AgentTask + immutable input.contractV2",
+      "permission": "execute",
+      "errors": [
+        "RUNTIME_NOT_READY",
+        "GRANT_DENIED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "T02",
+      "owner": "010",
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-tasks",
+      "status": "existing-extension",
+      "request": "projectId?,cursor?,afterEventId?; existing no-query call retained",
+      "response": "200 TaskView[] or opt-in paged view with event cursor",
+      "permission": "read",
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    {
+      "id": "T03",
+      "owner": "010",
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-tasks/:taskId/cancel",
+      "status": "existing-extension",
+      "request": "Existing reason + expectedActiveRunId?; contractVersion opt-in",
+      "response": "200 {status,cancelRequestedAt,artifactsRetained:true}",
+      "permission": "execute",
+      "errors": [
+        "RUN_FENCED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "T04",
+      "owner": "010",
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-tasks/:taskId/retry",
+      "status": "existing-extension",
+      "request": "Existing mode:checkpoint|restart,reason + expectedInputDigest,grantId",
+      "response": "200 existing successor or 201 new AgentTask",
+      "permission": "execute",
+      "errors": [
+        "CHECKPOINT_UNAVAILABLE",
+        "GRANT_DENIED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "T05",
+      "owner": "010",
+      "method": "POST",
+      "path": "/runtime/tasks/claim",
+      "status": "existing-extension",
+      "request": "Existing claim schema + protocolVersion,acceptedManifestDigests",
+      "response": "200 {task,run,scopedTicket?}; null when none compatible",
+      "permission": "runtime",
+      "errors": [
+        "RUNTIME_REVOKED",
+        "PROTOCOL_UNSUPPORTED"
+      ]
+    },
+    {
+      "id": "T06",
+      "owner": "010",
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/lease",
+      "status": "existing-extension",
+      "request": "Existing runId,phase,resumeFinalization + checkpointProof?",
+      "response": "200 {leaseExpiresAt,leaseDurationMs,cancelRequested,grantValid}",
+      "permission": "runtime-run",
+      "errors": [
+        "RUN_FENCED",
+        "GRANT_REVOKED"
+      ]
+    },
+    {
+      "id": "T07",
+      "owner": "010",
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/artifacts",
+      "status": "existing-extension",
+      "request": "Existing artifact schema + contractV2 lineage inputDigest/versionIds",
+      "response": "201 artifact or idempotent previous record",
+      "permission": "runtime-run",
+      "errors": [
+        "RUN_FENCED",
+        "CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "id": "T08",
+      "owner": "010",
+      "method": "PUT",
+      "path": "/runtime/tasks/:taskId/artifacts/:artifactId/content",
+      "status": "existing-extension",
+      "request": "bounded binary + Runtime bearer",
+      "response": "200 existing artifact record (server-verified)",
+      "permission": "runtime-run",
+      "errors": [
+        "RUN_FENCED",
+        "CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "id": "T09",
+      "owner": "010",
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/complete",
+      "status": "existing-extension",
+      "request": "Existing completionKey/runId + full output manifest & inputDigest",
+      "response": "200 existing task + resulting imported file references",
+      "permission": "runtime-run",
+      "errors": [
+        "RUN_FENCED",
+        "ARTIFACT_MISSING",
+        "GRANT_REVOKED"
+      ]
+    },
+    {
+      "id": "T10",
+      "owner": "010",
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/events",
+      "status": "existing-extension",
+      "request": "Existing event + eventClientKey, inputDigest; no canonical mutation",
+      "response": "201 AgentEvent or idempotent previous event",
+      "permission": "runtime-run",
+      "errors": [
+        "RUN_FENCED",
+        "IDEMPOTENCY_CONFLICT"
+      ]
+    },
+    {
+      "id": "R01",
+      "owner": "010",
+      "method": "POST",
+      "path": "/workspaces/:w/content-projects/:p/review-decisions",
+      "status": "proposed",
+      "request": "Review{subject:file_version|content_version,id,action,contentDigest,dependencyDigest,expectedContextDigest,reason}",
+      "response": "201 ReviewDecision{decisionId,effectiveEligibility,generation}",
+      "permission": "review",
+      "errors": [
+        "APPROVAL_STALE",
+        "CONTEXT_CONFLICT",
+        "INTEGRITY_ERROR"
+      ]
+    },
+    {
+      "id": "R02",
+      "owner": "006",
+      "method": "POST",
+      "path": "/workspaces/:w/publish-packages/:pkg/freeze",
+      "status": "proposed",
+      "request": "Freeze{expectedContextDigest,items[platform,channelId,variantVersionId,fileVersionIds,decisionIds],confirmationToken}",
+      "response": "200 {packageId,snapshotDigest,frozenAt,state:ready} (no job send)",
+      "permission": "release-prepare",
+      "errors": [
+        "APPROVAL_STALE",
+        "PACKAGE_STALE",
+        "TRANSITION_BLOCKED"
+      ]
+    },
+    {
+      "id": "R03",
+      "owner": "011",
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId/offline-exports",
+      "status": "existing-extension",
+      "request": "Existing export + snapshotDigest,confirmationToken",
+      "response": "201 {exportId,manifestSha256,packageSha256,downloadUrl}",
+      "permission": "export",
+      "errors": [
+        "PACKAGE_STALE",
+        "STORAGE_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "A01",
+      "owner": "006",
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/archive",
+      "status": "existing-extension",
+      "request": "Existing reason + expectedGeneration,archiveManifestDigest",
+      "response": "200 project + archiveRevisionId (no byte deletion)",
+      "permission": "edit",
+      "errors": [
+        "ACTIVE_WORK",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "A02",
+      "owner": "006",
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/restore",
+      "status": "existing-extension",
+      "request": "expectedGeneration,restoreTarget?",
+      "response": "200 context re-derived + availabilityBlockers",
+      "permission": "edit",
+      "errors": [
+        "CONTEXT_CONFLICT",
+        "STORAGE_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "L01",
+      "owner": "011",
+      "method": "POST",
+      "path": "/workspaces/:w/local-transfer-plans",
+      "status": "proposed",
+      "request": "Transfer{projectId,deviceId,fileVersionIds,direction,localGrantHandle,baseVersionIds}",
+      "response": "202 {transferId,manifestDigest,state,expiresAt}",
+      "permission": "local-transfer",
+      "errors": [
+        "GRANT_DENIED",
+        "CONTEXT_CONFLICT"
+      ]
+    },
+    {
+      "id": "D01",
+      "owner": "011",
+      "method": "IPC",
+      "path": "files:pick",
+      "status": "proposed",
+      "request": "{workspaceId,projectId,purpose,accept,maxBytes} from trusted frame + user gesture",
+      "response": "{selectionHandle,displayNames,byteSizes}; never arbitrary renderer path",
+      "permission": "device-user",
+      "errors": [
+        "GRANT_DENIED",
+        "IPC_UNTRUSTED"
+      ]
+    },
+    {
+      "id": "D02",
+      "owner": "011",
+      "method": "IPC",
+      "path": "files:import",
+      "status": "proposed",
+      "request": "{selectionHandle,uploadIntentId,projectId,expectedManifestDigest}",
+      "response": "{transferId,state,progress}; uses F04–F06",
+      "permission": "device-user",
+      "errors": [
+        "GRANT_REVOKED",
+        "CHECKSUM_MISMATCH"
+      ]
+    },
+    {
+      "id": "D03",
+      "owner": "011",
+      "method": "IPC",
+      "path": "files:export",
+      "status": "proposed",
+      "request": "{fileVersionIds,packageDigest?,destinationHandle,confirmationToken}",
+      "response": "{transferId,state,manifestDigest}; main streams exact versions",
+      "permission": "device-user-export",
+      "errors": [
+        "GRANT_REVOKED",
+        "PACKAGE_STALE"
+      ]
+    },
+    {
+      "id": "D04",
+      "owner": "011",
+      "method": "IPC",
+      "path": "runtime:setup/start/stop/restart/status/logs",
+      "status": "existing-extension",
+      "request": "Existing typed methods; add runtime schema, pinned API origin, trusted main-frame/device validation",
+      "response": "Existing redacted RuntimeStatus/Result; no bearer in renderer logs",
+      "permission": "device-runtime",
+      "errors": [
+        "IPC_UNTRUSTED",
+        "GRANT_DENIED"
+      ]
+    },
+    {
+      "id": "M01",
+      "owner": "012",
+      "method": "CLI-DESIGN",
+      "path": "migration plan / rehearse / reconcile / cutover / rollback",
+      "status": "design-only",
+      "request": "MigrationPlan{sourceSchemaDigest,targetContractDigest,backupDigest,objectMap,phase,expectedGeneration}",
+      "response": "MigrationReport{counts,hashes,orphanRefs,quarantined,rollbackPoint} (not executable script)",
+      "permission": "migration-admin",
+      "errors": [
+        "MIGRATION_DRIFT",
+        "BACKUP_INCOMPLETE",
+        "INTEGRITY_ERROR"
+      ]
+    },
+    {
+      "id": "K06",
+      "owner": "009",
+      "method": "POST",
+      "path": "/workspaces/:w/templates",
+      "status": "proposed",
+      "request": "TemplateCreate{skillId,name,copyFromTemplateVersionId?}",
+      "response": "201 Template{templateId,draftOnly:true}; no task",
+      "permission": "edit-template",
+      "errors": [
+        "MANIFEST_INVALID",
+        "NOT_FOUND"
+      ]
+    },
+    {
+      "id": "T11",
+      "owner": "010",
+      "method": "POST",
+      "path": "/agent-tasks",
+      "status": "existing-extension",
+      "request": "Existing generic task + same contractV2 revision/plan/grant validation as T01",
+      "response": "201 existing AgentTask",
+      "permission": "execute",
+      "errors": [
+        "GRANT_DENIED",
+        "RUNTIME_NOT_READY",
+        "CONTEXT_CONFLICT"
+      ]
+    }
+  ]
+}

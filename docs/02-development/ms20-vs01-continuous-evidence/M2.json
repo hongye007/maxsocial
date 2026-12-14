@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "milestone": "M2",
+  "checks": [
+    "真实 SkillVersion/TemplateVersion 固定",
+    "后继 Brief 再确认",
+    "不新建执行引擎"
+  ],
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "",
+  "externalPublishing": false
+}

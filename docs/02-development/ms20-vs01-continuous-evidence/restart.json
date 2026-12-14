@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "cmw3x9nvq0031w5nod19e6sm9",
+  "fileVersionId": "cmw3xaryz004fw5noljekja1u",
+  "checks": [
+    "sources/revision/task/run/file/review survive service restart",
+    "exact approved candidate retained",
+    "authenticated byte range available"
+  ],
+  "externalPublishing": false
+}

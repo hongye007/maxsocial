@@ -1,0 +1,41 @@
+{
+  "id": "night-keynote",
+  "version": "4.0.0",
+  "name": "深空剧场",
+  "category": "科技与硬核",
+  "description": "发布会暗场：主体产品图占据上半屏并渐隐入黑，下方只留一个巨型参数，细字重与冰蓝微光，适合芯片、AI 与硬件解读。",
+  "backdrop": "spotlight",
+  "motion": "cinematic",
+  "surface": "glass-edge",
+  "layout": "keynote",
+  "artDirection": "Keynote product photography: a single dark precision object floating in a pure black void, thin icy pale-blue rim light, faint floor reflection, large empty black space, museum lighting, no text",
+  "color": {
+    "ground": "#050608",
+    "paper": "#0F1115",
+    "ink": "#F5F5F7",
+    "muted": "#8B919C",
+    "line": "#22252C",
+    "accent": "#9CCBFF",
+    "accentSoft": "#13243A",
+    "onAccent": "#050608",
+    "caption": "#050608",
+    "captionInk": "#F5F5F7"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 14,
+    "small": 8
+  },
+  "shadow": {
+    "card": "none",
+    "floating": "0 24px 60px #00000080",
+    "caption": "none"
+  },
+  "pace": {
+    "enterSeconds": 0.36,
+    "holdSeconds": 1.2
+  }
+}

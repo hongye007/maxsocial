@@ -1,0 +1,41 @@
+{
+  "id": "light-zine",
+  "version": "4.0.0",
+  "name": "轻漫手账",
+  "category": "科普与安利",
+  "description": "手账轻漫版面：浅薄荷方格底纸配双色情绪标题、日系暖系扁平插画与柔和胶囊对照，小喇叭气泡字幕，适合 AI 工具盘点、开源替代与轻松科普。",
+  "backdrop": "grid",
+  "motion": "crisp",
+  "surface": "elevated",
+  "layout": "zine",
+  "artDirection": "Modern Japanese editorial flat illustration: friendly simplified character and cozy everyday scene on warm cream paper, no harsh black outlines, warm mustard yellow, petrol charcoal and soft mint tones, subtle paper texture, no text",
+  "color": {
+    "ground": "#EEF5F6",
+    "paper": "#FAF8F3",
+    "ink": "#1D333B",
+    "muted": "#5B727A",
+    "line": "#D4E2E5",
+    "accent": "#A87B28",
+    "accentSoft": "#F5E9CE",
+    "onAccent": "#FFFFFF",
+    "caption": "#F4FAF8",
+    "captionInk": "#1D333B"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 20,
+    "small": 12
+  },
+  "shadow": {
+    "card": "0 10px 28px #1D333B0E",
+    "floating": "0 16px 36px #1D333B14",
+    "caption": "0 8px 24px #1D333B10"
+  },
+  "pace": {
+    "enterSeconds": 0.28,
+    "holdSeconds": 1.1
+  }
+}

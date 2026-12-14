@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "taskId": "cmw3x9nvq0031w5nod19e6sm9",
+  "milestones": [
+    {
+      "milestone": "M1",
+      "commit": "ca5b8270",
+      "checks": [
+        "两条真实归档灵感",
+        "并发同 key 仅一个项目",
+        "不可变来源快照",
+        "Brief 后继版本与明确确认"
+      ],
+      "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+      "taskId": ""
+    },
+    {
+      "milestone": "M2",
+      "commit": "d007e062",
+      "checks": [
+        "真实 SkillVersion/TemplateVersion 固定",
+        "后继 Brief 再确认",
+        "不新建执行引擎"
+      ],
+      "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+      "taskId": ""
+    },
+    {
+      "milestone": "M3",
+      "commit": "202542ba",
+      "checks": [
+        "原 Runtime 实际渲染，非 dry-run",
+        "准备检查/授权/Task/Run/Event",
+        "并发启动同任务且一条 Run"
+      ],
+      "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+      "taskId": "cmw3x9nvq0031w5nod19e6sm9"
+    },
+    {
+      "milestone": "M4",
+      "commit": "45ee6c41",
+      "checks": [
+        "五份 Artifact/FileVersion/FileReference",
+        "全部真实下载 SHA-256 一致",
+        "来源/修订/任务/Run 血缘保留"
+      ],
+      "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+      "taskId": "cmw3x9nvq0031w5nod19e6sm9"
+    },
+    {
+      "milestone": "M5",
+      "commit": "c9256f35",
+      "checks": [
+        "新版 UI 真实视频播放",
+        "确切 FileVersion 审批并校验数据库",
+        "375px 响应式",
+        "仅 release_preparation，未发布"
+      ],
+      "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+      "taskId": "cmw3x9nvq0031w5nod19e6sm9"
+    }
+  ],
+  "externalPublishing": false,
+  "paidModelCalls": 0
+}

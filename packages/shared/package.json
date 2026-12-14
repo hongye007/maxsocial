@@ -1,0 +1,31 @@
+{
+  "name": "@maxsocial/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dist-entry": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "test": "pnpm build && node --test tests/work-release.test.mjs tests/work-lifecycle.test.mjs tests/copilot-guidance.test.mjs tests/project-workspace-contract.test.mjs tests/external-publish-diagnostics.test.mjs tests/video-direction.test.mjs tests/narration-fixtures.test.mjs tests/creative-feedback.test.mjs tests/film-theme.test.mjs tests/failure-copy.test.mjs"
+  },
+  "dependencies": {
+    "twitter-text": "3.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/twitter-text": "^3.1.10"
+  }
+}

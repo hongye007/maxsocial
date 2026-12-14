@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "post-service-restart canonical release_preparation",
+    "legacy batch preview excluded",
+    "legacy direct batch rejected without task creation",
+    "legacy operations update rejected",
+    "file reference required",
+    "invalid Range rejected"
+  ],
+  "externalPublishing": false
+}

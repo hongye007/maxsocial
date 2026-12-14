@@ -1,0 +1,41 @@
+{
+  "id": "financial-brief",
+  "version": "4.0.0",
+  "name": "财经头版",
+  "category": "商业与数据",
+  "description": "现代研报与财经头版：冷象牙白纸配清朗浅绿数据线与浅灰细线，栏头导语、齐平数字指标带与双栏研判，适合财报、商业复盘与趋势分析。",
+  "backdrop": "editorial-lines",
+  "motion": "crisp",
+  "surface": "editorial-paper",
+  "layout": "broadsheet",
+  "artDirection": "Modern financial editorial engraving illustration: fine crosshatched ink on crisp off-white paper, fresh jade-green data accents and light gray hairlines, clean and authoritative, no text",
+  "color": {
+    "ground": "#F7F8F7",
+    "paper": "#EFF1EF",
+    "ink": "#141917",
+    "muted": "#59635E",
+    "line": "#D4D9D6",
+    "accent": "#179A60",
+    "accentSoft": "#DCF3E8",
+    "onAccent": "#FFFFFF",
+    "caption": "#EEF1EF",
+    "captionInk": "#141917"
+  },
+  "font": {
+    "display": "\"Songti SC\", \"Noto Serif CJK SC\", serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 0,
+    "small": 0
+  },
+  "shadow": {
+    "card": "none",
+    "floating": "0 10px 24px #1419170E",
+    "caption": "none"
+  },
+  "pace": {
+    "enterSeconds": 0.3,
+    "holdSeconds": 1.2
+  }
+}

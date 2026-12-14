@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - electron
+  - electron-winstaller
+  - esbuild
+  - prisma
+  - sharp
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  core-js: false
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  prisma: true
+  sharp: true

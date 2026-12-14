@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "externalPublishing": false,
+  "logs": {
+    "webBuild": {
+      "file": "/tmp/ms20-adjust-web-build.log",
+      "tail": [
+        "",
+        "○  (Static)   prerendered as static content",
+        "ƒ  (Dynamic)  server-rendered on demand"
+      ]
+    },
+    "webType": {
+      "file": "/tmp/ms20-adjust-type.log",
+      "tail": [
+        "$ tsc -p tsconfig.json --noEmit"
+      ]
+    },
+    "webLint": {
+      "file": "/tmp/ms20-adjust-lint.log",
+      "tail": [
+        "$ eslint app src --max-warnings=0"
+      ]
+    },
+    "apiBuild": {
+      "file": "/tmp/ms20-adjust-api.log",
+      "tail": [
+        "$ tsc -p tsconfig.build.json"
+      ]
+    },
+    "apiLint": {
+      "file": "/tmp/ms20-adjust-api-lint.log",
+      "tail": [
+        "$ eslint src --max-warnings=0"
+      ]
+    },
+    "apiTests": {
+      "file": "/tmp/ms20-adjust-api-test.log",
+      "tail": [
+        "offline bundle independent verification, exact files, trusted digest, corruption, symlink and path fencing passed",
+        "backup trusted manifest, exact inventory, dump/file corruption, path, duplicates and symlink tests passed",
+        "PASS creator contract canonical digests"
+      ]
+    },
+    "webTests": {
+      "file": "/tmp/ms20-adjust-web-test.log",
+      "tail": [
+        "agent task progress tests passed",
+        "markdown message tests passed",
+        "queue operation results preserve work identity before production and after retries"
+      ]
+    },
+    "migration": {
+      "file": "/tmp/ms20-adjust-migration-rehearsal.log",
+      "tail": [
+        "PASS baseline → current incremental migrations with existing legacy project preserved; independent database retained"
+      ]
+    },
+    "endToEnd": {
+      "file": "/tmp/ms20-adjust-smoke.log",
+      "tail": [
+        "PASS discovery/inbox/assets/preferences with real archive persistence"
+      ]
+    }
+  }
+}

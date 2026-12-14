@@ -1,0 +1,107 @@
+{
+  "root": "/var/folders/hs/c63d7b616sb7yrb7rsh2d5r40000gn/T/maxsocial-preparation-e2e-UzC7ca",
+  "startedAt": "2026-11-04T08:07:29.679Z",
+  "externalPublication": false,
+  "sourceEpisodes": [
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/agent-workflow",
+    "/Users/admin/Documents/MaxSocialContent/pilot-20261104/episodes/tools-boundaries"
+  ],
+  "stages": [
+    {
+      "name": "unchecked-and-unauthorized-starts-blocked",
+      "at": "2026-11-04T08:07:30.928Z",
+      "details": {
+        "workspaceId": "cmw1u387m0002w5ucjt83vz21",
+        "projectIds": [
+          "cmw1u38on0015w5uc5sl4b5xa",
+          "cmw1u38q3001fw5uc66xt1ly0"
+        ]
+      }
+    },
+    {
+      "name": "aggregated-blockers-visible-and-single-batch-gates-enforced",
+      "at": "2026-11-04T08:07:38.229Z",
+      "details": {
+        "checkTaskId": "cmw1u3a11001tw5uccy375205",
+        "issues": [
+          {
+            "code": "file_missing_or_empty",
+            "path": "SCRIPT.md",
+            "group": "documents",
+            "message": "Required file is missing, empty, unreadable or exceeds 256 MB."
+          },
+          {
+            "code": "file_missing_or_empty",
+            "path": "assets/gsap.min.js",
+            "group": "resources",
+            "message": "Required file is missing, empty, unreadable or exceeds 256 MB."
+          },
+          {
+            "code": "file_missing_or_empty",
+            "path": "assets/HiraginoSansGB.ttc",
+            "group": "resources",
+            "message": "Required file is missing, empty, unreadable or exceeds 256 MB."
+          },
+          {
+            "code": "anchor_not_found",
+            "path": "motion-plan.json:thedotmack/claude-mem",
+            "group": "subtitles",
+            "message": "Anchor not found within a single SRT cue: THIS_ANCHOR_DOES_NOT_EXIST"
+          }
+        ]
+      }
+    },
+    {
+      "name": "freshness-workspace-binding-and-post-check-change-fenced-before-render",
+      "at": "2026-11-04T08:07:40.229Z",
+      "details": {
+        "expiredCheckRejected": true,
+        "otherRuntimeClaimRejected": true,
+        "changedTaskId": "cmw1u3fkb0039w5uc7c4mr6cp",
+        "changedTaskArtifacts": 0,
+        "originalInputsPreserved": true
+      }
+    },
+    {
+      "name": "two-real-episodes-render-through-work-and-batch-with-no-publication",
+      "at": "2026-11-04T08:10:41.427Z",
+      "details": {
+        "outputs": [
+          {
+            "taskId": "cmw1u3ksf0048w5ucxgnef1m5",
+            "preparation": {
+              "checkedAt": "2026-11-04T08:07:41.048Z",
+              "runtimeId": "cmw1u38ri001pw5uccum0x5t7",
+              "checkTaskId": "cmw1u3gay003sw5ucqmcynvqh",
+              "fingerprint": "a3e45e9087c61b0cc437da34394cde653330e999eb3c94df47bdcb23136f01ca"
+            },
+            "artifactCount": 5,
+            "finalAssetId": "cmw1u4yf10050w5uc8rxw4h0q",
+            "bytes": 19965557
+          },
+          {
+            "taskId": "cmw1u4ygw005qw5ucxmye07l3",
+            "preparation": {
+              "checkedAt": "2026-11-04T08:07:39.534Z",
+              "runtimeId": "cmw1u38ri001pw5uccum0x5t7",
+              "checkTaskId": "cmw1u3f3q002tw5ucdvekylge",
+              "fingerprint": "6a75f13d720d6ae44ca3941df8fc39f3de79c26bf82feadc17239b8e195cbda8"
+            },
+            "artifactCount": 5,
+            "finalAssetId": "cmw1u7b9600aow5ucitek0on5",
+            "bytes": 18624399
+          }
+        ],
+        "finalCheckId": "cmw1u3gay003sw5ucqmcynvqh",
+        "supersededCheckRejected": true,
+        "batchReplaySameId": true,
+        "idleAfterQueue": true,
+        "browserErrors": [],
+        "publishJobs": 0,
+        "preparationAssetCount": 0
+      }
+    }
+  ],
+  "status": "passed",
+  "completedAt": "2026-11-04T08:10:41.428Z"
+}

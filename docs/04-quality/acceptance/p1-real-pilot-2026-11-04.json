@@ -1,0 +1,203 @@
+{
+  "checkedAt": "2026-11-04T07:45:00.004Z",
+  "result": "local_trial_passed_waiting_for_real_handoff",
+  "externalPublication": false,
+  "simulatedReleaseEvidence": false,
+  "metricsRecorded": 0,
+  "workspaceId": "cmw1t0are01dnw59xeu787mya",
+  "seriesId": "cmw1t0asd01dzw59x90c3h0ro",
+  "batchId": "cmw1t0aua01evw59xyd3hh8g8",
+  "recipe": {
+    "id": "github-trending-video",
+    "version": "1.0.0"
+  },
+  "executionCount": 2,
+  "extraTick": "idle; no additional execution",
+  "episodes": [
+    {
+      "slug": "agent-workflow",
+      "title": "给 Agent 补能力：记忆、桌面、工作区与本地推理",
+      "topicId": "cmw1t0asl01e3w59xyrv82x8r",
+      "projectId": "cmw1t0ass01e7w59xi0z6dpi7",
+      "taskId": "cmw1t0aue01exw59xppahzx6u",
+      "runId": "cmw1t1wdc01fdw59x6cr7309t",
+      "runStartedAt": "2026-11-04T07:38:28.509Z",
+      "runCompletedAt": "2026-11-04T07:40:12.720Z",
+      "assetCount": 5,
+      "assets": [
+        {
+          "id": "cmw1t44sm01isw59x0g1x1nzq",
+          "role": "qa_report",
+          "reviewStatus": "pending",
+          "sha256": "422a16d10bc2d98dbca1b4f69c4a1715a5d0dd7d758866dbefdccac0ae543e07"
+        },
+        {
+          "id": "cmw1t44sm01itw59xojr8owys",
+          "role": "preview",
+          "reviewStatus": "pending",
+          "sha256": "9948b3314cea2c25789af7324d4694abdf95b9fb47e2c76b2005f7a711431337"
+        },
+        {
+          "id": "cmw1t44sm01ivw59xfssjeujs",
+          "role": "sources",
+          "reviewStatus": "pending",
+          "sha256": "07d1e5452a9f305d7f8f5672d3748e236c9db1ce26b55254b88ef4d1b105729c"
+        },
+        {
+          "id": "cmw1t44sm01iww59xihuze9hc",
+          "role": "script",
+          "reviewStatus": "pending",
+          "sha256": "09d76b2c39827fab8f2072fb0c130949a33056bf2766e3f376d3240792114aa3"
+        },
+        {
+          "id": "cmw1t44sm01iuw59xu0fc6k85",
+          "role": "final_video",
+          "reviewStatus": "approved",
+          "sha256": "f99459f402d8a19d9007f2d2ccdab9358ee43671778867974288b1250fdf1bdd"
+        }
+      ],
+      "duration": 66.06666666666666,
+      "width": 1440,
+      "height": 1920,
+      "fps": 30,
+      "finalFile": "/Users/admin/Documents/MaxSocialContent/pilot-20261104/deliverables/agent-workflow/final.mp4",
+      "downloadSha256": "f99459f402d8a19d9007f2d2ccdab9358ee43671778867974288b1250fdf1bdd",
+      "bytes": 19954153,
+      "packageId": "cmw1t7zgd01kvw59x1y950unk",
+      "jobs": [
+        {
+          "platform": "youtube",
+          "jobId": "cmw1t7zhc01l1w59xupwegyey",
+          "status": "scheduled",
+          "releaseUrl": null
+        },
+        {
+          "platform": "tiktok",
+          "jobId": "cmw1t7zhh01l5w59xdivzc3aw",
+          "status": "scheduled",
+          "releaseUrl": null
+        }
+      ],
+      "releaseComplete": false,
+      "qa": {
+        "dryRun": false,
+        "compositionCheck": true,
+        "findings": []
+      },
+      "reviewActor": "assistant local editorial/technical review; not user release approval",
+      "projectCreatedAt": "2026-11-04T07:37:13.901Z",
+      "runElapsedSeconds": 104.211,
+      "projectToProductionCompletedSeconds": 178.819
+    },
+    {
+      "slug": "tools-boundaries",
+      "title": "五个开源工具：插件、云模拟、监控与语音的边界",
+      "topicId": "cmw1t0atb01edw59x5e5g5pme",
+      "projectId": "cmw1t0atf01ehw59xlhs2hxkx",
+      "taskId": "cmw1t0auj01f3w59xkr5xg1dp",
+      "runId": "cmw1t4f5v01jhw59xao7ccsih",
+      "runStartedAt": "2026-11-04T07:40:26.176Z",
+      "runCompletedAt": "2026-11-04T07:42:27.145Z",
+      "assetCount": 5,
+      "assets": [
+        {
+          "id": "cmw1t70lh01k4w59x1cv3gq2m",
+          "role": "preview",
+          "reviewStatus": "pending",
+          "sha256": "99ff962516cc3e3f490240de2495d55abfc521bcbdd4b48242a141d606c44045"
+        },
+        {
+          "id": "cmw1t70lh01k5w59xsaolpp3v",
+          "role": "qa_report",
+          "reviewStatus": "pending",
+          "sha256": "eab052d996eedffddb0d6a175ec9914ba5a11676deb1a589282a74b5d055c3ec"
+        },
+        {
+          "id": "cmw1t70lh01k6w59x1rsg4n0n",
+          "role": "script",
+          "reviewStatus": "pending",
+          "sha256": "c359f8f095639829c0c9afaa5bbe1027484e2f5ab15fe6d893fa7edd51d532e5"
+        },
+        {
+          "id": "cmw1t70lh01k8w59xkzzsox5g",
+          "role": "sources",
+          "reviewStatus": "pending",
+          "sha256": "a377931d521fe4f40d80e37bfd45c559b56ed4f2d7fa7f0de7bf041f60319800"
+        },
+        {
+          "id": "cmw1t70lh01k7w59xx07ub04j",
+          "role": "final_video",
+          "reviewStatus": "approved",
+          "sha256": "5dc02df589f1aac3fd766cac836ec55b6a5482e6b26b93f5f72bbb9712703f65"
+        }
+      ],
+      "duration": 72.4,
+      "width": 1440,
+      "height": 1920,
+      "fps": 30,
+      "finalFile": "/Users/admin/Documents/MaxSocialContent/pilot-20261104/deliverables/tools-boundaries/final.mp4",
+      "downloadSha256": "5dc02df589f1aac3fd766cac836ec55b6a5482e6b26b93f5f72bbb9712703f65",
+      "bytes": 18620401,
+      "packageId": "cmw1t7zk901lbw59xo9qz8pof",
+      "jobs": [
+        {
+          "platform": "youtube",
+          "jobId": "cmw1t7zkt01lhw59xiingdshz",
+          "status": "scheduled",
+          "releaseUrl": null
+        },
+        {
+          "platform": "tiktok",
+          "jobId": "cmw1t7zkx01llw59xdu8u73rb",
+          "status": "scheduled",
+          "releaseUrl": null
+        }
+      ],
+      "releaseComplete": false,
+      "qa": {
+        "dryRun": false,
+        "compositionCheck": true,
+        "findings": []
+      },
+      "reviewActor": "assistant local editorial/technical review; not user release approval",
+      "projectCreatedAt": "2026-11-04T07:37:13.924Z",
+      "runElapsedSeconds": 120.969,
+      "projectToProductionCompletedSeconds": 313.221
+    }
+  ],
+  "batch": {
+    "complete": false,
+    "counts": {
+      "waiting": 0,
+      "running": 0,
+      "blocked": 0,
+      "review_ready": 0,
+      "publish_ready": 2,
+      "completed": 0
+    }
+  },
+  "ui": {
+    "passed": true,
+    "targetChecks": 4,
+    "browserErrors": [],
+    "externalNavigationsIntercepted": 4
+  },
+  "limitations": [
+    "Manual channels are placeholders, not authenticated platform accounts.",
+    "No external upload, release receipts or performance metrics.",
+    "Assistant review is not human listening review or public-release authorization.",
+    "Official repository descriptions and screenshots, not independent product benchmarks."
+  ],
+  "fixes": [
+    "Declared @maxsocial/shared workspace dependency for runtime-cli; frozen offline install, typecheck and runtime tests passed.",
+    "Prepared projects retain bundled fonts and GSAP, shorten overflowing names, use semantic outro labels, and align animation using provider sentence timestamps."
+  ],
+  "nextPriority": "Move the prepared-project checklist and missing-resource/SRT validation ahead of render, reducing manual preparation before adding operational features.",
+  "operatorObservation": {
+    "actor": "assistant browser script, not timed human study",
+    "copyActions": 8,
+    "downloadActions": 4,
+    "nativeEntryChecks": 4,
+    "preparationTimeIncluded": false
+  }
+}

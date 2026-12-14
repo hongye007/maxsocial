@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "checks": [
+    "browser production plan and explicit grant",
+    "queued task cancelled through exact existing API contract",
+    "other project approval unchanged"
+  ],
+  "externalPublishing": false
+}

@@ -1,0 +1,21 @@
+{
+  "readOnly": true,
+  "executed": false,
+  "skill": "kvs-videocontent-maker",
+  "files": [
+    {
+      "file": "build_episode_v2.mjs",
+      "exists": true,
+      "expected": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+      "actual": "436f9c8bf8d8ddb85744bd26a6a49abaf18dc2b2fd139cf7e3985418bdb08fae",
+      "matches": true
+    },
+    {
+      "file": "validate_v2_project.py",
+      "exists": true,
+      "expected": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+      "actual": "4129db3421c9092121ce1c3da4454651cc0850a0d43d8d3b475555f34a7124b8",
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "build": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-build.log",
+    "tail": [
+      "apps/web build: ○  (Static)   prerendered as static content",
+      "apps/web build: ƒ  (Dynamic)  server-rendered on demand",
+      "apps/web build: Done"
+    ]
+  },
+  "typecheck": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-type.log",
+    "tail": [
+      "apps/runtime-cli typecheck: Done",
+      "apps/web typecheck: Done",
+      "apps/api typecheck: Done"
+    ]
+  },
+  "lint": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-lint.log",
+    "tail": [
+      "apps/runtime-cli lint: Done",
+      "apps/api lint: Done",
+      "apps/web lint: Done"
+    ]
+  },
+  "tests": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-tests.log",
+    "tail": [
+      "apps/runtime-cli test: process cancellation, timeout and daemon-crash guard tests passed",
+      "apps/runtime-cli test: prepared-project aggregation, malformed inputs, snapshot and grant tests passed",
+      "apps/runtime-cli test: Done"
+    ]
+  },
+  "legacy": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-legacy.log",
+    "tail": [
+      "$ node scripts/smoke-google-auth.mjs",
+      "Google login is disabled by default: mock callback correctly rejected; no identity or provider call created.",
+      "Google disabled-boundary smoke passed. Linked-identity testing requires explicit OAuth configuration."
+    ]
+  },
+  "electron": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-electron.log",
+    "tail": [
+      "PASS real Electron macOS shares current Project, FileVersion, approval and video preview"
+    ]
+  },
+  "restart": {
+    "status": "passed",
+    "log": "/tmp/ms20-continuous-restart.log",
+    "tail": [
+      "PASS service restart retained full verified project"
+    ]
+  }
+}

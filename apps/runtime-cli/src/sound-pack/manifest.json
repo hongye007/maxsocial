@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "sampleRate": 48000,
+  "beds": {
+    "cinematic-tech": {
+      "file": "bed-cinematic-tech.m4a",
+      "label": "暗色科技氛围",
+      "durationSeconds": 32.0,
+      "bpm": 105,
+      "beatOffsetSeconds": 0,
+      "bytes": 783775
+    },
+    "warm-editorial": {
+      "file": "bed-warm-editorial.m4a",
+      "label": "暖色叙事钢琴",
+      "durationSeconds": 32.0,
+      "bpm": 90,
+      "beatOffsetSeconds": 0,
+      "bytes": 781797
+    },
+    "upbeat-product": {
+      "file": "bed-upbeat-product.m4a",
+      "label": "现代产品律动",
+      "durationSeconds": 32.0,
+      "bpm": 120,
+      "beatOffsetSeconds": 0,
+      "bytes": 806982
+    }
+  },
+  "cues": {
+    "boom": {
+      "file": "boom.wav",
+      "durationSeconds": 0.95,
+      "bytes": 182444
+    },
+    "whoosh": {
+      "file": "whoosh.wav",
+      "durationSeconds": 0.32,
+      "bytes": 61484
+    },
+    "riser": {
+      "file": "riser.wav",
+      "durationSeconds": 0.92,
+      "bytes": 176684
+    },
+    "chime": {
+      "file": "chime.wav",
+      "durationSeconds": 0.85,
+      "bytes": 163244
+    },
+    "pop": {
+      "file": "pop.wav",
+      "durationSeconds": 0.14,
+      "bytes": 26924
+    },
+    "tick": {
+      "file": "tick.wav",
+      "durationSeconds": 0.065,
+      "bytes": 12524
+    },
+    "pen": {
+      "file": "pen.wav",
+      "durationSeconds": 0.38,
+      "bytes": 73004
+    }
+  }
+}

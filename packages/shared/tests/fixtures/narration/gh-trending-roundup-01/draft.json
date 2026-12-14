@@ -1,0 +1,98 @@
+{
+  "title": "GitHub 热榜 5 个开源 AI 工具：帮你把关不翻车",
+  "voiceMode": "narrated",
+  "direction": {
+    "basis": "全片共 8 拍、约 250 字口播，按中文口播每秒约 4.1–4.2 字估算约 58–60 秒（待配音实测校准）",
+    "genre": "roundup",
+    "promise": "用 5 个热榜工具把 AI 管住",
+    "audience": "每天用 Claude Code 或 Cursor 写代码、但总要手动把关和返工的开发者",
+    "narrationTone": "conversational",
+    "targetSeconds": 60,
+    "narrationDensity": "full"
+  },
+  "beats": [
+    {
+      "role": "hook",
+      "visual": "屏幕右侧快速滚过一段代码 Diff 与执行计划，光标停在“确认放行”按钮前迟疑不动。",
+      "evidence": "切入本期 5 个聚焦审查、规范与可控执行的 AI 开源工具共同痛点",
+      "narration": "AI 写完方案和代码，你却不敢直接放行？"
+    },
+    {
+      "role": "context",
+      "visual": "暖白纸面展开 5 张编号索引卡，信号橙引线从第 5 名倒序指向第 1 名。",
+      "evidence": "GitHub 热榜本期入选 5 个开源仓库，按榜单倒序盘点",
+      "narration": "这期 GitHub 热榜有 5 个开源项目能帮你把关，倒序看一遍。"
+    },
+    {
+      "role": "item",
+      "visual": "推近 alibaba/open-code-review 仓库页简介，引线标出“规则流水线 + LLM Agent”与行级检查项。",
+      "evidence": "alibaba/open-code-review 榜单摘要：deterministic pipelines + LLM Agent，precise line-level comments，NPE/XSS 内置规则集",
+      "narration": "先看审码工具。榜五阿里 Open Code Review 用规则配大模型，直接标出空指针和 XSS 行级风险。"
+    },
+    {
+      "role": "item",
+      "visual": "n8n-io/nod 仓库卡片聚焦，高亮框圈出本机运行与“asks before it acts”关键句。",
+      "evidence": "n8n-io/nod 榜单摘要：runs on your machine，chases invoices/cancels trials on real websites，asks before it acts",
+      "narration": "网页杂活怕 AI 乱点？第四名 nod 是 n8n 开源的本机个人 Agent，催发票、取消试用前都会先问你。"
+    },
+    {
+      "role": "item",
+      "visual": "Modern Web Guidance 官方 README 推近，引线依次指向浏览器团队维护署名与 npx legacy-scan 命令。",
+      "evidence": "GoogleChrome/modern-web-guidance-src 官方 README：Chrome/Edge/Firefox/MDN 联合维护；steer coding agents away from legacy patterns；npx modern-web-guidance@latest legacy-scan .",
+      "narration": "前端总出旧代码？榜三 Modern Web Guidance 是 Chrome 联合维护的 Web 规范包，把现代标准喂给 Agent，还能扫旧写法。"
+    },
+    {
+      "role": "item",
+      "visual": "Stitch Skills 官方 README 放大 stitch-design 与 stitch-build 插件列表，随后高亮 npx plugins add 安装命令。",
+      "evidence": "google-labs-code/stitch-skills 官方 README：stitch-design（含 generate-design）与 stitch-build 插件；npx plugins add google-labs-code/stitch-skills --scope project --target claude-code",
+      "narration": "榜二谷歌实验室的 Stitch Design Skills，帮编码 Agent 补齐界面设计与组件构建能力，一行命令装进 Claude Code。"
+    },
+    {
+      "role": "item",
+      "visual": "Plannotator 官方页推近多编码 Agent 图标带与浏览器批注说明，引线标出“圈点批注→回传 Agent”闭环。",
+      "evidence": "backnotprop/plannotator 官方 README：local browser-based review surface for Claude Code, Codex 等；annotate plans, HTML, diffs and send feedback directly to the agent",
+      "narration": "压轴榜首 Plannotator 是本地浏览器审核台，Agent 交出方案或代码，你直接圈点批注，一键回传让它改。"
+    },
+    {
+      "role": "cta",
+      "visual": "5 个仓库名与 GitHub 路径收束为一页编号索引清单，顶部呼应“把关”主标题定格。",
+      "evidence": "呼应开场“不敢直接放行”痛点，落到具体安装动作",
+      "narration": "挑个最卡手的环节先装上，让 AI 从自己乱跑变成听你把关。"
+    }
+  ],
+  "notes": {
+    "unverified": [
+      "5 个项目的 GitHub 星标数未在已获取资料中提供，口播与选品表均未编造数字，需后续补充核实。",
+      "alibaba/open-code-review 与 n8n-io/nod 尚未抓取完整 README，当前仅依据榜单摘要撰写。",
+      "所有工具的实际安装耗时、扫描准确率与运行效果均未实测，口播中已省略相关表述。"
+    ],
+    "materialGaps": [
+      "项目媒体库目前为空，缺少 5 个 GitHub 仓库主页、官方 README 关键段落及命令/界面真实截图，需在制作前完成页面采集。"
+    ],
+    "claimsToConfirm": [
+      "alibaba/open-code-review 的“规则流水线 + 大模型 Agent、行级空指针与 XSS 检查”来自榜单摘要，建议抓取完整 README 复核。",
+      "n8n-io/nod 的“本机运行、催发票/取消试用前先询问用户”来自榜单摘要，建议核对官方仓库原文。",
+      "Modern Web Guidance、Stitch Design Skills 与 Plannotator 的功能与命令表述均引自已核实官方 README，请确认保留范围。"
+    ]
+  },
+  "narration": [
+    "AI 写完方案和代码，你却不敢直接放行？",
+    "这期 GitHub 热榜有 5 个开源项目能帮你把关，倒序看一遍。",
+    "先看审码工具。榜五阿里 Open Code Review 用规则配大模型，直接标出空指针和 XSS 行级风险。",
+    "网页杂活怕 AI 乱点？第四名 nod 是 n8n 开源的本机个人 Agent，催发票、取消试用前都会先问你。",
+    "前端总出旧代码？榜三 Modern Web Guidance 是 Chrome 联合维护的 Web 规范包，把现代标准喂给 Agent，还能扫旧写法。",
+    "榜二谷歌实验室的 Stitch Design Skills，帮编码 Agent 补齐界面设计与组件构建能力，一行命令装进 Claude Code。",
+    "压轴榜首 Plannotator 是本地浏览器审核台，Agent 交出方案或代码，你直接圈点批注，一键回传让它改。",
+    "挑个最卡手的环节先装上，让 AI 从自己乱跑变成听你把关。"
+  ],
+  "visual": [
+    "屏幕右侧快速滚过一段代码 Diff 与执行计划，光标停在“确认放行”按钮前迟疑不动。",
+    "暖白纸面展开 5 张编号索引卡，信号橙引线从第 5 名倒序指向第 1 名。",
+    "推近 alibaba/open-code-review 仓库页简介，引线标出“规则流水线 + LLM Agent”与行级检查项。",
+    "n8n-io/nod 仓库卡片聚焦，高亮框圈出本机运行与“asks before it acts”关键句。",
+    "Modern Web Guidance 官方 README 推近，引线依次指向浏览器团队维护署名与 npx legacy-scan 命令。",
+    "Stitch Skills 官方 README 放大 stitch-design 与 stitch-build 插件列表，随后高亮 npx plugins add 安装命令。",
+    "Plannotator 官方页推近多编码 Agent 图标带与浏览器批注说明，引线标出“圈点批注→回传 Agent”闭环。",
+    "5 个仓库名与 GitHub 路径收束为一页编号索引清单，顶部呼应“把关”主标题定格。"
+  ]
+}

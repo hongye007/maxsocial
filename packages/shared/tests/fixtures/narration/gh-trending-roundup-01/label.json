@@ -1,0 +1,16 @@
+{
+  "id": "gh-trending-roundup-01",
+  "verdict": "bad",
+  "source": "First test project (GitHub Trending weekly, roundup / full / conversational, 60s, 4:5). Shipped with quality=passed.",
+  "problems": [
+    { "tag": "invented_throughline", "note": "Hook claims all 5 projects help you 'gate' AI output; only 2 of 5 do. Ending calls back the same false theme." },
+    { "tag": "question_per_item", "note": "Items 4 and 5 each open with a made-up pain question, so the topic jumps every 10 seconds." },
+    { "tag": "sentence_overload", "note": "One sentence carries rank, English name, publisher, category and two features." },
+    { "tag": "proper_noun_density", "note": "About 14 Latin names in 60 seconds; hard to follow through TTS." },
+    { "tag": "no_real_material", "note": "Visuals promised README and repo captures; render used 2 generated illustrations and abstract cards." },
+    { "tag": "unconfirmed_claims_spoken", "note": "Ranks 5 and 4 rely only on trending summaries listed in claimsToConfirm." },
+    { "tag": "aspect_mismatch", "note": "Brief asked for 4:5, final video was 1080x1920." }
+  ],
+  "expectErrors": ["proper_noun_overload", "sentence_too_long", "question_overload"],
+  "expectWarnings": ["proper_noun_density", "takeaway_missing", "hook_payoff_missing"]
+}

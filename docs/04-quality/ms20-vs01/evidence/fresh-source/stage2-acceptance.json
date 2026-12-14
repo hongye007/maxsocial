@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "projectId": "cmw3rmqsr001dw5pccz1ng6h9",
+  "sourceCount": 2,
+  "archivedSourceDate": "2026-11-04",
+  "checks": [
+    "real API/database persistence",
+    "concurrent idempotent intake",
+    "payload conflict",
+    "viewer and workspace isolation",
+    "revision CAS and explicit confirmation",
+    "database immutable snapshot guards",
+    "browser edit reload and confirm"
+  ],
+  "externalPublishing": false
+}

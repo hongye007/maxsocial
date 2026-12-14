@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @maxsocial/db exec prisma generate --schema prisma/schema.prisma
+
+      - name: Build & test @maxsocial/shared
+        run: pnpm --filter @maxsocial/shared test
+
+      - name: Typecheck API, Web, and Runtime CLI
+        run: |
+          pnpm --filter @maxsocial/api typecheck
+          pnpm --filter @maxsocial/web typecheck
+          pnpm --filter @maxsocial/runtime-cli typecheck
+
+      - name: Run hermetic Runtime CLI unit tests
+        run: |
+          pnpm --filter @maxsocial/runtime-cli exec tsx src/metal-cinema-renderer.test.ts
+          pnpm --filter @maxsocial/runtime-cli exec tsx src/creative-skill-prompt.test.ts
+          pnpm --filter @maxsocial/runtime-cli exec tsx src/motion-skill-bundle.test.ts
+          pnpm --filter @maxsocial/runtime-cli exec tsx src/runtime-switches.test.ts

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.archify.json",
+    "sha256": "b29be72da67b4848e4e58e2260970adbd58390d715d8e61667b9d17ab6a353be",
+    "bytes": 10488
+  },
+  "artifact": {
+    "path": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.html",
+    "sha256": "736c45f12b7b1e92697a0929804bf74e616ca118ca03b289d0d12d7fa008da1c",
+    "bytes": 862678
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.finalize.json",
+    "summaryReceipt": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.finalize-summary.json",
+    "browserCheckReceipt": "/Users/admin/Documents/SourceHub/CommonHub/MaxSocial/docs/01-architecture/maxsocial-integration-contract/domain-model-map.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-07T19:58:52.010Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3843,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 3,
+      "routesOverSuggestedBends": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "adapter_project",
+            "from": "compatibility_adapter",
+            "to": "content_project",
+            "label": "legacy 1:1 / grouping",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "adapter_variant",
+            "from": "compatibility_adapter",
+            "to": "variant",
+            "label": "platform copy",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            300.39999999999986,
+            263
+          ],
+          "sharedNode": "compatibility_adapter"
+        },
+        {
+          "left": {
+            "id": "adapter_execution",
+            "from": "compatibility_adapter",
+            "to": "execution",
+            "label": "lineage",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "adapter_job",
+            "from": "compatibility_adapter",
+            "to": "publish_job",
+            "label": "PublishAttempt",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            724,
+            312
+          ],
+          "sharedNode": "compatibility_adapter"
+        },
+        {
+          "left": {
+            "id": "adapter_execution",
+            "from": "compatibility_adapter",
+            "to": "execution",
+            "label": "lineage",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "adapter_metrics",
+            "from": "compatibility_adapter",
+            "to": "metrics",
+            "label": "Publication metrics",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            764,
+            416
+          ],
+          "sharedNode": "compatibility_adapter"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "adapter_variant",
+            "from": "compatibility_adapter",
+            "to": "variant",
+            "label": "platform copy",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 5,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "adapter_job",
+            "from": "compatibility_adapter",
+            "to": "publish_job",
+            "label": "PublishAttempt",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 4,
+          "stretch": 1.156
+        },
+        {
+          "relationship": {
+            "id": "adapter_metrics",
+            "from": "compatibility_adapter",
+            "to": "metrics",
+            "label": "Publication metrics",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "compatibility_adapter → content_project and compatibility_adapter → variant cross next to compatibility_adapter: move node content_project or variant so the two reach compatibility_adapter from different sides (for example one level with it, one directly above or below it).",
+      "compatibility_adapter → execution and compatibility_adapter → publish_job cross next to compatibility_adapter: move node execution or publish_job so the two reach compatibility_adapter from different sides (for example one level with it, one directly above or below it).",
+      "compatibility_adapter → execution and compatibility_adapter → metrics cross next to compatibility_adapter: move node execution or metrics so the two reach compatibility_adapter from different sides (for example one level with it, one directly above or below it).",
+      "compatibility_adapter → variant needs 5 bends: move node compatibility_adapter or variant so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "compatibility_adapter → publish_job needs 4 bends: move node compatibility_adapter or publish_job so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "compatibility_adapter → metrics needs 3 bends: move node compatibility_adapter or metrics so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

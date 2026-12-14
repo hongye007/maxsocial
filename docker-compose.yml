@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: maxsocial-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-maxsocial}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-maxsocial}
+      POSTGRES_DB: ${POSTGRES_DB:-maxsocial}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - maxsocial-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-maxsocial} -d ${POSTGRES_DB:-maxsocial}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: maxsocial-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-56379}:6379"
+    volumes:
+      - maxsocial-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  maxsocial-postgres-data:
+  maxsocial-redis-data:

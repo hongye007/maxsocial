@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {assetMatches} from './asset-filters';
+assert.equal(assetMatches('builtin','审批 局部聚焦 MaxSocial','all','审批'),true);
+assert.equal(assetMatches('builtin','审批 局部聚焦 MaxSocial','shotcraft','审批'),false);
+assert.equal(assetMatches('shotcraft','Shotcraft 2.5D camera fly in','shotcraft','CAMERA fly'),true);
+assert.equal(assetMatches('lemo','Lemo dark-keynote 暗色科技发布','lemo','暗色 发布'),true);
+assert.equal(assetMatches('lemo','Lemo dark-keynote 暗色科技发布','lemo','漫画'),false);
+assert.equal(assetMatches('workspace','ＡＢＣ 项目模板','workspace','abc'),true);
+assert.equal(assetMatches('builtin','anything','all','  '),true);
+console.log('Asset source and keyword filters compose correctly.');

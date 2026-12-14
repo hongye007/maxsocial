@@ -1,0 +1,41 @@
+{
+  "id": "saas-showcase",
+  "version": "4.0.0",
+  "name": "清透展台",
+  "category": "产品与开源",
+  "description": "现代产品展台：极淡雾蓝白网格配 macOS 柔和演示窗、底部轻能力与数据卡片，浅冰蓝声波字幕条，适合软件种草、开源项目推荐与产品发布演示。",
+  "backdrop": "grid",
+  "motion": "crisp",
+  "surface": "elevated",
+  "layout": "showcase",
+  "artDirection": "Clean modern SaaS product showcase photography: minimalist studio desk or sleek software interface presentation on pale mist-blue seamless background, soft diffused daylight, crisp periwinkle and warm amber accents, airy and refined, no text",
+  "color": {
+    "ground": "#F4F7FC",
+    "paper": "#FFFFFF",
+    "ink": "#1A2233",
+    "muted": "#5F6C84",
+    "line": "#DDE5F2",
+    "accent": "#5060C8",
+    "accentSoft": "#E8EEFC",
+    "onAccent": "#FFFFFF",
+    "caption": "#EBF2FA",
+    "captionInk": "#1A2233"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 18,
+    "small": 12
+  },
+  "shadow": {
+    "card": "0 12px 32px #1A22330D",
+    "floating": "0 20px 44px #1A223314",
+    "caption": "0 8px 24px #1A22330D"
+  },
+  "pace": {
+    "enterSeconds": 0.26,
+    "holdSeconds": 1.1
+  }
+}

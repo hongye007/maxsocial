@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "baseline": "377deab7",
+  "baselineMigrations": 44,
+  "incrementalMigrations": 4,
+  "totalMigrations": 48,
+  "preserved": [
+    "Workspace",
+    "Topic",
+    "ContentProject title/brief/status"
+  ],
+  "newModelsEmpty": true,
+  "legacyProjectHead": null,
+  "database": "maxsocial_vs01_upgrade_1793901611540",
+  "productionDatabaseChanged": false
+}

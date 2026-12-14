@@ -1,0 +1,2178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  active
+  disabled
+}
+
+enum IdentityProvider {
+  local
+  google
+}
+
+enum WorkspaceRole {
+  owner
+  admin
+  editor
+  operator
+  viewer
+}
+
+enum ChannelPlatform {
+  telegram
+  youtube
+  instagram
+  facebook
+  facebook_page
+  threads
+  linkedin
+  linkedin_page
+  reddit
+  mastodon
+  bluesky
+  pinterest
+  tiktok
+  wordpress
+  medium
+  google_business
+  dribbble
+  slack
+  discord
+  lemmy
+  farcaster
+  warpcast
+  nostr
+  vk
+  devto
+  hashnode
+  whop
+  kick
+  mewe
+  twitch
+  listmonk
+  skool
+  moltbook
+  xiaohongshu
+  douyin
+  wechat_official
+  wechat_channels
+  bilibili
+  x
+  custom
+}
+
+enum ChannelConnectionMode {
+  oauth
+  api_key
+  manual
+}
+
+enum ChannelAuthStatus {
+  connected
+  manual
+  reconnect_required
+  disabled
+}
+
+enum ChannelPublishingMode {
+  automatic
+  manual_package
+}
+
+enum VirtualTeamRoleKind {
+  chief_editor
+  copywriter
+  visual_planner
+  compliance_reviewer
+  operations_planner
+  data_analyst
+}
+
+enum InspirationSourceType {
+  manual
+  url
+  note
+}
+
+enum ContentSourceMonitorKind {
+  url
+  keyword
+  rss
+}
+
+enum ContentSourceMonitorStatus {
+  enabled
+  paused
+}
+
+enum RecommendationRunStatus {
+  pending
+  running
+  completed
+  failed
+}
+
+enum TopicStatus {
+  idea
+  planning
+  archived
+}
+
+enum ContentProjectStatus {
+  planning
+  generating
+  editing
+  reviewing
+  approved
+  failed
+  archived
+}
+
+enum ContentGoal {
+  reach
+  trust
+  identity
+}
+
+enum ContentStrategyGrowthStage {
+  exploring
+  amplifying
+  systemizing
+  flywheel
+}
+
+enum ContentSeriesStatus {
+  active
+  paused
+  completed
+  archived
+}
+
+enum ContentPlanStatus {
+  draft
+  confirmed
+  completed
+  cancelled
+}
+
+enum ContentPlanItemStatus {
+  proposed
+  confirmed
+  created
+  skipped
+}
+
+enum ContentVariantStatus {
+  draft
+  editing
+  ready_for_review
+  approved
+}
+
+enum AiTaskRunStatus {
+  pending
+  running
+  completed
+  failed
+}
+
+enum AgentRuntimeStatus {
+  online
+  offline
+  disabled
+}
+
+enum AgentTaskStatus {
+  interrupted
+  cancel_requested
+  pending
+  claimed
+  running
+  completed
+  failed
+  cancelled
+}
+
+enum AgentRunStatus {
+  interrupted
+  running
+  completed
+  failed
+  cancelled
+}
+
+enum AgentEventLevel {
+  info
+  warning
+  error
+}
+
+enum AiProviderHealthStatus {
+  healthy
+  disabled
+  misconfigured
+}
+
+enum AiProviderSecretStatus {
+  not_configured
+  configured
+  rotation_required
+}
+
+enum ChannelCredentialSecretStatus {
+  not_configured
+  configured
+  rotation_required
+}
+
+enum ChannelTokenRefreshStatus {
+  not_run
+  skipped
+  succeeded
+  failed
+}
+
+enum ContentValidationStatus {
+  passed
+  warning
+  blocked
+}
+
+enum PublishPackageStatus {
+  draft
+  ready
+  archived
+}
+
+enum PublishJobStatus {
+  scheduled
+  publishing
+  published
+  failed
+  cancelled
+}
+
+enum PublishingAdapterCheckStatus {
+  ready
+  manual_only
+  reconnect_required
+  disabled
+  unsupported
+}
+
+enum PublishingProviderPreflightStatus {
+  ready
+  manual_only
+  reconnect_required
+  disabled
+  package_not_ready
+  unsupported
+}
+
+enum NotificationStatus {
+  unread
+  read
+}
+
+enum NotificationDeliveryChannel {
+  email
+  weekly_digest
+}
+
+enum NotificationDeliveryStatus {
+  pending
+  delivered
+  skipped
+  failed
+}
+
+enum NotificationDeliveryProviderSecretStatus {
+  not_configured
+  configured
+  rotation_required
+}
+
+model User {
+  productFeedback ProductFeedback[]
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String?
+  status       UserStatus @default(active)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  externalPublishDrafts    ExternalPublishDraft[]
+  externalPublishAssets    ExternalPublishAsset[]
+  identities               UserIdentity[]
+  sessions                 Session[]
+  memberships              WorkspaceMember[]
+  auditEvents              AuditEvent[]
+  notifications            Notification[]
+  notificationPreferences  NotificationPreference[]
+  notificationDeliveryJobs NotificationDeliveryJob[]
+}
+
+model UserIdentity {
+  id             String           @id @default(cuid())
+  userId         String
+  provider       IdentityProvider
+  providerUserId String
+  email          String
+  linkedAt       DateTime         @default(now())
+  lastLoginAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Workspace {
+  toolJobs              ToolJob[]
+  referenceExtractions  ReferenceExtraction[]
+  visualAssets          VisualAsset[]
+  visualAssetVersions   VisualAssetVersion[]
+  productFeedback       ProductFeedback[]
+  externalPublishDrafts ExternalPublishDraft[]
+  externalPublishAssets ExternalPublishAsset[]
+  customChannelDefinitions CustomChannelDefinition[]
+  publishCloudSnapshots PublishCloudSnapshot[]
+  projectRetrospectives ProjectRetrospective[]
+  evolutionRules WorkspaceEvolutionRule[]
+  files File[]
+  fileVersions FileVersion[]
+  storageObjects StorageObject[]
+  fileReferences FileReference[]
+  reviewDecisions ReviewDecision[]
+
+  skillVersions SkillVersion[]
+  templates Template[]
+  templateVersions TemplateVersion[]
+  capabilityGrants CapabilityGrant[]
+
+  projectSources   ProjectSource[]
+  projectRevisions ProjectRevision[]
+  commandReceipts  CommandReceipt[]
+
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members                              WorkspaceMember[]
+  auditEvents                          AuditEvent[]
+  channels                             Channel[]
+  virtualTeams                         VirtualTeam[]
+  inspirationItems                     InspirationItem[]
+  contentSourceMonitors                ContentSourceMonitor[]
+  recommendationRuns                   RecommendationRun[]
+  topicCandidates                      TopicCandidate[]
+  topics                               Topic[]
+  feedbackReviews                      FeedbackReview[]
+  productionDefaults                   ProductionDefault[]
+  productionBatches                    ProductionBatch[]
+  contentProjects                      ContentProject[]
+  contentStrategies                    ContentStrategy[]
+  contentSeries                        ContentSeries[]
+  contentPlans                         ContentPlan[]
+  contentPlanItems                     ContentPlanItem[]
+  contentVariants                      ContentVariant[]
+  aiProviders                          AiProvider[]
+  aiProviderRoutes                     AiProviderRoute[]
+  aiCostLedgerEntries                  AiCostLedgerEntry[]
+  promptTemplates                      PromptTemplate[]
+  aiTaskRuns                           AiTaskRun[]
+  agentRuntimes                        AgentRuntime[]
+  agentProfiles                        AgentProfile[]
+  agentTasks                           AgentTask[]
+  agentConversations                   AgentConversation[]
+  agentConversationMessages            AgentConversationMessage[]
+  agentRuns                            AgentRun[]
+  agentEvents                          AgentEvent[]
+  agentArtifacts                       AgentArtifact[]
+  assets                               Asset[]
+  skills                               Skill[]
+  contentValidations                   ContentValidation[]
+  publishPackages                      PublishPackage[]
+  publishJobs                          PublishJob[]
+  publishMetricSnapshots               PublishMetricSnapshot[]
+  publishingAdapterChecks              PublishingAdapterCheck[]
+  publishingProviderPreflights         PublishingProviderPreflight[]
+  notifications                        Notification[]
+  notificationPreferences              NotificationPreference[]
+  notificationDeliveryJobs             NotificationDeliveryJob[]
+  notificationDeliveryProviderSettings NotificationDeliveryProviderSetting[]
+  systemSettings                       SystemSetting[]
+}
+
+model WorkspaceMember {
+  id          String        @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole
+  disabledAt  DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+}
+
+model ProductFeedback {
+  id          String   @id @default(cuid())
+  workspaceId String
+  userId      String
+  category    String
+  content     String
+  appVersion  String
+  buildId     String
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, userId, createdAt])
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  actor     User?      @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model Channel {
+  id             String                @id @default(cuid())
+  workspaceId    String
+  platform       ChannelPlatform
+  accountName    String
+  accountHandle  String?
+  connectionMode ChannelConnectionMode
+  authStatus     ChannelAuthStatus
+  publishingMode ChannelPublishingMode
+  capabilities   Json
+  settings       Json?
+  lastPublishAt  DateTime?
+  issue          String?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  workspace                    Workspace                     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  facebookPageConnection        FacebookPageConnection?
+  facebookPageAuthAttempts      FacebookPageAuthAttempt[]
+  youtubeConnection             YouTubeConnection?
+  youtubeAuthAttempts           YouTubeAuthAttempt[]
+  credential                   ChannelCredential?
+  virtualTeam                  VirtualTeam?
+  publishJobs                  PublishJob[]
+  publishingAdapterChecks      PublishingAdapterCheck[]
+  publishingProviderPreflights PublishingProviderPreflight[]
+  contentStrategies            ContentStrategy[]
+
+  @@index([workspaceId, platform])
+  @@index([workspaceId, authStatus])
+}
+
+model ChannelCredential {
+  id                   String                        @id @default(cuid())
+  channelId            String                        @unique
+  status               String
+  redactedLabel        String?
+  expiresAt            DateTime?
+  secretStatus         ChannelCredentialSecretStatus @default(not_configured)
+  secretLabel          String?
+  secretLastUpdatedAt  DateTime?
+  lastRefreshStatus    ChannelTokenRefreshStatus     @default(not_run)
+  lastRefreshAttemptAt DateTime?
+  lastRefreshMessage   String?
+  metadata             Json?
+  createdAt            DateTime                      @default(now())
+  updatedAt            DateTime                      @updatedAt
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([secretStatus])
+  @@index([lastRefreshStatus])
+}
+
+model VirtualTeam {
+  id          String   @id @default(cuid())
+  workspaceId String
+  channelId   String   @unique
+  name        String
+  description String?
+  styleGuide  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  channel   Channel           @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  roles     VirtualTeamRole[]
+
+  @@index([workspaceId])
+}
+
+model VirtualTeamRole {
+  id            String              @id @default(cuid())
+  virtualTeamId String
+  role          VirtualTeamRoleKind
+  name          String
+  instructions  String
+  enabled       Boolean             @default(true)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  virtualTeam VirtualTeam            @relation(fields: [virtualTeamId], references: [id], onDelete: Cascade)
+  skills      VirtualTeamRoleSkill[]
+
+  @@unique([virtualTeamId, role])
+}
+
+model Skill {
+  versions SkillVersion[]
+  templates Template[]
+
+  id          String   @id @default(cuid())
+  workspaceId String
+  name        String
+  slug        String
+  description String?
+  content     String
+  source      String   @default("workspace")
+  tags        Json
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace    Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  roleBindings VirtualTeamRoleSkill[]
+
+  @@unique([workspaceId, slug])
+  @@index([workspaceId, createdAt])
+}
+
+model VirtualTeamRoleSkill {
+  id                String   @id @default(cuid())
+  virtualTeamRoleId String
+  skillId           String
+  createdAt         DateTime @default(now())
+
+  virtualTeamRole VirtualTeamRole @relation(fields: [virtualTeamRoleId], references: [id], onDelete: Cascade)
+  skill           Skill           @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([virtualTeamRoleId, skillId])
+  @@index([skillId])
+}
+
+model InspirationItem {
+  archivedAt DateTime?
+  @@index([workspaceId, archivedAt])
+  projectSources ProjectSource[]
+
+  id              String                @id @default(cuid())
+  workspaceId     String
+  sourceType      InspirationSourceType
+  sourceUrl       String?
+  platform        ChannelPlatform?
+  authorName      String?
+  title           String
+  content         String
+  hook            String?
+  category        String?
+  topic           String?
+  tags            String[]
+  metricsSnapshot Json?
+  capturedAt      DateTime              @default(now())
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, capturedAt])
+  @@index([workspaceId, category])
+}
+
+model ContentSourceMonitor {
+  id                    String                     @id @default(cuid())
+  workspaceId           String
+  name                  String
+  kind                  ContentSourceMonitorKind
+  status                ContentSourceMonitorStatus @default(enabled)
+  sourceUrl             String?
+  query                 String?
+  platform              ChannelPlatform?
+  lastRunAt             DateTime?
+  lastRunStatus         String?
+  lastRunMessage        String?
+  lastInspirationItemId String?
+  runCount              Int                        @default(0)
+  settings              Json?
+  createdAt             DateTime                   @default(now())
+  updatedAt             DateTime                   @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, updatedAt])
+}
+
+model RecommendationRun {
+  id                      String                  @id @default(cuid())
+  workspaceId             String
+  input                   Json
+  provider                String
+  model                   String
+  status                  RecommendationRunStatus @default(pending)
+  failureReason           String?
+  retrievedInspirationIds String[]
+  cost                    Decimal?                @db.Decimal(10, 4)
+  startedAt               DateTime?
+  completedAt             DateTime?
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime                @updatedAt
+
+  workspace       Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  topicCandidates TopicCandidate[]
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, status])
+}
+
+model TopicCandidate {
+  id                   String   @id @default(cuid())
+  workspaceId          String
+  recommendationRunId  String
+  title                String
+  angle                String
+  hook                 String
+  category             String?
+  score                Int
+  sourceInspirationIds String[]
+  createdTopicId       String?  @unique
+  createdAt            DateTime @default(now())
+
+  workspace         Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  recommendationRun RecommendationRun @relation(fields: [recommendationRunId], references: [id], onDelete: Cascade)
+  createdTopic      Topic?            @relation("TopicFromCandidate", fields: [createdTopicId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, recommendationRunId])
+}
+
+model Topic {
+  id              String      @id @default(cuid())
+  workspaceId     String
+  title           String
+  angle           String?
+  category        String?
+  sourceType      String      @default("manual")
+  sourceUrl       String?
+  sourceNote      String?
+  targetPlatforms String[]    @default([])
+  evaluation      Json?
+  evaluatedAt     DateTime?
+  feedbackDecisionId String?
+  status          TopicStatus @default(idea)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  workspace            Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  feedbackDecision FeedbackDecision? @relation(fields: [feedbackDecisionId], references: [id], onDelete: Restrict)
+  createdFromCandidate TopicCandidate?  @relation("TopicFromCandidate")
+  contentProjects      ContentProject[]
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, createdAt])
+}
+
+model ContentProject {
+  referenceExtractions ReferenceExtraction[]
+  conversations AgentConversation[]
+  files File[]
+  fileReferences FileReference[]
+  reviewDecisions ReviewDecision[]
+  retrospectives ProjectRetrospective[]
+
+  capabilityGrants CapabilityGrant[]
+
+  generation          Int               @default(0)
+  headRevisionId      String?
+  confirmedRevisionId String?
+  headRevision        ProjectRevision?  @relation("ProjectHead", fields: [headRevisionId], references: [id], onDelete: Restrict)
+  confirmedRevision   ProjectRevision?  @relation("ProjectConfirmed", fields: [confirmedRevisionId], references: [id], onDelete: Restrict)
+  sourceSnapshots     ProjectSource[]
+  revisions           ProjectRevision[]
+
+  id                String               @id @default(cuid())
+  workspaceId       String
+  topicId           String
+  title             String
+  brief             String?
+  status            ContentProjectStatus @default(planning)
+  agentProfileId    String?
+  agentMode         String?
+  feedbackDecisionId String?
+  currentStage      String?
+  stageMetadata     Json?
+  contentGoal       ContentGoal          @default(trust)
+  seriesId          String?
+  plannedFor        DateTime?
+  contentHypothesis String?
+  archivedAt        DateTime?
+  archiveReason     String?
+  archivePreviousStatus String?
+  /// 定稿 (docs/02-domain/work-release-handoff.md): the frozen master the publishing center consumes.
+  finalizedAt             DateTime?
+  finalizedVersion        Int       @default(0)
+  finalizedVideoVersionId String?
+  finalizedRevisionId     String?
+  /// Open "要求修改成片" request from publishing; cleared on the next finalization.
+  revisionRequestedAt     DateTime?
+  revisionRequestNote     String?
+  revisionRequestSource   Json?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  workspace       Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  topic           Topic            @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  variants        ContentVariant[]
+  aiTaskRuns      AiTaskRun[]
+  agentTasks      AgentTask[]
+  assets          Asset[]
+  publishPackages PublishPackage[]
+  series          ContentSeries?   @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  feedbackDecision FeedbackDecision? @relation("FeedbackGeneratedWorks", fields: [feedbackDecisionId], references: [id], onDelete: Restrict)
+  feedbackSourceDecisions FeedbackDecision[] @relation("FeedbackSourceWork")
+  productionBatchItems ProductionBatchItem[]
+  planItem        ContentPlanItem?
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, contentGoal])
+  @@index([workspaceId, plannedFor])
+  @@index([seriesId])
+  @@index([workspaceId, agentProfileId])
+  @@index([workspaceId, currentStage])
+  @@index([workspaceId, archivedAt])
+  @@index([workspaceId, createdAt])
+}
+
+model ContentStrategy {
+  id                   String                     @id @default(cuid())
+  workspaceId          String
+  channelId            String?
+  scopeKey             String
+  name                 String
+  positioning          String
+  audience             String
+  audiencePromise      String
+  contentPillars       String[]
+  corePoints           String[]
+  voice                String
+  visualStyle          String?
+  growthStage          ContentStrategyGrowthStage @default(exploring)
+  targetCadencePerWeek Int                        @default(3)
+  inventoryBufferDays  Int                        @default(14)
+  contentMix           Json
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  channel   Channel?        @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  series    ContentSeries[]
+  plans     ContentPlan[]
+
+  @@unique([workspaceId, scopeKey])
+  @@index([workspaceId, updatedAt])
+  @@index([channelId])
+}
+
+model ContentSeries {
+  id          String              @id @default(cuid())
+  workspaceId String
+  strategyId  String?
+  name        String
+  description String?
+  defaultGoal ContentGoal         @default(trust)
+  feedbackDecisionId String?
+  status      ContentSeriesStatus @default(active)
+  cadence     String?
+  tags        String[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  strategy  ContentStrategy?  @relation(fields: [strategyId], references: [id], onDelete: SetNull)
+  projects  ContentProject[]
+  planItems ContentPlanItem[]
+  feedbackDecision FeedbackDecision? @relation(fields: [feedbackDecisionId], references: [id], onDelete: Restrict)
+  productionDefault ProductionDefault?
+  productionBatches ProductionBatch[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId, status])
+  @@index([strategyId])
+}
+
+model ContentPlan {
+  id             String            @id @default(cuid())
+  workspaceId    String
+  strategyId     String
+  agentProfileId String?
+  title          String
+  periodStart    DateTime
+  periodEnd      DateTime
+  status         ContentPlanStatus @default(draft)
+  summary        String
+  mixSnapshot    Json
+  source         Json?
+  feedbackReviewId String?
+  feedbackRequestKey String?
+  feedbackRequestDigest String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  strategy  ContentStrategy   @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  items     ContentPlanItem[]
+  feedbackReview FeedbackReview? @relation(fields: [feedbackReviewId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, feedbackRequestKey])
+  @@index([workspaceId, status])
+  @@index([workspaceId, periodStart])
+  @@index([strategyId])
+  @@index([agentProfileId])
+}
+
+model ContentPlanItem {
+  id              String                @id @default(cuid())
+  workspaceId     String
+  planId          String
+  seriesId        String?
+  projectId       String?               @unique
+  goal            ContentGoal
+  title           String
+  brief           String
+  rationale       String
+  targetPlatforms ChannelPlatform[]
+  plannedFor      DateTime
+  status          ContentPlanItemStatus @default(proposed)
+  metadata        Json?
+  feedbackDecisionId String?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  feedbackDecision FeedbackDecision? @relation(fields: [feedbackDecisionId], references: [id], onDelete: Restrict)
+  plan      ContentPlan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  series    ContentSeries?  @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  project   ContentProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, status])
+  @@index([planId, plannedFor])
+  @@index([seriesId])
+}
+
+model ContentVariant {
+  id               String               @id @default(cuid())
+  workspaceId      String
+  projectId        String
+  platform         ChannelPlatform
+  title            String
+  body             String
+  status           ContentVariantStatus @default(draft)
+  currentVersionId String?
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  workspace   Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project     ContentProject      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  versions    ContentVersion[]
+  validations ContentValidation[]
+
+  @@index([workspaceId, projectId])
+  @@index([workspaceId, platform])
+}
+
+model ContentVersion {
+  reviewDecisions ReviewDecision[]
+
+  id         String   @id @default(cuid())
+  variantId  String
+  title      String
+  body       String
+  editorNote String?
+  createdAt  DateTime @default(now())
+
+  variant ContentVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@index([variantId, createdAt])
+}
+
+model AiProvider {
+  id                  String                 @id @default(cuid())
+  workspaceId         String
+  name                String
+  type                String
+  enabled             Boolean                @default(true)
+  defaultModel        String?
+  healthStatus        AiProviderHealthStatus @default(healthy)
+  healthMessage       String?
+  lastHealthCheckAt   DateTime?
+  secretStatus        AiProviderSecretStatus @default(not_configured)
+  secretLabel         String?
+  secretLastUpdatedAt DateTime?
+  dailyRunLimit       Int?
+  monthlyCostLimit    Decimal?               @db.Decimal(10, 4)
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  workspace         Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  taskRuns          AiTaskRun[]
+  routes            AiProviderRoute[]
+  costLedgerEntries AiCostLedgerEntry[]
+
+  @@index([workspaceId, enabled])
+  @@index([workspaceId, healthStatus])
+  @@index([workspaceId, secretStatus])
+  @@map("AIProvider")
+}
+
+model AiProviderRoute {
+  id          String   @id @default(cuid())
+  workspaceId String
+  capability  String
+  providerId  String
+  model       String
+  enabled     Boolean  @default(true)
+  priority    Int      @default(100)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  provider  AiProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, capability])
+  @@index([workspaceId, enabled])
+  @@index([providerId, capability])
+  @@map("AIProviderRoute")
+}
+
+model PromptTemplate {
+  id          String   @id @default(cuid())
+  workspaceId String
+  key         String
+  version     Int
+  content     String
+  createdAt   DateTime @default(now())
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  taskRuns  AiTaskRun[]
+
+  @@unique([workspaceId, key, version])
+}
+
+model AiTaskRun {
+  id               String          @id @default(cuid())
+  workspaceId      String
+  projectId        String?
+  providerId       String?
+  promptTemplateId String?
+  capability       String
+  model            String
+  status           AiTaskRunStatus @default(pending)
+  input            Json
+  output           Json?
+  cost             Decimal?        @db.Decimal(10, 4)
+  failureReason    String?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime        @default(now())
+
+  workspace       Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project         ContentProject?    @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  provider        AiProvider?        @relation(fields: [providerId], references: [id], onDelete: SetNull)
+  promptTemplate  PromptTemplate?    @relation(fields: [promptTemplateId], references: [id], onDelete: SetNull)
+  costLedgerEntry AiCostLedgerEntry?
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, status])
+  @@map("AITaskRun")
+}
+
+model AiCostLedgerEntry {
+  id          String   @id @default(cuid())
+  workspaceId String
+  taskRunId   String   @unique
+  providerId  String?
+  capability  String
+  model       String
+  amount      Decimal  @db.Decimal(10, 4)
+  currency    String   @default("USD")
+  unit        String   @default("run")
+  quantity    Int      @default(1)
+  source      String   @default("task_run")
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  taskRun   AiTaskRun   @relation(fields: [taskRunId], references: [id], onDelete: Cascade)
+  provider  AiProvider? @relation(fields: [providerId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, providerId])
+  @@map("AICostLedgerEntry")
+}
+
+model ContentValidation {
+  id          String                  @id @default(cuid())
+  workspaceId String
+  variantId   String
+  platform    ChannelPlatform
+  status      ContentValidationStatus
+  checklist   Json
+  issues      Json?
+  validatedAt DateTime                @default(now())
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  variant   ContentVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, variantId])
+  @@index([workspaceId, status])
+}
+
+model PublishPackage {
+  id           String               @id @default(cuid())
+  workspaceId  String
+  projectId    String?
+  externalAuthorId String?
+  externalDraftRevision Int?
+  title        String
+  status       PublishPackageStatus @default(ready)
+  summary      String?
+  archivedAt   DateTime?
+  archiveReason String?
+  archivePreviousStatus String?
+  packageItems Json
+  checklist    Json
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project   ContentProject? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  jobs      PublishJob[]
+
+  @@unique([workspaceId, externalAuthorId, externalDraftRevision], map: "PublishPackage_external_draft_key")
+  @@index([workspaceId, status])
+  @@index([workspaceId, archivedAt])
+  @@index([workspaceId, createdAt])
+}
+
+model AgentRuntime {
+  capabilityGrants CapabilityGrant[]
+
+  id               String             @id @default(cuid())
+  workspaceId      String
+  name             String
+  provider         String
+  status           AgentRuntimeStatus @default(offline)
+  capabilities     Json
+  providerManifest Json?
+  diagnosticReport Json?
+  lastDiagnosticAt DateTime?
+  tokenHash        String             @unique
+  lastHeartbeatAt  DateTime?
+  disabledAt       DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tasks     AgentTask[]
+  runs      AgentRun[]
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, lastHeartbeatAt])
+}
+
+model AgentProfile {
+  id                String   @id @default(cuid())
+  workspaceId       String
+  name              String
+  role              String
+  roleTags          String[]
+  description       String
+  persona           String
+  skills            String
+  skillTags         String[]
+  agentProvider     String   @default("local_cli_agent")
+  providerLabel     String
+  model             String
+  runtimePreference String   @default("local_cli_agent")
+  expectedOutput    String
+  status            String   @default("ready")
+  tone              String   @default("success")
+  metadata          Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, status])
+}
+
+model AgentTask {
+  fileVersions FileVersion[]
+
+  projectRevisionId String?
+  capabilityGrantId String?
+  inputDigest String?
+  projectRevision ProjectRevision? @relation(fields: [projectRevisionId], references: [id], onDelete: Restrict)
+  capabilityGrant CapabilityGrant? @relation(fields: [capabilityGrantId], references: [id], onDelete: Restrict)
+
+  id             String          @id @default(cuid())
+  workspaceId    String
+  projectId      String?
+  conversationId String?
+  runtimeId      String?
+  kind           String
+  status         AgentTaskStatus @default(pending)
+  input          Json
+  result         Json?
+  failureReason  String?
+  claimedAt      DateTime?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  activeRunId       String?
+  leaseExpiresAt    DateTime?
+  leaseRenewedAt    DateTime?
+  cancelRequestedAt DateTime?
+  leasePhase        String?
+  retryOfTaskId     String? @unique
+  rootTaskId        String?
+  attempt           Int @default(1)
+  retryMode         String?
+  requestKey        String?
+  completionKey     String?
+  failureCode       String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  workspace            Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project              ContentProject?            @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  conversation         AgentConversation?         @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  runtime              AgentRuntime?              @relation(fields: [runtimeId], references: [id], onDelete: SetNull)
+  runs                 AgentRun[]
+  events               AgentEvent[]
+  artifacts            AgentArtifact[]
+  assets               Asset[]
+  conversationMessages AgentConversationMessage[]
+  productionBatchItem ProductionBatchItem?
+
+  @@unique([workspaceId, requestKey])
+  @@index([workspaceId, leaseExpiresAt])
+  @@index([workspaceId, status])
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, conversationId])
+  @@index([runtimeId, status])
+}
+
+model AgentConversation {
+  referenceExtractions ReferenceExtraction[]
+  projectId String?
+  project ContentProject? @relation(fields:[projectId],references:[id],onDelete:Restrict)
+  @@index([workspaceId,projectId])
+  id                String   @id @default(cuid())
+  workspaceId       String
+  agentId           String
+  title             String?
+  status            String   @default("active")
+  providerThreadId  String?
+  providerSessionId String?
+  workDir           String?
+  memorySummary     String?
+  metadata          Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  workspace Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tasks     AgentTask[]
+  messages  AgentConversationMessage[]
+
+  @@index([workspaceId, agentId, updatedAt])
+  @@index([workspaceId, status])
+}
+
+model AgentConversationMessage {
+  clientMessageId String?
+  @@unique([conversationId,clientMessageId])
+  id             String   @id @default(cuid())
+  workspaceId    String
+  conversationId String
+  taskId         String?
+  role           String
+  content        String
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  workspace    Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  conversation AgentConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  task         AgentTask?        @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([conversationId, createdAt])
+  @@index([taskId])
+}
+
+model AgentRun {
+  fileVersions FileVersion[]
+
+  id            String         @id @default(cuid())
+  workspaceId   String
+  taskId        String
+  runtimeId     String
+  status        AgentRunStatus @default(running)
+  claimKey      String?
+  startedAt     DateTime       @default(now())
+  completedAt   DateTime?
+  failureReason String?
+
+  workspace Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  task      AgentTask    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  runtime   AgentRuntime @relation(fields: [runtimeId], references: [id], onDelete: Cascade)
+
+  @@unique([runtimeId, claimKey])
+  @@index([workspaceId, startedAt])
+  @@index([taskId, status])
+}
+
+model AgentEvent {
+  id          String          @id @default(cuid())
+  workspaceId String
+  taskId      String
+  runId       String?
+  level       AgentEventLevel @default(info)
+  message     String
+  metadata    Json?
+  createdAt   DateTime        @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  task      AgentTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@index([taskId, createdAt])
+}
+
+model AgentArtifact {
+  fileVersion FileVersion?
+
+  id          String   @id @default(cuid())
+  workspaceId String
+  taskId      String
+  runId       String?
+  kind        String
+  filename    String
+  contentType String
+  byteSize    Int
+  storageUrl  String?
+  metadata    Json?
+  clientKey   String?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  task      AgentTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  assets    Asset[]
+
+  @@unique([taskId, runId, clientKey])
+  @@index([workspaceId, createdAt])
+  @@index([taskId, kind])
+}
+
+model Asset {
+  id              String   @id @default(cuid())
+  workspaceId     String
+  projectId       String?
+  agentTaskId     String?
+  agentArtifactId String?
+  source          String
+  kind            String
+  filename        String
+  contentType     String
+  byteSize        Int
+  storageMode     String
+  storageUrl      String?
+  metadata        Json?
+  role            String   @default("unclassified")
+  reviewStatus    String   @default("pending")
+  recipeId        String?
+  recipeVersion   String?
+  reviewedById    String?
+  reviewedAt      DateTime?
+  reviewNote      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  workspace     Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project       ContentProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  agentTask     AgentTask?      @relation(fields: [agentTaskId], references: [id], onDelete: SetNull)
+  agentArtifact AgentArtifact?  @relation(fields: [agentArtifactId], references: [id], onDelete: SetNull)
+
+  @@unique([workspaceId, agentArtifactId])
+  @@index([workspaceId, projectId, createdAt])
+  @@index([workspaceId, source, createdAt])
+}
+
+model PublishJob {
+  id               String           @id @default(cuid())
+  workspaceId      String
+  publishPackageId String
+  channelId        String?
+  platform         String?
+  targetAccount    String?
+  nativeUrl        String?
+  retryOfJobId     String? @unique
+  rootJobId        String?
+  status           PublishJobStatus @default(scheduled)
+  provider         String           @default("manual_package")
+  scheduledFor     DateTime
+  failureReason    String?
+  releaseUrl       String?
+  externalId       String?
+  manualChecklist  Json?
+  manualNote       String?
+  publishedAt      DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  workspace          Workspace                     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  publishPackage     PublishPackage                @relation(fields: [publishPackageId], references: [id], onDelete: Cascade)
+  channel            Channel?                      @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  facebookReel       FacebookReel?
+  youtubeUpload      YouTubeUpload?
+  providerPreflights PublishingProviderPreflight[]
+  metricSnapshots    PublishMetricSnapshot[]
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, scheduledFor])
+}
+
+model PublishMetricSnapshot {
+  id           String   @id @default(cuid())
+  workspaceId  String
+  publishJobId String
+  impressions  Int      @default(0)
+  engagements  Int      @default(0)
+  clicks       Int      @default(0)
+  shares       Int      @default(0)
+  comments     Int      @default(0)
+  saves        Int      @default(0)
+  source       String   @default("manual")
+  note         String?
+  snapshotAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workspace  Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  publishJob PublishJob @relation(fields: [publishJobId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, snapshotAt])
+  @@index([publishJobId, snapshotAt])
+}
+
+model PublishingAdapterCheck {
+  id                    String                       @id @default(cuid())
+  workspaceId           String
+  channelId             String?
+  platform              ChannelPlatform
+  adapter               String
+  status                PublishingAdapterCheckStatus
+  tokenRefreshReady     Boolean                      @default(false)
+  externalDeliveryReady Boolean                      @default(false)
+  dryRun                Boolean                      @default(true)
+  message               String
+  checks                Json
+  createdAt             DateTime                     @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  channel   Channel?  @relation(fields: [channelId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, status])
+  @@index([channelId, createdAt])
+}
+
+model PublishingProviderPreflight {
+  id                    String                            @id @default(cuid())
+  workspaceId           String
+  publishJobId          String
+  channelId             String?
+  platform              ChannelPlatform?
+  adapter               String
+  status                PublishingProviderPreflightStatus
+  tokenRefreshReady     Boolean                           @default(false)
+  externalDeliveryReady Boolean                           @default(false)
+  payloadReady          Boolean                           @default(false)
+  dryRun                Boolean                           @default(true)
+  message               String
+  checks                Json
+  runbook               Json
+  createdAt             DateTime                          @default(now())
+
+  workspace  Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  publishJob PublishJob @relation(fields: [publishJobId], references: [id], onDelete: Cascade)
+  channel    Channel?   @relation(fields: [channelId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, status])
+  @@index([publishJobId, createdAt])
+}
+
+model Notification {
+  id          String             @id @default(cuid())
+  workspaceId String
+  userId      String?
+  status      NotificationStatus @default(unread)
+  type        String
+  title       String
+  body        String
+  entityType  String?
+  entityId    String?
+  metadata    Json?
+  createdAt   DateTime           @default(now())
+  readAt      DateTime?
+
+  workspace    Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user         User?                     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  deliveryJobs NotificationDeliveryJob[]
+
+  @@index([workspaceId, createdAt])
+  @@index([userId, status])
+}
+
+model NotificationDeliveryJob {
+  id             String                      @id @default(cuid())
+  workspaceId    String
+  userId         String
+  notificationId String?
+  channel        NotificationDeliveryChannel
+  status         NotificationDeliveryStatus  @default(pending)
+  eventType      String
+  category       String
+  provider       String                      @default("noop")
+  idempotencyKey String                      @unique
+  attempts       Int                         @default(0)
+  scheduledFor   DateTime                    @default(now())
+  processedAt    DateTime?
+  lastError      String?
+  metadata       Json?
+  createdAt      DateTime                    @default(now())
+  updatedAt      DateTime                    @updatedAt
+
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notification Notification? @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status, scheduledFor])
+  @@index([workspaceId, channel, status])
+  @@index([userId, status, scheduledFor])
+}
+
+model NotificationDeliveryProviderSetting {
+  id                  String                                   @id @default(cuid())
+  workspaceId         String
+  provider            String
+  enabled             Boolean                                  @default(false)
+  dryRun              Boolean                                  @default(true)
+  secretStatus        NotificationDeliveryProviderSecretStatus @default(not_configured)
+  secretLabel         String?
+  secretLastUpdatedAt DateTime?
+  fromEmail           String?
+  replyToEmail        String?
+  lastTestStatus      NotificationDeliveryStatus?
+  lastTestAt          DateTime?
+  lastTestMessage     String?
+  metadata            Json?
+  createdAt           DateTime                                 @default(now())
+  updatedAt           DateTime                                 @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider])
+  @@index([workspaceId, enabled])
+  @@index([workspaceId, secretStatus], map: "NotificationDeliveryProviderSetting_workspaceId_secretStatus_id")
+}
+
+model SystemSetting {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  scope       String   @default("workspace")
+  key         String
+  value       Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([scope, key])
+  @@unique([workspaceId, key])
+  @@index([workspaceId, updatedAt])
+}
+
+model NotificationPreference {
+  id                         String    @id @default(cuid())
+  workspaceId                String
+  userId                     String
+  criticalEmails             Boolean   @default(true)
+  successEmails              Boolean   @default(false)
+  failureEmails              Boolean   @default(true)
+  reviewEmails               Boolean   @default(true)
+  weeklyDigest               Boolean   @default(false)
+  emailSuppressedAt          DateTime?
+  emailSuppressionReason     String?
+  emailSuppressionSource     String?
+  emailSuppressionDeliveryId String?
+  createdAt                  DateTime  @default(now())
+  updatedAt                  DateTime  @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId, updatedAt])
+  @@index([workspaceId, emailSuppressedAt])
+}
+
+model ProductionDefault {
+  id String @id @default(cuid())
+  workspaceId String
+  scopeKey String
+  seriesId String? @unique
+  revision Int @default(1)
+  recipeId String
+  recipeVersion String
+  targetPlatforms ChannelPlatform[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  series ContentSeries? @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, scopeKey])
+}
+
+model ProductionBatch {
+  id String @id @default(cuid())
+  workspaceId String
+  seriesId String?
+  requestKey String
+  requestDigest String
+  defaultsSnapshot Json
+  createdById String
+  createdAt DateTime @default(now())
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  series ContentSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  items ProductionBatchItem[]
+
+  @@unique([workspaceId, requestKey])
+  @@index([workspaceId, createdAt])
+}
+
+model ProductionBatchItem {
+  id String @id @default(cuid())
+  batchId String
+  projectId String
+  taskId String @unique
+  position Int
+  inputSnapshot Json
+  batch ProductionBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  project ContentProject @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  task AgentTask @relation(fields: [taskId], references: [id], onDelete: Restrict)
+
+  @@unique([batchId, projectId])
+}
+
+model FeedbackReview {
+  id String @id @default(cuid())
+  workspaceId String
+  requestKey String
+  requestDigest String
+  parentReviewId String?
+  windowStart DateTime
+  windowEnd DateTime
+  capturedAt DateTime
+  policyVersion String
+  note String
+  createdById String
+  createdAt DateTime @default(now())
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  parent FeedbackReview? @relation("FeedbackRevisions", fields: [parentReviewId], references: [id], onDelete: Restrict)
+  revisions FeedbackReview[] @relation("FeedbackRevisions")
+  decisions FeedbackDecision[]
+  plans ContentPlan[]
+
+  @@unique([workspaceId, requestKey])
+  @@index([workspaceId, createdAt])
+}
+
+model FeedbackDecision {
+  id String @id @default(cuid())
+  reviewId String
+  projectId String
+  recommendedAction String
+  action String
+  rationale String
+  evidenceDigest String
+  evidence Json
+  review FeedbackReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  project ContentProject @relation("FeedbackSourceWork", fields: [projectId], references: [id], onDelete: Restrict)
+  planItems ContentPlanItem[]
+  topics Topic[]
+  generatedWorks ContentProject[] @relation("FeedbackGeneratedWorks")
+  generatedSeries ContentSeries[]
+
+  @@unique([reviewId, projectId])
+}
+
+model ProjectSource {
+  id                String           @id @default(cuid())
+  workspaceId       String
+  projectId         String
+  inspirationItemId String?
+  snapshot          Json
+  snapshotDigest    String
+  createdById       String
+  createdAt         DateTime         @default(now())
+  workspace         Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project           ContentProject   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  inspiration       InspirationItem? @relation(fields: [inspirationItemId], references: [id], onDelete: SetNull)
+
+  @@unique([projectId, snapshotDigest])
+  @@index([workspaceId, projectId])
+}
+
+model ProjectRevision {
+  fileVersions FileVersion[]
+
+  tasks AgentTask[]
+
+  id               String           @id @default(cuid())
+  workspaceId      String
+  projectId        String
+  ordinal          Int
+  parentRevisionId String?
+  kind             String           @default("content")
+  brief            Json
+  sourceIds        Json
+  skillSelection   Json?
+  decisions        Json
+  contentDigest    String
+  productionDigest String
+  createdById      String
+  createdAt        DateTime         @default(now())
+  confirmedById    String?
+  confirmedAt      DateTime?
+  workspace        Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project          ContentProject   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  headFor          ContentProject[] @relation("ProjectHead")
+  confirmedFor     ContentProject[] @relation("ProjectConfirmed")
+
+  @@unique([projectId, ordinal])
+  @@index([workspaceId, projectId, createdAt])
+}
+
+model CommandReceipt {
+  id            String    @id @default(cuid())
+  workspaceId   String
+  subjectId     String
+  operation     String
+  key           String
+  requestDigest String
+  result        Json
+  createdAt     DateTime  @default(now())
+  workspace     Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, subjectId, operation, key])
+}
+
+model SkillVersion {
+ id String @id @default(cuid())
+ workspaceId String
+ skillId String
+ version String
+ manifest Json
+ manifestDigest String
+ trust String
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId], references:[id], onDelete:Cascade)
+ skill Skill @relation(fields:[skillId], references:[id], onDelete:Restrict)
+ templateVersions TemplateVersion[]
+
+ @@unique([skillId,version])
+}
+
+model Template {
+ id String @id @default(cuid())
+ workspaceId String
+ skillId String?
+ name String
+ key String
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ skill Skill? @relation(fields:[skillId],references:[id],onDelete:Restrict)
+ versions TemplateVersion[]
+
+ @@unique([workspaceId,key])
+}
+
+model TemplateVersion {
+ id String @id @default(cuid())
+ workspaceId String
+ templateId String
+ skillVersionId String?
+ version String
+ configuration Json
+ digest String
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ template Template @relation(fields:[templateId],references:[id],onDelete:Restrict)
+ skillVersion SkillVersion? @relation(fields:[skillVersionId],references:[id],onDelete:Restrict)
+
+ @@unique([templateId,version])
+}
+
+model CapabilityGrant {
+ id String @id @default(cuid())
+ workspaceId String
+ projectId String
+ subjectUserId String
+ runtimeId String
+ planDigest String
+ resources Json
+ status String @default("active")
+ expiresAt DateTime
+ revokedAt DateTime?
+ revision Int @default(1)
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ project ContentProject @relation(fields:[projectId],references:[id],onDelete:Restrict)
+ runtime AgentRuntime @relation(fields:[runtimeId],references:[id],onDelete:Restrict)
+ tasks AgentTask[]
+
+ @@index([workspaceId,projectId,status])
+}
+
+model File {
+ id String @id @default(cuid())
+ workspaceId String
+ originProjectId String
+ outputRole String
+ defaultName String
+ kind String
+ headVersionId String?
+ revision Int @default(1)
+ state String @default("active")
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ originProject ContentProject @relation(fields:[originProjectId],references:[id],onDelete:Restrict)
+ versions FileVersion[] @relation("FileVersions")
+ headVersion FileVersion? @relation("FileHead",fields:[headVersionId],references:[id],onDelete:Restrict)
+ references FileReference[]
+
+ @@unique([workspaceId,originProjectId,outputRole])
+}
+
+model StorageObject {
+ id String @id @default(cuid())
+ workspaceId String
+ backend String
+ key String
+ sha256 String
+ byteSize Int
+ state String @default("committed")
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ versions FileVersion[]
+
+ @@unique([workspaceId,backend,key])
+}
+
+model FileVersion {
+  referenceExtractions ReferenceExtraction[]
+ id String @id @default(cuid())
+ workspaceId String
+ fileId String
+ ordinal Int
+ parentVersionId String?
+ storageObjectId String
+ agentArtifactId String? @unique
+ taskId String?
+ runId String?
+ projectRevisionId String
+ filename String
+ sha256 String
+ byteSize Int
+ contentType String
+ media Json
+ provenance Json
+ productionDigest String
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ file File @relation("FileVersions",fields:[fileId],references:[id],onDelete:Restrict)
+ heads File[] @relation("FileHead")
+ storageObject StorageObject @relation(fields:[storageObjectId],references:[id],onDelete:Restrict)
+ artifact AgentArtifact? @relation(fields:[agentArtifactId],references:[id],onDelete:Restrict)
+ task AgentTask? @relation(fields:[taskId],references:[id],onDelete:Restrict)
+ run AgentRun? @relation(fields:[runId],references:[id],onDelete:Restrict)
+ projectRevision ProjectRevision @relation(fields:[projectRevisionId],references:[id],onDelete:Restrict)
+ references FileReference[]
+ reviewDecisions ReviewDecision[]
+
+ @@unique([fileId,ordinal])
+ @@index([workspaceId,taskId])
+}
+
+// A reference-learning run belongs to a normal content project and pins its source.
+model ReferenceExtraction {
+  conversationId String?
+  conversation AgentConversation? @relation(fields:[conversationId],references:[id],onDelete:Restrict)
+  id              String               @id @default(cuid())
+  workspaceId     String
+  projectId       String
+  sourceVersionId String
+  sourceSha256    String
+  skillVersionId  String
+  status          String               @default("analyzing")
+  generation      Int                  @default(0)
+  taskId          String?
+  proposal        Json?
+  proposalDigest  String?
+  approvedDigest  String?
+  approvedBy      String?
+  selectedIds     Json?
+  result          Json?
+  failureReason   String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  workspace       Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project         ContentProject       @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  sourceVersion   FileVersion          @relation(fields: [sourceVersionId], references: [id], onDelete: Restrict)
+  versions        VisualAssetVersion[]
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, projectId])
+  @@index([workspaceId, conversationId])
+}
+
+// Style, template and motion are visual assets; their extraction Skill is provenance.
+model VisualAsset {
+  id          String               @id @default(cuid())
+  workspaceId String
+  kind        String
+  name        String
+  active      Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  workspace   Workspace            @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  versions    VisualAssetVersion[]
+
+  @@index([workspaceId, kind, active])
+}
+
+model VisualAssetVersion {
+  id            String              @id @default(cuid())
+  workspaceId   String
+  assetId       String
+  extractionId  String
+  itemId        String
+  version       String
+  digest        String
+  configuration Json
+  files         Json
+  qa            Json
+  createdAt     DateTime            @default(now())
+  workspace     Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  asset         VisualAsset         @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  extraction    ReferenceExtraction @relation(fields: [extractionId], references: [id], onDelete: Restrict)
+
+  @@unique([extractionId, itemId])
+  @@unique([assetId, version])
+  @@index([workspaceId, assetId])
+}
+
+model FileReference {
+ id String @id @default(cuid())
+ workspaceId String
+ projectId String
+ fileId String
+ versionId String
+ ownerKind String @default("project")
+ ownerKey String
+ mode String @default("pinned")
+ role String
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ project ContentProject @relation(fields:[projectId],references:[id],onDelete:Restrict)
+ file File @relation(fields:[fileId],references:[id],onDelete:Restrict)
+ version FileVersion @relation(fields:[versionId],references:[id],onDelete:Restrict)
+
+ @@unique([projectId,versionId,role])
+ @@index([workspaceId,projectId])
+}
+
+model ReviewDecision {
+ id String @id @default(cuid())
+ workspaceId String
+ projectId String
+ subjectType String
+ fileVersionId String?
+ contentVersionId String?
+ action String
+ contentDigest String
+ dependencyDigest String
+ purpose String
+ actorUserId String
+ reason String
+ createdAt DateTime @default(now())
+ workspace Workspace @relation(fields:[workspaceId],references:[id],onDelete:Cascade)
+ project ContentProject @relation(fields:[projectId],references:[id],onDelete:Restrict)
+ fileVersion FileVersion? @relation(fields:[fileVersionId],references:[id],onDelete:Restrict)
+ contentVersion ContentVersion? @relation(fields:[contentVersionId],references:[id],onDelete:Restrict)
+
+ @@index([workspaceId,projectId,fileVersionId,createdAt])
+}
+
+model ExternalPublishDraft {
+  workspaceId String
+  userId      String
+  revision    Int      @default(1)
+  draft       Json
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, userId])
+  @@index([userId])
+}
+
+model ExternalPublishAsset {
+  id          String @id
+  workspaceId String
+  userId      String
+  filename    String
+  contentType String
+  byteSize    Int
+  sha256      String
+  videoMetadata   Json?
+  shared          Boolean   @default(false)
+  cloudStorageKey String?
+  cloudSyncedAt   DateTime?
+  createdAt       DateTime  @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, userId, sha256, filename])
+  @@index([userId])
+}
+
+model YouTubeConnection {
+  channelId       String @id
+  youtubeChannelId String
+  refreshToken    String
+  updatedAt       DateTime @updatedAt
+  channel         Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+}
+
+model YouTubeAuthAttempt {
+  stateHash String @id
+  channelId String
+  userId String
+  verifier String
+  expiresAt DateTime
+  claimedAt DateTime?
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([channelId])
+  @@index([expiresAt])
+}
+
+model YouTubeUpload {
+  jobId String @id
+  sessionUrl String?
+  phase String @default("ready")
+  visibility String?
+  leaseId String?
+  leaseUntil DateTime?
+  job PublishJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+model FacebookPageConnection {
+  channelId String @id
+  pageId String
+  accessToken String
+  updatedAt DateTime @updatedAt
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+}
+
+model FacebookPageAuthAttempt {
+  stateHash String @id
+  channelId String
+  userId String
+  expiresAt DateTime
+  claimedAt DateTime?
+  pages Json?
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([channelId])
+  @@index([expiresAt])
+}
+
+model FacebookReel {
+  jobId String @id
+  phase String @default("ready")
+  uploadUrl String?
+  leaseId String?
+  leaseUntil DateTime?
+  job PublishJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+model CustomChannelDefinition {
+  id               String   @id @default(cuid())
+  workspaceId      String
+  channelId        String?
+  slug             String
+  name             String
+  description      String?
+  deliveryProtocol String
+  version          Int      @default(1)
+  formatSpec       Json
+  deliveryConfig   Json
+  secretEncrypted  String?
+  status           String   @default("active")
+  createdByUserId  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, slug])
+  @@index([workspaceId, status])
+}
+
+model PublishCloudSnapshot {
+  id                 String   @id @default(cuid())
+  workspaceId        String
+  provider           String
+  bucket             String
+  snapshotKey        String
+  manifestSha256     String
+  packageCount       Int      @default(0)
+  jobCount           Int      @default(0)
+  assetCount         Int      @default(0)
+  customChannelCount Int      @default(0)
+  totalBytes         Int      @default(0)
+  actorUserId        String?
+  createdAt          DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+}
+
+model ProjectRetrospective {
+  id               String   @id @default(cuid())
+  workspaceId      String
+  projectId        String
+  taskId           String?
+  trigger          String
+  status           String   @default("completed")
+  verdict          String
+  summary          String
+  dimensions       Json
+  proposals        Json
+  evidenceSnapshot Json
+  analyzerMode     String   @default("rules_only")
+  createdAt        DateTime @default(now())
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  project   ContentProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, projectId, createdAt])
+  @@index([workspaceId, taskId, trigger])
+}
+
+model WorkspaceEvolutionRule {
+  id                    String   @id @default(cuid())
+  workspaceId           String
+  sourceRetrospectiveId String?
+  sourceProposalId      String?
+  category              String
+  scope                 String   @default("all")
+  title                 String
+  instruction           String
+  status                String   @default("active")
+  appliedCount          Int      @default(0)
+  adoptedByUserId       String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status, category])
+  @@index([workspaceId, sourceRetrospectiveId, sourceProposalId])
+}
+
+
+/// Toolbox jobs (人物复刻 / 三视图 / 超分 / 服装提取). Replaces the SystemSetting JSON array.
+/// `payload` holds the full job record; indexed columns support listing and lineage (parentJobId).
+model ToolJob {
+  id                String    @id
+  workspaceId       String
+  kind              String
+  status            String
+  stage             String?
+  parentJobId       String?
+  projectId         String?
+  promotedProjectId String?
+  payload           Json
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, status])
+  @@index([parentJobId])
+}

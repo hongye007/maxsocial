@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "six discovery tabs and honest unavailable states",
+    "source cards and inline tags",
+    "persistent reversible archive and refresh",
+    "viewer/cross-workspace/stale-write rejection",
+    "archived input excluded from new intake",
+    "existing immutable project source snapshot retained",
+    "five asset tabs without search",
+    "real video asset versions",
+    "preference language/theme changes persist across reload",
+    "1440/768/375 preference layout"
+  ],
+  "externalChartRequestsInterceptedForFailureStateTest": true,
+  "externalPublishing": false
+}

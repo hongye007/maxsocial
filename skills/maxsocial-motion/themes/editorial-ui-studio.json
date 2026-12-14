@@ -1,0 +1,41 @@
+{
+  "id": "editorial-ui-studio",
+  "version": "4.0.0",
+  "name": "极简拟真展台",
+  "category": "交互与效率",
+  "description": "暖米白极简纸感底配墨黑主字、朱红重点与深墨色圆角短字幕胶囊；支持按需组合拟真硬件、手机真机框、终端窗口与步骤顶栏，适合 AI 效率演示、软件工作流与产品实测。",
+  "backdrop": "grain",
+  "motion": "crisp",
+  "surface": "elevated",
+  "layout": "showcase",
+  "artDirection": "Minimalist tactile industrial design photography on warm off-white paper (#F6F5F0), clean matte hardware object, crisp deep charcoal shadows, a single vermilion accent detail, calm studio lighting, vast negative space, no text",
+  "color": {
+    "ground": "#F6F5F0",
+    "paper": "#FFFFFF",
+    "ink": "#141413",
+    "muted": "#686660",
+    "line": "#E2E0D8",
+    "accent": "#D94826",
+    "accentSoft": "#FCEBE6",
+    "onAccent": "#FFFFFF",
+    "caption": "#1C1C1A",
+    "captionInk": "#F6F5F0"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 16,
+    "small": 10
+  },
+  "shadow": {
+    "card": "0 10px 30px #1414130D",
+    "floating": "0 22px 48px #14141316",
+    "caption": "0 10px 24px #1414131E"
+  },
+  "pace": {
+    "enterSeconds": 0.24,
+    "holdSeconds": 1.0
+  }
+}

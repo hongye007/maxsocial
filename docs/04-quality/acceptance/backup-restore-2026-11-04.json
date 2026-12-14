@@ -1,0 +1,535 @@
+{
+  "status": "passed",
+  "root": "/Users/admin/Documents/MaxSocialContent/acceptance/database-recovery-20261104",
+  "startedAt": "2026-11-04T11:17:08.621Z",
+  "backupDirectory": "/Users/admin/Documents/MaxSocialContent/backups/recovery-20261104",
+  "trustedManifestSha256": "f5bfe6626e0923c592f9487a1cc7b35cce79defce3228ef0ae05cbe56b427b9a",
+  "workspaceId": "cmw1zintt00e6w55f8cke50ba",
+  "originalApi": "http://localhost:4000",
+  "restoredApi": "http://127.0.0.1:51227",
+  "restoredPostgresPort": "50634",
+  "restoredArtifactRoot": "/Users/admin/Documents/MaxSocialContent/acceptance/database-recovery-20261104/restored-artifacts",
+  "externalPublication": false,
+  "stages": [
+    {
+      "name": "fresh-database-and-managed-store-match-original-cohort",
+      "at": "2026-11-04T11:17:11.883Z",
+      "details": {
+        "tables": [
+          {
+            "name": "AICostLedgerEntry",
+            "rows": 108
+          },
+          {
+            "name": "AIProvider",
+            "rows": 447
+          },
+          {
+            "name": "AIProviderRoute",
+            "rows": 268
+          },
+          {
+            "name": "AITaskRun",
+            "rows": 108
+          },
+          {
+            "name": "AgentArtifact",
+            "rows": 386
+          },
+          {
+            "name": "AgentConversation",
+            "rows": 49
+          },
+          {
+            "name": "AgentConversationMessage",
+            "rows": 105
+          },
+          {
+            "name": "AgentEvent",
+            "rows": 5321
+          },
+          {
+            "name": "AgentProfile",
+            "rows": 31
+          },
+          {
+            "name": "AgentRun",
+            "rows": 371
+          },
+          {
+            "name": "AgentRuntime",
+            "rows": 341
+          },
+          {
+            "name": "AgentTask",
+            "rows": 453
+          },
+          {
+            "name": "Asset",
+            "rows": 250
+          },
+          {
+            "name": "AuditEvent",
+            "rows": 12682
+          },
+          {
+            "name": "Channel",
+            "rows": 1308
+          },
+          {
+            "name": "ChannelCredential",
+            "rows": 700
+          },
+          {
+            "name": "ContentPlan",
+            "rows": 22
+          },
+          {
+            "name": "ContentPlanItem",
+            "rows": 76
+          },
+          {
+            "name": "ContentProject",
+            "rows": 238
+          },
+          {
+            "name": "ContentSeries",
+            "rows": 41
+          },
+          {
+            "name": "ContentSourceMonitor",
+            "rows": 11
+          },
+          {
+            "name": "ContentStrategy",
+            "rows": 23
+          },
+          {
+            "name": "ContentValidation",
+            "rows": 77
+          },
+          {
+            "name": "ContentVariant",
+            "rows": 173
+          },
+          {
+            "name": "ContentVersion",
+            "rows": 211
+          },
+          {
+            "name": "FeedbackDecision",
+            "rows": 13
+          },
+          {
+            "name": "FeedbackReview",
+            "rows": 7
+          },
+          {
+            "name": "InspirationItem",
+            "rows": 424
+          },
+          {
+            "name": "Notification",
+            "rows": 2274
+          },
+          {
+            "name": "NotificationDeliveryJob",
+            "rows": 1571
+          },
+          {
+            "name": "NotificationDeliveryProviderSetting",
+            "rows": 77
+          },
+          {
+            "name": "NotificationPreference",
+            "rows": 792
+          },
+          {
+            "name": "ProductionBatch",
+            "rows": 22
+          },
+          {
+            "name": "ProductionBatchItem",
+            "rows": 34
+          },
+          {
+            "name": "ProductionDefault",
+            "rows": 29
+          },
+          {
+            "name": "PromptTemplate",
+            "rows": 364
+          },
+          {
+            "name": "PublishJob",
+            "rows": 220
+          },
+          {
+            "name": "PublishMetricSnapshot",
+            "rows": 84
+          },
+          {
+            "name": "PublishPackage",
+            "rows": 148
+          },
+          {
+            "name": "PublishingAdapterCheck",
+            "rows": 2640
+          },
+          {
+            "name": "PublishingProviderPreflight",
+            "rows": 164
+          },
+          {
+            "name": "RecommendationRun",
+            "rows": 505
+          },
+          {
+            "name": "Session",
+            "rows": 2304
+          },
+          {
+            "name": "Skill",
+            "rows": 278
+          },
+          {
+            "name": "SystemSetting",
+            "rows": 13
+          },
+          {
+            "name": "Topic",
+            "rows": 625
+          },
+          {
+            "name": "TopicCandidate",
+            "rows": 516
+          },
+          {
+            "name": "User",
+            "rows": 2193
+          },
+          {
+            "name": "UserIdentity",
+            "rows": 2193
+          },
+          {
+            "name": "VirtualTeam",
+            "rows": 360
+          },
+          {
+            "name": "VirtualTeamRole",
+            "rows": 758
+          },
+          {
+            "name": "VirtualTeamRoleSkill",
+            "rows": 261
+          },
+          {
+            "name": "Workspace",
+            "rows": 2193
+          },
+          {
+            "name": "WorkspaceMember",
+            "rows": 2571
+          },
+          {
+            "name": "_prisma_migrations",
+            "rows": 45
+          }
+        ],
+        "migrations": [
+          {
+            "migration_name": "20260704155426_auth_workspace",
+            "checksum": "8fec39a7af62d381730769cc5161757db26737d03d671266927626f48a9ccf86"
+          },
+          {
+            "migration_name": "20260704163037_channels_virtual_teams",
+            "checksum": "fdb090e57eb73b4b40f7e2be9c79cd7ce9e241800110b0e0d0cd623cff437f27"
+          },
+          {
+            "migration_name": "20260704165236_inspiration_recommendations",
+            "checksum": "d7862b3ca41fdd2c5f50e27622273417b9af4cef8096d71363b3da7453460f51"
+          },
+          {
+            "migration_name": "20260704170423_content_projects_variants",
+            "checksum": "77393110823962f21e5b39338d82967205e2900c07aca3f53a3bffeea8ab8f1d"
+          },
+          {
+            "migration_name": "20260704172452_m7_publishing_core",
+            "checksum": "8c0362a114a5f9090e38857b2671d5b710d850b392f66a1143dca5a5bcd396ed"
+          },
+          {
+            "migration_name": "20260705192000_publish_job_release_tracking",
+            "checksum": "b5450511855efaa54191a5c5d36e93710c81538ffa2c701880d30afb058529ab"
+          },
+          {
+            "migration_name": "20260705203000_ai_provider_control_plane",
+            "checksum": "096e161dbefbf4efee5fec4f3b7f984743165a0ec906961758e76cdd184b7f04"
+          },
+          {
+            "migration_name": "20260705210000_ai_provider_usage_limits",
+            "checksum": "b3c8d289330556d401e90cf555c33059861ee7422c414c98a56c4fcae9af703a"
+          },
+          {
+            "migration_name": "20260705213000_notification_preferences",
+            "checksum": "c38096e7fd1da39af775c7301651f01c01e827c4a73715a925ee534637c41330"
+          },
+          {
+            "migration_name": "20260705220000_publish_calendar_manual_assist",
+            "checksum": "e54aee86a3d9c012baf7362e0b2dad31fa90c0cfe4dc2a5e769ce2f92792343e"
+          },
+          {
+            "migration_name": "20260705225000_ai_provider_secret_metadata",
+            "checksum": "6b46bd1ae0a0fcdddda699209cd50b61269467a89fefaa23238ae158680369c3"
+          },
+          {
+            "migration_name": "20260705232000_notification_delivery_queue",
+            "checksum": "233d043a3f1455ed044bdc55c9fb51c0d778e8bc7d12145b9ae5b60a3eeac899"
+          },
+          {
+            "migration_name": "20260705235000_ai_provider_routing_cost_ledger",
+            "checksum": "543bd6f85f962e080756cd4a99656e3caaabde756c2c1ce1164a0ab51d3a75af"
+          },
+          {
+            "migration_name": "20260706002000_publishing_adapter_readiness",
+            "checksum": "0621a30b82d98a11a214d655a0e2b7a065951333ec8274e2af995a4c459b6864"
+          },
+          {
+            "migration_name": "20260706012000_publishing_provider_preflight",
+            "checksum": "5b1e85e9a89a03f8506222c05b6f33941c1e806dc14b7599919194100fc819b9"
+          },
+          {
+            "migration_name": "20260706020000_channel_credential_metadata",
+            "checksum": "73566f6d5b0d745e687ea8911748834aa8fac8ae7a67460d8354a5979ee79636"
+          },
+          {
+            "migration_name": "20260706021000_channel_provider_postiz_batch",
+            "checksum": "807186f35883a8648aca0705faaeffc14a072059c01563b0c657b583f1953da9"
+          },
+          {
+            "migration_name": "20260706023000_notification_delivery_provider_settings",
+            "checksum": "c30bccb3b250b37bb928e870db044a2ffeee140bb2b508a703f11d89a2369fb9"
+          },
+          {
+            "migration_name": "20260706031000_channel_provider_postiz_second_batch",
+            "checksum": "7e61c2002f3b5709c5aef2c512def606200f6246f8db8eed7c21ab4782ba0cec"
+          },
+          {
+            "migration_name": "20260706043000_channel_provider_postiz_third_batch",
+            "checksum": "034c87e7c4103d3270be99d8877b88118b8735f6d7a86c50e98601ec07492047"
+          },
+          {
+            "migration_name": "20260706052000_channel_provider_postiz_fourth_batch",
+            "checksum": "5b201dcd6c2047e0754604caad0c6c3a87b32cf672e8051755cb48ee37ce0f1d"
+          },
+          {
+            "migration_name": "20260706061000_publish_metric_snapshots",
+            "checksum": "754a137cde508bfb1260110dd48673d265e32693b99ed16b8286e5386d98183d"
+          },
+          {
+            "migration_name": "20260706070000_notification_email_suppression",
+            "checksum": "3e33fd9e4c3e006c0d9032514c2f01b1dcf2ba1c7bae9a020f42fc79a2d1b318"
+          },
+          {
+            "migration_name": "20260706090000_content_source_monitors",
+            "checksum": "86633b6bfcd1ffff21eff909522b0a075e87e22f504543eb02cd1c1b1bcc4e20"
+          },
+          {
+            "migration_name": "20260707093000_topic_evaluation_workbench",
+            "checksum": "6cd2531023b1ca65bcb7efae00fee84f20ef6dc53ac6bd31b9b7a5c7cd0b919c"
+          },
+          {
+            "migration_name": "20260707110000_local_runtime_foundation",
+            "checksum": "775b5d671ae340a3f62b0f83424fd358b10d639bb536e0e7b4ddf3a468aee0f5"
+          },
+          {
+            "migration_name": "20260707143000_virtual_team_skills",
+            "checksum": "4d869a3f78ce7274476d8c94e7d7de3814d6a72751a4607d0467422c7fa64f9f"
+          },
+          {
+            "migration_name": "20260707152000_agent_runtime_provider_manifest",
+            "checksum": "a100297779e69d28f18e4a11e5a98e82fce3b5ed14096fd78e73d593a56821dc"
+          },
+          {
+            "migration_name": "20260707165000_agent_runtime_diagnostics",
+            "checksum": "cbdbba050b1aed3142697092bf727ab3b444960df2aa126e22cac4a127693977"
+          },
+          {
+            "migration_name": "20260708103000_runtime_assets",
+            "checksum": "7f953602c58d14a2a0f61f07a7a5129afc05ee2ad7cd2d9afd63dc1f72d45a4f"
+          },
+          {
+            "migration_name": "20260709120000_agent_conversations",
+            "checksum": "b70b24199843a2d0a102ba2e00a92098a752157674eb950ef3e30b500b75b638"
+          },
+          {
+            "migration_name": "20260710100000_agent_profiles",
+            "checksum": "042819e20140a58d3213e8a34d2eec209aff4bd10c6cc905c43ce2e1167c579a"
+          },
+          {
+            "migration_name": "20260710113000_system_settings",
+            "checksum": "38630a2fb9358730f0f70d507f6ee9305d8a62655f3440912fe3675d2cc1b19f"
+          },
+          {
+            "migration_name": "20260710143000_system_settings_global_scope",
+            "checksum": "7ef8a5f16ff839b3222982bcd929532f78da1c84747d29ef498f25303dbe8cef"
+          },
+          {
+            "migration_name": "20260710152000_content_project_agent_stage_metadata",
+            "checksum": "6704a46b55b6244cc67f9072816e8f70b13365f80e7b2df62e9be638580a3c89"
+          },
+          {
+            "migration_name": "20260730090000_content_rhythm_operations",
+            "checksum": "7c9d5fee99a2f5e5dc43e94a1e64b068f41ace7dd873e79b2ec7fe29bb128a75"
+          },
+          {
+            "migration_name": "20260928100000_content_project_archive",
+            "checksum": "88c93351ba9029a884ff9773dce89d8426a0ad41a6096448f1bab17102a2fb8d"
+          },
+          {
+            "migration_name": "20261104090000_production_artifact_review",
+            "checksum": "e73ee558c382ded4a55541068b3cd35a78fc20965ed7d13cc5cc700c8bde895a"
+          },
+          {
+            "migration_name": "20261104100000_manual_publish_handoff",
+            "checksum": "5efe81daf058c0ed0949e064bfee3a81eaeb858781f418a5b4752e4e8127adf9"
+          },
+          {
+            "migration_name": "20261104110000_runtime_leases_recovery",
+            "checksum": "eb17ba8b84aceccb69611705cd1e0947ec2ff3e3de8734fd951d37546073b3ef"
+          },
+          {
+            "migration_name": "20261104120000_publish_retry_lineage",
+            "checksum": "aa72e3d992af7f1e4f21f83ce98abecf8d619e4ab64a8c4613b37317bed29468"
+          },
+          {
+            "migration_name": "20261104140000_production_batches",
+            "checksum": "ffa647d8f2f950bdeb2047356a88f4c3bfd9fa50352b02848170f6dba2aa31d6"
+          },
+          {
+            "migration_name": "20261104160000_feedback_loop",
+            "checksum": "fe152af34550d8597d6f54f8b20703d50f7a904177f505e6dcacbb839c3230f2"
+          },
+          {
+            "migration_name": "20261104161000_feedback_series_lineage",
+            "checksum": "9958430cf4eaea83b86f3611c7628ace18c219236ca8896199ba4e164363f6f6"
+          }
+        ],
+        "managedFiles": 249,
+        "databaseSha256": "860e85ce51d1135a463be9a61287e3c755c835e9a6ea925973ba02a86f982719",
+        "artifactsSha256": "47e3af6bb768475d9958e4d6f3968049289085c18020e0b4b398c7fc40f43b0b",
+        "cohortSha256": "674ab24cc8eda67d66ffd1754561519f4e914a51fc434b0e5ad707dc4c6330b9",
+        "projectIds": [
+          "cmw1zip3p00fdw55fuiodpbhe",
+          "cmw1zip5f00fnw55fbxhjuzym"
+        ],
+        "sourceBytesIndependent": true
+      }
+    },
+    {
+      "name": "restore-gates-and-tamper-rejection-preserve-both-databases",
+      "at": "2026-11-04T11:17:23.122Z",
+      "details": {
+        "sourceDatabaseRefused": true,
+        "nonemptyDatabaseRefused": true,
+        "existingStoreRefused": true,
+        "trustedManifestRequired": true,
+        "damagedDumpRefused": true
+      }
+    },
+    {
+      "name": "restored-api-queue-review-handoff-and-downloads-match-with-original-bytes-unavailable",
+      "at": "2026-11-04T11:17:24.810Z",
+      "details": {
+        "queueCounts": {
+          "waiting": 0,
+          "running": 0,
+          "blocked": 0,
+          "review_ready": 0,
+          "publish_ready": 2,
+          "completed": 0
+        },
+        "artifacts": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "assetId": "cmw1zl2ti00iew55f1e7wtud7",
+            "sha256": "d5d9e64e1d45ed6efc50305b8845c3fde702914c3cf0bff811caa8bc38303771",
+            "byteSize": 19961359
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "assetId": "cmw1zn8c400mjw55fcjdtz0wm",
+            "sha256": "f6bb7a000fbcc11a98891a97f5f69cadcc1095b38dbe2d2f2649904b0fc47265",
+            "byteSize": 18620433
+          }
+        ],
+        "savedExportsVerified": 8,
+        "originalServerWorkspaceHidden": true,
+        "platformTargets": [
+          {
+            "projectId": "cmw1zip3p00fdw55fuiodpbhe",
+            "targets": [
+              {
+                "platform": "youtube",
+                "jobId": "cmw1znkn800qkw55f47qcppjg",
+                "status": "scheduled"
+              },
+              {
+                "platform": "tiktok",
+                "jobId": "cmw1znknw00qow55f6qixooyx",
+                "status": "scheduled"
+              }
+            ]
+          },
+          {
+            "projectId": "cmw1zip5f00fnw55fbxhjuzym",
+            "targets": [
+              {
+                "platform": "youtube",
+                "jobId": "cmw1znv3m00rmw55fmm7mz234",
+                "status": "failed"
+              },
+              {
+                "platform": "tiktok",
+                "jobId": "cmw1znv3x00rqw55fbla7m3sb",
+                "status": "scheduled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser-uses-only-restored-api-and-checks-two-real-archive-downloads",
+      "at": "2026-11-04T11:17:27.130Z",
+      "details": {
+        "apiRequestsRoutedToRestore": 92,
+        "externalRequests": 0,
+        "browserErrors": []
+      }
+    },
+    {
+      "name": "fresh-exports-and-idle-runtime-work-without-production-or-publishing",
+      "at": "2026-11-04T11:17:27.569Z",
+      "details": {
+        "originalDatabaseUnchanged": true,
+        "originalManagedWorkspaceRestored": true,
+        "runtimeStatus": "idle",
+        "additionalRenders": 0,
+        "persistedPublishedJobs": 0
+      }
+    }
+  ],
+  "restoredApiPid": 20112,
+  "completedAt": "2026-11-04T11:17:27.570Z",
+  "businessReleaseComplete": false,
+  "verification": {
+    "apiTypecheck": "passed",
+    "apiTests": "passed",
+    "focusedEslint": "passed, zero warnings",
+    "isolatedApiStopped": true,
+    "isolatedPostgresStopped": true,
+    "finalBackupVerification": "passed, 249 files and 55 tables; negative-test mutation restored",
+    "originalServicesPreserved": true
+  }
+}

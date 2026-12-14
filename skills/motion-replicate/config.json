@@ -1,0 +1,32 @@
+{
+  "id": "motion-replicate",
+  "version": "1.0.0",
+  "title": "动作复刻（TARA v1.0 换人换新背景）",
+  "engine": "minimax-h3-tara-v1.0",
+  "defaults": {
+    "preset": "736p",
+    "fallbackPreset": "576p",
+    "loraStrength": 1.0,
+    "taraStrength": 1.2,
+    "structureGuidance": 1.0,
+    "structureSigmaMin": 0.45,
+    "delivery1080p": true,
+    "maxDurationSeconds": 12.25
+  },
+  "models": [
+    "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "vae/minimax_h3_video_vae_fp16.safetensors",
+    "vae/minimax_h3_audio_vae_fp32.safetensors",
+    "loras/minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors",
+    "loras/minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors"
+  ],
+  "prompts": {
+    "skinAndLighting": "肤色与打光（黄金实测基准）：在保留真实毛孔、自然眼下纹理与无 AI 磨皮的前提下，整体调整为更加白皙清透的冷调瓷白肌底（面部、颈部与锁骨肤色均匀明亮）；加强干净明亮的正面柔和窗光/柔光补光，消除面部暗沉阴影。",
+    "makeup": "妆容规范：精致自然日常淡妆——自然野生眉形、极细贴合睫毛根部的内眼线与轻翘睫毛、清透眼下提亮、淡淡蜜桃粉腮红与水润玫瑰豆沙/珊瑚粉唇色。",
+    "defaultOutfit": "服装要求：为角色自动重新设计一套自然时尚、贴合身形比例的日常穿搭（切勿抄袭参考视频的原服装）。",
+    "defaultBackground": "场景背景要求：强制背景解耦——仅参考光影氛围与镜头景别，构造一个干净高级、真实自然且与原视频截然不同的全新实景环境（如柔和日光简约咖啡馆、温馨明亮现代客厅或通透落地窗室内）。",
+    "defaultHairstyle": "发型要求：匹配自然贴合角色骨相与日常质感的发型，保留真实细碎发丝。",
+    "realism": "写实约束：真实手机抓拍光学微粒、自然衣褶与碎发，严禁 AI 塑料磨皮、美颜滤镜光晕、假 3D 质感、水印或文字。"
+  }
+}

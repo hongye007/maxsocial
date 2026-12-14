@@ -1,0 +1,7 @@
+{
+  "name": "maxsocial-mixed-media",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.61.1"
+  }
+}

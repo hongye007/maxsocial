@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { auditDateRange, auditQuery, emptyAuditFilters, hasAuditFilters } from './audit-filters.js';
+
+process.env.TZ = 'Asia/Shanghai';
+const now = new Date('2026-11-18T02:00:00Z');
+assert.deepEqual(auditDateRange('7d', now), { from: '2026-11-12', to: '2026-11-18' });
+assert.deepEqual(auditDateRange('30d', now), { from: '2026-10-20', to: '2026-11-18' });
+assert.deepEqual(auditDateRange('all', now), { from: '', to: '' });
+const day = auditQuery({ ...emptyAuditFilters, ...auditDateRange('today', now), actorId: '__system__' });
+assert.equal(day.fromAt, '2026-11-17T16:00:00.000Z');
+assert.equal(day.beforeAt, '2026-11-18T16:00:00.000Z');
+assert.equal(day.actorId, '__system__');
+assert.equal('from' in day, false);
+assert.equal(hasAuditFilters(emptyAuditFilters), false);
+assert.equal(hasAuditFilters({ ...emptyAuditFilters, entityType: 'ProductFeedback' }), true);
+process.env.TZ = 'America/New_York';
+const dst = auditQuery({ ...emptyAuditFilters, from: '2026-03-08', to: '2026-03-08' });
+assert.equal(dst.fromAt, '2026-03-08T05:00:00.000Z');
+assert.equal(dst.beforeAt, '2026-03-09T04:00:00.000Z');
+console.log('Audit time presets, local boundaries, and DST passed');

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "projectId": "cmw3rmqsr001dw5pccz1ng6h9",
+  "pinned": {
+    "recipeId": "github-trending-video",
+    "recipeVersion": "1.0.0",
+    "manifestDigest": "b2588e8c75a1ca7801b4fcab112b9ea007582ea2d15402c1dcaa76baef4f2c1e",
+    "skillVersionId": "cmw3rmscm002hw5pcigb5qdv7",
+    "templateVersion": "v2",
+    "templateVersionId": "cmw3rmscw002lw5pclmkrtkwa"
+  },
+  "checks": [
+    "immutable Skill/Template versions",
+    "real authorized preparation Runtime tick",
+    "opaque project handle in creator context",
+    "idempotent existing AgentTask dispatch",
+    "grant revoke fences replay",
+    "legacy launch bypass blocked"
+  ],
+  "renderExecuted": false,
+  "externalPublishing": false
+}

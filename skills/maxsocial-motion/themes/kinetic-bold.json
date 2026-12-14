@@ -1,0 +1,41 @@
+{
+  "id": "kinetic-bold",
+  "version": "4.0.0",
+  "name": "先锋海报",
+  "category": "观点与快评",
+  "description": "字即是图：超大数字出血裁切、三行强对比粗体、黑底信号黄，节奏短促有力，适合观点表达、热点快评与反常识科普。",
+  "backdrop": "dots",
+  "motion": "punchy",
+  "surface": "poster",
+  "layout": "poster",
+  "artDirection": "Graphic poster still life: one bold sculptural object under hard studio light on matte black, a single signal-yellow surface, strong shadow, no text",
+  "color": {
+    "ground": "#0E0E0E",
+    "paper": "#1A1A1A",
+    "ink": "#F3F0E8",
+    "muted": "#9C988F",
+    "line": "#2E2E2E",
+    "accent": "#FFD20A",
+    "accentSoft": "#3A3006",
+    "onAccent": "#0E0E0E",
+    "caption": "#0E0E0E",
+    "captionInk": "#F3F0E8"
+  },
+  "font": {
+    "display": "\"Avenir Next\", \"PingFang SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 0,
+    "small": 0
+  },
+  "shadow": {
+    "card": "none",
+    "floating": "none",
+    "caption": "none"
+  },
+  "pace": {
+    "enterSeconds": 0.2,
+    "holdSeconds": 0.85
+  }
+}

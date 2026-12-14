@@ -1,0 +1,41 @@
+{
+  "id": "paper-studio",
+  "version": "4.0.0",
+  "name": "产品手册",
+  "category": "工具与教程",
+  "description": "说明书式版面：真实界面主图配编号引线标注，暖白纸面与信号橙，步骤清楚、可信，适合软件、工具与操作教程。",
+  "backdrop": "grid",
+  "motion": "crisp",
+  "surface": "bordered",
+  "layout": "manual",
+  "artDirection": "Product manual photography: one object on warm off-white seamless paper, soft even studio light, precise geometry, a single small orange detail, calm and exact, no text",
+  "color": {
+    "ground": "#F4F3EF",
+    "paper": "#FFFFFF",
+    "ink": "#151515",
+    "muted": "#66645E",
+    "line": "#DAD7CF",
+    "accent": "#DD4A12",
+    "accentSoft": "#FBE3D8",
+    "onAccent": "#FFFFFF",
+    "caption": "#FFFFFF",
+    "captionInk": "#151515"
+  },
+  "font": {
+    "display": "\"Helvetica Neue\", \"PingFang SC\", \"Noto Sans CJK SC\", sans-serif",
+    "body": "\"PingFang SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+  },
+  "radius": {
+    "card": 6,
+    "small": 4
+  },
+  "shadow": {
+    "card": "none",
+    "floating": "0 18px 40px #15151514",
+    "caption": "0 10px 24px #15151512"
+  },
+  "pace": {
+    "enterSeconds": 0.26,
+    "holdSeconds": 1.1
+  }
+}

@@ -1,0 +1,5435 @@
+{
+  "routes": [
+    {
+      "route": "/agents",
+      "source": "apps/web/app/agents/page.tsx",
+      "imports": [
+        "../../src/features/agents/agent-chat-page",
+        "../../src/lib/i18n",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/ai-console",
+      "source": "apps/web/app/ai-console/page.tsx",
+      "imports": [
+        "../../src/features/ai-console/ai-console-page",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/calendar",
+      "source": "apps/web/app/calendar/page.tsx",
+      "imports": [
+        "../../src/features/calendar/calendar-page",
+        "../../src/lib/i18n",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/channels",
+      "source": "apps/web/app/channels/page.tsx",
+      "imports": [
+        "../../src/features/channels/channel-list-page",
+        "../../src/lib/i18n",
+        "../../src/ui/primitives",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/dashboard",
+      "source": "apps/web/app/dashboard/page.tsx",
+      "imports": [
+        "../../src/features/dashboard/dashboard-page"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/login",
+      "source": "apps/web/app/login/page.tsx",
+      "imports": [
+        "../../src/features/auth/auth-form",
+        "../language-toggle",
+        "../theme-toggle"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/logs",
+      "source": "apps/web/app/logs/page.tsx",
+      "imports": [
+        "../../src/features/logs/logs-page",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/messages",
+      "source": "apps/web/app/messages/page.tsx",
+      "imports": [
+        "../../src/features/messages/messages-page",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/notifications",
+      "source": "apps/web/app/notifications/page.tsx",
+      "imports": [
+        "../../src/features/notifications/notifications-page",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/",
+      "source": "apps/web/app/page.tsx",
+      "imports": [
+        "next/navigation"
+      ],
+      "redirects": [
+        "/dashboard"
+      ]
+    },
+    {
+      "route": "/projects",
+      "source": "apps/web/app/projects/page.tsx",
+      "imports": [
+        "../../src/features/projects/project-workbench-page",
+        "../../src/lib/i18n",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/publishing",
+      "source": "apps/web/app/publishing/page.tsx",
+      "imports": [
+        "next/navigation"
+      ],
+      "redirects": [
+        "/works"
+      ]
+    },
+    {
+      "route": "/register",
+      "source": "apps/web/app/register/page.tsx",
+      "imports": [
+        "../../src/features/auth/auth-form",
+        "../language-toggle",
+        "../theme-toggle"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/settings",
+      "source": "apps/web/app/settings/page.tsx",
+      "imports": [
+        "react",
+        "../../src/features/settings/settings-page",
+        "../../src/lib/i18n",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/squads",
+      "source": "apps/web/app/squads/page.tsx",
+      "imports": [
+        "../virtual-teams/squads-page-content"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/topics",
+      "source": "apps/web/app/topics/page.tsx",
+      "imports": [
+        "../../src/features/topics/topic-list-page",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/trend-radar",
+      "source": "apps/web/app/trend-radar/page.tsx",
+      "imports": [
+        "../../src/features/trend-radar/trend-radar-page",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/virtual-teams",
+      "source": "apps/web/app/virtual-teams/page.tsx",
+      "imports": [
+        "./squads-page-content"
+      ],
+      "redirects": []
+    },
+    {
+      "route": "/works",
+      "source": "apps/web/app/works/page.tsx",
+      "imports": [
+        "../../src/features/publishing/publishing-page",
+        "../../src/lib/i18n",
+        "../../src/ui/patterns"
+      ],
+      "redirects": []
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/summary",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 20,
+      "handler": "getSummary",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.getSummary"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/providers",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 26,
+      "handler": "listProviders",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.listProviders"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/provider-routes",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 32,
+      "handler": "listProviderRoutes",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.listProviderRoutes"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/provider-readiness",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 38,
+      "handler": "getProviderReadiness",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.getProviderReadiness"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/ai-console/provider-routes/:capability",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 44,
+      "handler": "updateProviderRoute",
+      "schemas": [
+        "updateAiProviderRouteInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.updateProviderRoute"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/ai-console/providers/:providerId",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 60,
+      "handler": "updateProvider",
+      "schemas": [
+        "updateAiProviderInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.updateProvider"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/ai-console/providers/:providerId/health-check",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 76,
+      "handler": "checkProviderHealth",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.checkProviderHealth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/prompt-templates",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 86,
+      "handler": "listPromptTemplates",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.listPromptTemplates"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/ai-console/prompt-templates",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 92,
+      "handler": "createPromptTemplateVersion",
+      "schemas": [
+        "createPromptTemplateVersionInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.createPromptTemplateVersion"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/model-catalog",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 106,
+      "handler": "listModelCatalog",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.listModelCatalog"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-console/cost-ledger",
+      "source": "apps/api/src/ai-console/ai-console.controller.ts",
+      "line": 112,
+      "handler": "listCostLedger",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "aiConsoleService.listCostLedger"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "source": "apps/api/src/auth/auth.controller.ts",
+      "line": 16,
+      "handler": "register",
+      "schemas": [
+        "registerInputSchema"
+      ],
+      "delegates": [
+        "authService.register"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "source": "apps/api/src/auth/auth.controller.ts",
+      "line": 21,
+      "handler": "login",
+      "schemas": [
+        "loginInputSchema"
+      ],
+      "delegates": [
+        "authService.login"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "source": "apps/api/src/auth/auth.controller.ts",
+      "line": 26,
+      "handler": "logout",
+      "schemas": [],
+      "delegates": [
+        "authService.logout"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/providers/google/mock-callback",
+      "source": "apps/api/src/auth/auth.controller.ts",
+      "line": 31,
+      "handler": "mockGoogleCallback",
+      "schemas": [
+        "mockGoogleCallbackInputSchema"
+      ],
+      "delegates": [
+        "authService.mockGoogleCallback"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "source": "apps/api/src/auth/auth.controller.ts",
+      "line": 36,
+      "handler": "me",
+      "schemas": [],
+      "delegates": [
+        "authService.getMe"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/channel-providers",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 21,
+      "handler": "listProviders",
+      "schemas": [],
+      "delegates": [
+        "channelService.listProviders"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/channel-provider-execution-queue",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 26,
+      "handler": "listProviderExecutionQueue",
+      "schemas": [],
+      "delegates": [
+        "channelService.listProviderExecutionQueue"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/channels",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 31,
+      "handler": "listChannels",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.listChannels"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/channels",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 37,
+      "handler": "createChannel",
+      "schemas": [
+        "createChannelInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.createChannel"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/channels/:channelId",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 43,
+      "handler": "getChannel",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.getChannel"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/channels/:channelId",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 53,
+      "handler": "updateChannel",
+      "schemas": [
+        "updateChannelInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.updateChannel"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/channels/:channelId/credential/refresh",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 69,
+      "handler": "refreshChannelCredential",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.refreshChannelCredential"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/channels/:channelId/test",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 79,
+      "handler": "testChannelApi",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.testChannelApi"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/telegram-connect/start",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 89,
+      "handler": "startTelegramConnect",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.startTelegramConnect"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/telegram-connect/poll",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 98,
+      "handler": "pollTelegramConnect",
+      "schemas": [
+        "telegramConnectPollInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.pollTelegramConnect"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/channels/:channelId/virtual-team",
+      "source": "apps/api/src/channels/channel.controller.ts",
+      "line": 112,
+      "handler": "upsertVirtualTeam",
+      "schemas": [
+        "upsertVirtualTeamInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "channelService.upsertVirtualTeam"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-strategies",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 24,
+      "handler": "listStrategies",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.listStrategies"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-strategies/upsert",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 30,
+      "handler": "upsertStrategy",
+      "schemas": [
+        "upsertContentStrategyInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.upsertStrategy"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-series",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 39,
+      "handler": "listSeries",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.listSeries"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-series",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 45,
+      "handler": "createSeries",
+      "schemas": [
+        "createContentSeriesInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.createSeries"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/content-series/:seriesId",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 54,
+      "handler": "updateSeries",
+      "schemas": [
+        "updateContentSeriesInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.updateSeries"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-inventory",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 68,
+      "handler": "getInventory",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.getInventory"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-plans",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 74,
+      "handler": "listPlans",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.listPlans"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-plans/generate",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 80,
+      "handler": "generatePlan",
+      "schemas": [
+        "generateContentPlanInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.generatePlan"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-plans/:planId/confirm",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 89,
+      "handler": "confirmPlan",
+      "schemas": [
+        "confirmContentPlanInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.confirmPlan"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/content-projects/:projectId/operations",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 103,
+      "handler": "updateProjectOperations",
+      "schemas": [
+        "updateContentProjectOperationsInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.updateProjectOperations"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-projects/:projectId/seriesize",
+      "source": "apps/api/src/content-operations/content-operations.controller.ts",
+      "line": 117,
+      "handler": "seriesizeProject",
+      "schemas": [
+        "seriesizeContentProjectInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "contentOperations.seriesizeProject"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/feedback-candidates",
+      "source": "apps/api/src/feedback/feedback.controller.ts",
+      "line": 10,
+      "handler": "candidates",
+      "schemas": [
+        "feedbackWindowSchema"
+      ],
+      "delegates": [
+        "auth.requireSession",
+        "feedback.candidates"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/feedback-reviews",
+      "source": "apps/api/src/feedback/feedback.controller.ts",
+      "line": 15,
+      "handler": "list",
+      "schemas": [],
+      "delegates": [
+        "feedback.list",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/feedback-reviews",
+      "source": "apps/api/src/feedback/feedback.controller.ts",
+      "line": 17,
+      "handler": "save",
+      "schemas": [
+        "saveFeedbackReviewInputSchema"
+      ],
+      "delegates": [
+        "feedback.save",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/feedback-reviews/:reviewId/proposals",
+      "source": "apps/api/src/feedback/feedback.controller.ts",
+      "line": 19,
+      "handler": "propose",
+      "schemas": [
+        "createFeedbackProposalInputSchema"
+      ],
+      "delegates": [
+        "feedback.propose",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "source": "apps/api/src/health.controller.ts",
+      "line": 10,
+      "handler": "getHealth",
+      "schemas": [],
+      "delegates": []
+    },
+    {
+      "method": "GET",
+      "path": "/health/db",
+      "source": "apps/api/src/health.controller.ts",
+      "line": 15,
+      "handler": "getDatabaseHealth",
+      "schemas": [],
+      "delegates": []
+    },
+    {
+      "method": "POST",
+      "path": "/agent-runtimes",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 43,
+      "handler": "registerRuntime",
+      "schemas": [
+        "registerAgentRuntimeInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.registerRuntime"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-runtimes",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 52,
+      "handler": "listRuntimes",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listRuntimes"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-runtimes/:runtimeId/disable",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 58,
+      "handler": "disableRuntime",
+      "schemas": [
+        "disableAgentRuntimeInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.disableRuntime"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-profiles",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 74,
+      "handler": "listAgentProfiles",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listAgentProfiles"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-profile-options",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 80,
+      "handler": "listAgentProfileOptions",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listAgentProfileOptions"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-provider-options",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 86,
+      "handler": "listAgentProviderOptions",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listAgentProviderOptions"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent-profiles",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 92,
+      "handler": "createAgentProfile",
+      "schemas": [
+        "createAgentProfileInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.createAgentProfile"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/agent-profiles/:agentProfileId",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 101,
+      "handler": "updateAgentProfile",
+      "schemas": [
+        "updateAgentProfileInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.updateAgentProfile"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-profiles/:agentProfileId/archive",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 117,
+      "handler": "archiveAgentProfile",
+      "schemas": [
+        "archiveAgentProfileInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.archiveAgentProfile"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-conversations",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 133,
+      "handler": "listConversations",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listConversations"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-conversations",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 139,
+      "handler": "createConversation",
+      "schemas": [
+        "createAgentConversationInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.createConversation"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-conversations/:conversationId/messages",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 153,
+      "handler": "listConversationMessages",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listConversationMessages"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-conversations/:conversationId/messages",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 163,
+      "handler": "appendConversationMessage",
+      "schemas": [
+        "appendAgentConversationMessageInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.appendConversationMessage"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent-tasks",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 179,
+      "handler": "createTask",
+      "schemas": [
+        "createAgentTaskInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.createTask"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-input-attachments",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 188,
+      "handler": "createTextAttachment",
+      "schemas": [
+        "createAgentTextAttachmentInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.createTextAttachment"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-tasks",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 202,
+      "handler": "listTasks",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.listTasks"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-tasks/:taskId/diagnostics",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 208,
+      "handler": "getTaskDiagnostics",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.getTaskDiagnostics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-tasks/:taskId/cancel",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 218,
+      "handler": "cancelTask",
+      "schemas": [
+        "cancelAgentTaskInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.cancelTask"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/agent-tasks/:taskId/retry",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 234,
+      "handler": "retryTask",
+      "schemas": [
+        "retryAgentTaskInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.retryTask"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/local-runtime-readiness",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 250,
+      "handler": "getReadiness",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.getReadiness"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/local-runtime-support-bundle/export",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 256,
+      "handler": "exportWorkspaceSupportBundle",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.exportWorkspaceSupportBundle"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/runtime/support-bundle",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 262,
+      "handler": "getRuntimeSupportBundle",
+      "schemas": [],
+      "delegates": [
+        "localRuntimeService.getRuntimeSupportBundle"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/runtime/readiness",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 267,
+      "handler": "getRuntimeReadiness",
+      "schemas": [],
+      "delegates": [
+        "localRuntimeService.getRuntimeReadiness"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/heartbeat",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 272,
+      "handler": "heartbeat",
+      "schemas": [
+        "heartbeatAgentRuntimeInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.heartbeat"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/diagnostics",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 280,
+      "handler": "reportDiagnostics",
+      "schemas": [
+        "reportAgentRuntimeDiagnosticsInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.reportDiagnostics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/lease",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 288,
+      "handler": "renewTaskLease",
+      "schemas": [
+        "renewTaskLeaseInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.renewTaskLease"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/tasks/claim",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 293,
+      "handler": "claimTask",
+      "schemas": [
+        "claimAgentTaskInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.claimNextTask"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/runtime/attachments/:attachmentId/content",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 301,
+      "handler": "downloadAttachment",
+      "schemas": [],
+      "delegates": [
+        "localRuntimeService.downloadTextAttachment"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/events",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 314,
+      "handler": "appendEvent",
+      "schemas": [
+        "appendAgentEventInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.appendEvent"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/artifacts",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 327,
+      "handler": "appendArtifact",
+      "schemas": [
+        "appendAgentArtifactInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.appendArtifact"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/agent-tasks/:taskId/artifacts/:artifactId/content",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 340,
+      "handler": "readTaskArtifact",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "localRuntimeService.readTaskArtifact"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/runtime/tasks/:taskId/artifacts/:artifactId/content",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 347,
+      "handler": "uploadArtifactContent",
+      "schemas": [],
+      "delegates": [
+        "localRuntimeService.uploadArtifactContent"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runtime/tasks/:taskId/complete",
+      "source": "apps/api/src/local-runtime/local-runtime.controller.ts",
+      "line": 352,
+      "handler": "completeTask",
+      "schemas": [
+        "completeAgentTaskInputSchema"
+      ],
+      "delegates": [
+        "localRuntimeService.completeTask"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/production-queue",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 12,
+      "handler": "list",
+      "schemas": [],
+      "delegates": [
+        "queue.queue",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/production-defaults",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 14,
+      "handler": "defaults",
+      "schemas": [],
+      "delegates": [
+        "queue.defaults",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/production-defaults",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 16,
+      "handler": "save",
+      "schemas": [
+        "saveProductionDefaultInputSchema"
+      ],
+      "delegates": [
+        "queue.saveDefault",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/production-batches",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 18,
+      "handler": "enqueue",
+      "schemas": [
+        "enqueueProductionBatchInputSchema"
+      ],
+      "delegates": [
+        "queue.enqueue",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/production-batches/preview",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 20,
+      "handler": "preview",
+      "schemas": [
+        "productionBatchSelectionInputSchema"
+      ],
+      "delegates": [
+        "queue.preview",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/production-queue/preparation-checks",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 22,
+      "handler": "inspect",
+      "schemas": [
+        "batchPreparationChecksInputSchema"
+      ],
+      "delegates": [
+        "queue.checkBatch",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/production-queue/recovery",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 24,
+      "handler": "recover",
+      "schemas": [
+        "queueRecoveryInputSchema"
+      ],
+      "delegates": [
+        "queue.recoverBatch",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/confirm-production-topic",
+      "source": "apps/api/src/projects/production-queue.controller.ts",
+      "line": 26,
+      "handler": "confirm",
+      "schemas": [
+        "z"
+      ],
+      "delegates": [
+        "queue.confirmTopic",
+        "auth.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-projects",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 27,
+      "handler": "createProject",
+      "schemas": [
+        "createContentProjectInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.createProject"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-projects/from-agent",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 36,
+      "handler": "createWorkFromAgent",
+      "schemas": [
+        "createWorkFromAgentInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.createWorkFromAgent"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-projects/from-inspiration",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 45,
+      "handler": "createWorkFromInspiration",
+      "schemas": [
+        "createWorkFromInspirationInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.createWorkFromInspiration"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-projects",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 54,
+      "handler": "listProjects",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.listProjects"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/archive",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 64,
+      "handler": "archiveProject",
+      "schemas": [
+        "archiveContentProjectInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.archiveProject"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/restore",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 80,
+      "handler": "restoreProject",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.restoreProject"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-task-runs",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 90,
+      "handler": "listAiTaskRuns",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.listAiTaskRuns"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/ai-task-runs/:runId/diagnostics",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 96,
+      "handler": "getAiTaskRunDiagnostics",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.getAiTaskRunDiagnostics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/ai-task-runs/:runId/retry",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 106,
+      "handler": "retryAiTaskRun",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.retryAiTaskRun"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 116,
+      "handler": "getProject",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.getProject"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/work-detail",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 126,
+      "handler": "getWorkDetail",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.getWorkDetail"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/production-preflight",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 136,
+      "handler": "productionPreflight",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.getProductionPreflight"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/preparation-checks",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 142,
+      "handler": "preparationCheck",
+      "schemas": [
+        "preparedProjectCheckInputSchema"
+      ],
+      "delegates": [
+        "projectService.checkPreparedProject",
+        "authService.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/assets/:assetId/review",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 147,
+      "handler": "reviewAsset",
+      "schemas": [
+        "reviewAssetInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.reviewAsset"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/assets/:assetId/content",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 153,
+      "handler": "assetContent",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.readAssetContent"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-projects/generate-variants",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 160,
+      "handler": "generateVariants",
+      "schemas": [
+        "generateVariantsInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.generateVariants"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-project-media-tasks",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 169,
+      "handler": "createProjectMediaTask",
+      "schemas": [
+        "createProjectMediaTaskInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.createProjectMediaTask"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-versions",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 178,
+      "handler": "saveVersion",
+      "schemas": [
+        "saveContentVersionInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.saveVersion"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-variant-review",
+      "source": "apps/api/src/projects/project.controller.ts",
+      "line": 187,
+      "handler": "updateVariantReview",
+      "schemas": [
+        "updateContentVariantReviewInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "projectService.updateVariantReview"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-validations",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 34,
+      "handler": "validateVariants",
+      "schemas": [
+        "validateContentVariantsInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.validateVariants"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-projects/:projectId/review-readiness",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 43,
+      "handler": "workReview",
+      "schemas": [],
+      "delegates": [
+        "publishingService.getWorkReview",
+        "authService.requireSession"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-packages",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 48,
+      "handler": "createPublishPackage",
+      "schemas": [
+        "createPublishPackageInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.createPublishPackage"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-packages",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 57,
+      "handler": "listPublishPackages",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listPublishPackages"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 67,
+      "handler": "getPublishPackage",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getPublishPackage"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId/archive",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 77,
+      "handler": "archivePublishPackage",
+      "schemas": [
+        "archivePublishPackageInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.archivePublishPackage"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId/restore",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 93,
+      "handler": "restorePublishPackage",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.restorePublishPackage"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId/offline-exports",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 103,
+      "handler": "exportOffline",
+      "schemas": [
+        "z"
+      ],
+      "delegates": [
+        "publishingService.createOfflineHandoff",
+        "authService.requireSession"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/offline-exports/:exportId/content",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 109,
+      "handler": "downloadOffline",
+      "schemas": [],
+      "delegates": [
+        "publishingService.readOfflineHandoff",
+        "authService.requireSession"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId/manual-handoff",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 118,
+      "handler": "getManualHandoff",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getManualHandoff"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-packages/:packageId/manual-handoff",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 124,
+      "handler": "prepareManualHandoff",
+      "schemas": [
+        "prepareManualHandoffInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.prepareManualHandoff"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId/manual-handoff",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 130,
+      "handler": "recordManualHandoff",
+      "schemas": [
+        "recordManualHandoffInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.recordManualHandoff"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-jobs",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 136,
+      "handler": "createPublishJob",
+      "schemas": [
+        "createPublishJobInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.createPublishJob"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-jobs",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 145,
+      "handler": "listPublishJobs",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listPublishJobs"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-metrics",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 151,
+      "handler": "listPublishMetricSnapshots",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listPublishMetricSnapshots"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-metrics/summary",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 157,
+      "handler": "getPublishMetricsSummary",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getPublishMetricsSummary"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId/metrics",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 163,
+      "handler": "createPublishMetricSnapshot",
+      "schemas": [
+        "createPublishMetricSnapshotInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.createPublishMetricSnapshot"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publishing-calendar",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 175,
+      "handler": "getPublishingCalendar",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getPublishingCalendar"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publishing-channel-health",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 181,
+      "handler": "getPublishingChannelHealth",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getPublishingChannelHealth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publishing-adapter-checks",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 187,
+      "handler": "listPublishingAdapterChecks",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listPublishingAdapterChecks"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publishing-adapter-checks/run",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 193,
+      "handler": "runPublishingAdapterChecks",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.runPublishingAdapterChecks"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publishing-provider-preflights",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 199,
+      "handler": "listPublishingProviderPreflights",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listPublishingProviderPreflights"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publishing-real-delivery-readiness",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 205,
+      "handler": "getPublishingRealDeliveryReadiness",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getPublishingRealDeliveryReadiness"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId/provider-preflight/run",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 211,
+      "handler": "runPublishJobProviderPreflight",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.runPublishJobProviderPreflight"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId/external-delivery/run",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 221,
+      "handler": "runPublishJobExternalDelivery",
+      "schemas": [
+        "runPublishJobExternalDeliveryInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.runPublishJobExternalDelivery"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId/diagnostics",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 237,
+      "handler": "getPublishJobDiagnostics",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getPublishJobDiagnostics"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 247,
+      "handler": "updatePublishJob",
+      "schemas": [
+        "updatePublishJobInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.updatePublishJob"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/publish-jobs/:jobId/retry",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 263,
+      "handler": "retryPublishJob",
+      "schemas": [
+        "retryPublishJobInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.retryPublishJob"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notifications",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 279,
+      "handler": "listNotifications",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listNotifications"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notifications/unread-count",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 285,
+      "handler": "getUnreadNotificationCount",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getUnreadNotificationCount"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/notifications/read",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 291,
+      "handler": "markNotificationsRead",
+      "schemas": [
+        "markNotificationsReadInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.markNotificationsRead"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notification-preferences",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 305,
+      "handler": "getNotificationPreferences",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getNotificationPreferences"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/notification-preferences",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 311,
+      "handler": "updateNotificationPreferences",
+      "schemas": [
+        "updateNotificationPreferenceInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.updateNotificationPreferences"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/notification-preferences/email-suppression/clear",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 325,
+      "handler": "clearNotificationEmailSuppression",
+      "schemas": [
+        "clearNotificationEmailSuppressionInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.clearNotificationEmailSuppression"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notification-preferences/routing-preview",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 339,
+      "handler": "getNotificationRoutingPreview",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getNotificationRoutingPreview"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notification-deliveries",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 345,
+      "handler": "listNotificationDeliveryJobs",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listNotificationDeliveryJobs"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notification-deliveries/:deliveryId/diagnostics",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 351,
+      "handler": "getNotificationDeliveryDiagnostics",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getNotificationDeliveryDiagnostics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/notification-deliveries/:deliveryId/retry",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 361,
+      "handler": "retryNotificationDelivery",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.retryNotificationDelivery"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/notification-deliveries/:deliveryId/provider-events",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 371,
+      "handler": "recordNotificationDeliveryProviderEvent",
+      "schemas": [
+        "recordNotificationDeliveryProviderEventInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.recordNotificationDeliveryProviderEvent"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notification-delivery-providers",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 387,
+      "handler": "listNotificationDeliveryProviders",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listNotificationDeliveryProviders"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/notification-delivery-readiness",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 393,
+      "handler": "getNotificationDeliveryReadiness",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.getNotificationDeliveryReadiness"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/notification-delivery-providers/:providerId",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 399,
+      "handler": "updateNotificationDeliveryProvider",
+      "schemas": [
+        "updateNotificationDeliveryProviderInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.updateNotificationDeliveryProvider"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/notification-delivery-providers/:providerId/test",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 415,
+      "handler": "testNotificationDeliveryProvider",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.testNotificationDeliveryProvider"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/notification-deliveries/process",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 425,
+      "handler": "processNotificationDeliveryJobs",
+      "schemas": [
+        "processNotificationDeliveriesInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.processNotificationDeliveryJobs"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/audit-events",
+      "source": "apps/api/src/publishing/publishing.controller.ts",
+      "line": 439,
+      "handler": "listAuditEvents",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "publishingService.listAuditEvents"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/social-trending",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 33,
+      "handler": "listSocialTrending",
+      "schemas": [
+        "socialTrendingQuerySchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "socialTrendingService.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/social-trending/import",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 43,
+      "handler": "importSocialTrending",
+      "schemas": [
+        "importSocialTrendItemInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "socialTrendingService.importAsInspiration"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/github-trending",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 52,
+      "handler": "listGithubTrending",
+      "schemas": [
+        "githubTrendingQuerySchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "githubTrendingService.list"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/github-trending/import",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 62,
+      "handler": "importGithubTrending",
+      "schemas": [
+        "importGithubTrendingItemInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "githubTrendingService.importAsInspiration"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/inspiration-items",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 71,
+      "handler": "createInspirationItem",
+      "schemas": [
+        "createInspirationItemInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.createInspirationItem"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/inspiration-items",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 80,
+      "handler": "listInspirationItems",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.listInspirationItems"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/content-source-monitors",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 86,
+      "handler": "createContentSourceMonitor",
+      "schemas": [
+        "createContentSourceMonitorInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.createContentSourceMonitor"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/content-source-monitors",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 95,
+      "handler": "listContentSourceMonitors",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.listContentSourceMonitors"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/content-source-monitors/:monitorId",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 101,
+      "handler": "updateContentSourceMonitor",
+      "schemas": [
+        "updateContentSourceMonitorInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.updateContentSourceMonitor"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/content-source-monitors/:monitorId/run",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 117,
+      "handler": "runContentSourceMonitor",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.runContentSourceMonitor"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/recommendation-runs",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 127,
+      "handler": "runRecommendation",
+      "schemas": [
+        "runRecommendationInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.runRecommendation"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/recommendation-runs",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 136,
+      "handler": "listRecommendationRuns",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.listRecommendationRuns"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/topic-performance",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 142,
+      "handler": "getTopicPerformance",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.getTopicPerformance"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/weekly-review",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 148,
+      "handler": "getWeeklyReview",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.getWeeklyReview"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/distribution-performance",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 154,
+      "handler": "getDistributionPerformance",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.getDistributionPerformance"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/distribution-experiments",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 160,
+      "handler": "getDistributionExperiments",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.getDistributionExperiments"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/topics/from-candidate",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 166,
+      "handler": "createTopicFromCandidate",
+      "schemas": [
+        "createTopicFromCandidateInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.createTopicFromCandidate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/topics",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 175,
+      "handler": "createTopic",
+      "schemas": [
+        "createTopicInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.createTopic"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/topics/extract-draft",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 181,
+      "handler": "extractTopicDraft",
+      "schemas": [
+        "extractTopicDraftInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.extractTopicDraft"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/topics/:topicId/evaluate",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 195,
+      "handler": "evaluateTopic",
+      "schemas": [
+        "evaluateTopicInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.evaluateTopic"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/topics",
+      "source": "apps/api/src/recommendations/recommendation.controller.ts",
+      "line": 211,
+      "handler": "listTopics",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "recommendationService.listTopics"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/skills",
+      "source": "apps/api/src/skills/skill.controller.ts",
+      "line": 20,
+      "handler": "createSkill",
+      "schemas": [
+        "createSkillInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "skillService.createSkill"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/skills",
+      "source": "apps/api/src/skills/skill.controller.ts",
+      "line": 26,
+      "handler": "listSkills",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "skillService.listSkills"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/skills/:skillId",
+      "source": "apps/api/src/skills/skill.controller.ts",
+      "line": 32,
+      "handler": "getSkill",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "skillService.getSkill"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/skills/:skillId",
+      "source": "apps/api/src/skills/skill.controller.ts",
+      "line": 42,
+      "handler": "updateSkill",
+      "schemas": [
+        "updateSkillInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "skillService.updateSkill"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/virtual-team-roles/:roleId/skills",
+      "source": "apps/api/src/skills/skill.controller.ts",
+      "line": 58,
+      "handler": "setVirtualTeamRoleSkills",
+      "schemas": [
+        "setVirtualTeamRoleSkillsInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "skillService.setVirtualTeamRoleSkills"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/system-settings",
+      "source": "apps/api/src/system-settings/system-settings.controller.ts",
+      "line": 16,
+      "handler": "getSystemSettings",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "systemSettingsService.getWorkspaceSettings"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/system-settings",
+      "source": "apps/api/src/system-settings/system-settings.controller.ts",
+      "line": 22,
+      "handler": "updateSystemSettings",
+      "schemas": [
+        "updateSystemSettingsInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "systemSettingsService.updateWorkspaceSettings"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces",
+      "source": "apps/api/src/workspaces/workspace.controller.ts",
+      "line": 20,
+      "handler": "list",
+      "schemas": [],
+      "delegates": [
+        "authService.listWorkspaces"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId",
+      "source": "apps/api/src/workspaces/workspace.controller.ts",
+      "line": 25,
+      "handler": "update",
+      "schemas": [
+        "updateWorkspaceInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "workspaceService.updateWorkspace"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/:workspaceId/members",
+      "source": "apps/api/src/workspaces/workspace.controller.ts",
+      "line": 35,
+      "handler": "listMembers",
+      "schemas": [],
+      "delegates": [
+        "authService.requireSession",
+        "workspaceService.listMembers"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/:workspaceId/members",
+      "source": "apps/api/src/workspaces/workspace.controller.ts",
+      "line": 41,
+      "handler": "addMember",
+      "schemas": [
+        "addWorkspaceMemberInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "workspaceService.addMember"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspaces/:workspaceId/members/:memberId",
+      "source": "apps/api/src/workspaces/workspace.controller.ts",
+      "line": 51,
+      "handler": "updateMember",
+      "schemas": [
+        "updateWorkspaceMemberInputSchema"
+      ],
+      "delegates": [
+        "authService.requireSession",
+        "workspaceService.updateMember"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "User",
+      "line": 300,
+      "fields": [
+        "id           String     @id @default(cuid())",
+        "email        String     @unique",
+        "name         String",
+        "passwordHash String?",
+        "status       UserStatus @default(active)",
+        "createdAt    DateTime   @default(now())",
+        "updatedAt    DateTime   @updatedAt",
+        "identities               UserIdentity[]",
+        "sessions                 Session[]",
+        "memberships              WorkspaceMember[]",
+        "auditEvents              AuditEvent[]",
+        "notifications            Notification[]",
+        "notificationPreferences  NotificationPreference[]",
+        "notificationDeliveryJobs NotificationDeliveryJob[]"
+      ]
+    },
+    {
+      "name": "UserIdentity",
+      "line": 318,
+      "fields": [
+        "id             String           @id @default(cuid())",
+        "userId         String",
+        "provider       IdentityProvider",
+        "providerUserId String",
+        "email          String",
+        "linkedAt       DateTime         @default(now())",
+        "lastLoginAt    DateTime?",
+        "user User @relation(fields: [userId], references: [id], onDelete: Cascade)",
+        "@@unique([provider, providerUserId])",
+        "@@index([userId])"
+      ]
+    },
+    {
+      "name": "Session",
+      "line": 333,
+      "fields": [
+        "id        String    @id @default(cuid())",
+        "userId    String",
+        "tokenHash String    @unique",
+        "expiresAt DateTime",
+        "revokedAt DateTime?",
+        "createdAt DateTime  @default(now())",
+        "user User @relation(fields: [userId], references: [id], onDelete: Cascade)",
+        "@@index([userId])"
+      ]
+    },
+    {
+      "name": "Workspace",
+      "line": 346,
+      "fields": [
+        "id        String   @id @default(cuid())",
+        "name      String",
+        "slug      String   @unique",
+        "createdAt DateTime @default(now())",
+        "updatedAt DateTime @updatedAt",
+        "members                              WorkspaceMember[]",
+        "auditEvents                          AuditEvent[]",
+        "channels                             Channel[]",
+        "virtualTeams                         VirtualTeam[]",
+        "inspirationItems                     InspirationItem[]",
+        "contentSourceMonitors                ContentSourceMonitor[]",
+        "recommendationRuns                   RecommendationRun[]",
+        "topicCandidates                      TopicCandidate[]",
+        "topics                               Topic[]",
+        "feedbackReviews                      FeedbackReview[]",
+        "productionDefaults                   ProductionDefault[]",
+        "productionBatches                    ProductionBatch[]",
+        "contentProjects                      ContentProject[]",
+        "contentStrategies                    ContentStrategy[]",
+        "contentSeries                        ContentSeries[]",
+        "contentPlans                         ContentPlan[]",
+        "contentPlanItems                     ContentPlanItem[]",
+        "contentVariants                      ContentVariant[]",
+        "aiProviders                          AiProvider[]",
+        "aiProviderRoutes                     AiProviderRoute[]",
+        "aiCostLedgerEntries                  AiCostLedgerEntry[]",
+        "promptTemplates                      PromptTemplate[]",
+        "aiTaskRuns                           AiTaskRun[]",
+        "agentRuntimes                        AgentRuntime[]",
+        "agentProfiles                        AgentProfile[]",
+        "agentTasks                           AgentTask[]",
+        "agentConversations                   AgentConversation[]",
+        "agentConversationMessages            AgentConversationMessage[]",
+        "agentRuns                            AgentRun[]",
+        "agentEvents                          AgentEvent[]",
+        "agentArtifacts                       AgentArtifact[]",
+        "assets                               Asset[]",
+        "skills                               Skill[]",
+        "contentValidations                   ContentValidation[]",
+        "publishPackages                      PublishPackage[]",
+        "publishJobs                          PublishJob[]",
+        "publishMetricSnapshots               PublishMetricSnapshot[]",
+        "publishingAdapterChecks              PublishingAdapterCheck[]",
+        "publishingProviderPreflights         PublishingProviderPreflight[]",
+        "notifications                        Notification[]",
+        "notificationPreferences              NotificationPreference[]",
+        "notificationDeliveryJobs             NotificationDeliveryJob[]",
+        "notificationDeliveryProviderSettings NotificationDeliveryProviderSetting[]",
+        "systemSettings                       SystemSetting[]"
+      ]
+    },
+    {
+      "name": "WorkspaceMember",
+      "line": 399,
+      "fields": [
+        "id          String        @id @default(cuid())",
+        "workspaceId String",
+        "userId      String",
+        "role        WorkspaceRole",
+        "disabledAt  DateTime?",
+        "createdAt   DateTime      @default(now())",
+        "updatedAt   DateTime      @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)",
+        "@@unique([workspaceId, userId])",
+        "@@index([userId])"
+      ]
+    },
+    {
+      "name": "AuditEvent",
+      "line": 415,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String?",
+        "actorUserId String?",
+        "action      String",
+        "entityType  String",
+        "entityId    String?",
+        "metadata    Json?",
+        "createdAt   DateTime @default(now())",
+        "workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)",
+        "actor     User?      @relation(fields: [actorUserId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([actorUserId, createdAt])"
+      ]
+    },
+    {
+      "name": "Channel",
+      "line": 432,
+      "fields": [
+        "id             String                @id @default(cuid())",
+        "workspaceId    String",
+        "platform       ChannelPlatform",
+        "accountName    String",
+        "accountHandle  String?",
+        "connectionMode ChannelConnectionMode",
+        "authStatus     ChannelAuthStatus",
+        "publishingMode ChannelPublishingMode",
+        "capabilities   Json",
+        "settings       Json?",
+        "lastPublishAt  DateTime?",
+        "issue          String?",
+        "createdAt      DateTime              @default(now())",
+        "updatedAt      DateTime              @updatedAt",
+        "workspace                    Workspace                     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "credential                   ChannelCredential?",
+        "virtualTeam                  VirtualTeam?",
+        "publishJobs                  PublishJob[]",
+        "publishingAdapterChecks      PublishingAdapterCheck[]",
+        "publishingProviderPreflights PublishingProviderPreflight[]",
+        "contentStrategies            ContentStrategy[]",
+        "@@index([workspaceId, platform])",
+        "@@index([workspaceId, authStatus])"
+      ]
+    },
+    {
+      "name": "ChannelCredential",
+      "line": 460,
+      "fields": [
+        "id                   String                        @id @default(cuid())",
+        "channelId            String                        @unique",
+        "status               String",
+        "redactedLabel        String?",
+        "expiresAt            DateTime?",
+        "secretStatus         ChannelCredentialSecretStatus @default(not_configured)",
+        "secretLabel          String?",
+        "secretLastUpdatedAt  DateTime?",
+        "lastRefreshStatus    ChannelTokenRefreshStatus     @default(not_run)",
+        "lastRefreshAttemptAt DateTime?",
+        "lastRefreshMessage   String?",
+        "metadata             Json?",
+        "createdAt            DateTime                      @default(now())",
+        "updatedAt            DateTime                      @updatedAt",
+        "channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)",
+        "@@index([secretStatus])",
+        "@@index([lastRefreshStatus])"
+      ]
+    },
+    {
+      "name": "VirtualTeam",
+      "line": 482,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String",
+        "channelId   String   @unique",
+        "name        String",
+        "description String?",
+        "styleGuide  String?",
+        "createdAt   DateTime @default(now())",
+        "updatedAt   DateTime @updatedAt",
+        "workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "channel   Channel           @relation(fields: [channelId], references: [id], onDelete: Cascade)",
+        "roles     VirtualTeamRole[]",
+        "@@index([workspaceId])"
+      ]
+    },
+    {
+      "name": "VirtualTeamRole",
+      "line": 499,
+      "fields": [
+        "id            String              @id @default(cuid())",
+        "virtualTeamId String",
+        "role          VirtualTeamRoleKind",
+        "name          String",
+        "instructions  String",
+        "enabled       Boolean             @default(true)",
+        "createdAt     DateTime            @default(now())",
+        "updatedAt     DateTime            @updatedAt",
+        "virtualTeam VirtualTeam            @relation(fields: [virtualTeamId], references: [id], onDelete: Cascade)",
+        "skills      VirtualTeamRoleSkill[]",
+        "@@unique([virtualTeamId, role])"
+      ]
+    },
+    {
+      "name": "Skill",
+      "line": 515,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String",
+        "name        String",
+        "slug        String",
+        "description String?",
+        "content     String",
+        "source      String   @default(\"workspace\")",
+        "tags        Json",
+        "metadata    Json?",
+        "createdAt   DateTime @default(now())",
+        "updatedAt   DateTime @updatedAt",
+        "workspace    Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "roleBindings VirtualTeamRoleSkill[]",
+        "@@unique([workspaceId, slug])",
+        "@@index([workspaceId, createdAt])"
+      ]
+    },
+    {
+      "name": "VirtualTeamRoleSkill",
+      "line": 535,
+      "fields": [
+        "id                String   @id @default(cuid())",
+        "virtualTeamRoleId String",
+        "skillId           String",
+        "createdAt         DateTime @default(now())",
+        "virtualTeamRole VirtualTeamRole @relation(fields: [virtualTeamRoleId], references: [id], onDelete: Cascade)",
+        "skill           Skill           @relation(fields: [skillId], references: [id], onDelete: Cascade)",
+        "@@unique([virtualTeamRoleId, skillId])",
+        "@@index([skillId])"
+      ]
+    },
+    {
+      "name": "InspirationItem",
+      "line": 548,
+      "fields": [
+        "id              String                @id @default(cuid())",
+        "workspaceId     String",
+        "sourceType      InspirationSourceType",
+        "sourceUrl       String?",
+        "platform        ChannelPlatform?",
+        "authorName      String?",
+        "title           String",
+        "content         String",
+        "hook            String?",
+        "category        String?",
+        "topic           String?",
+        "tags            String[]",
+        "metricsSnapshot Json?",
+        "capturedAt      DateTime              @default(now())",
+        "createdAt       DateTime              @default(now())",
+        "updatedAt       DateTime              @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, capturedAt])",
+        "@@index([workspaceId, category])"
+      ]
+    },
+    {
+      "name": "ContentSourceMonitor",
+      "line": 572,
+      "fields": [
+        "id                    String                     @id @default(cuid())",
+        "workspaceId           String",
+        "name                  String",
+        "kind                  ContentSourceMonitorKind",
+        "status                ContentSourceMonitorStatus @default(enabled)",
+        "sourceUrl             String?",
+        "query                 String?",
+        "platform              ChannelPlatform?",
+        "lastRunAt             DateTime?",
+        "lastRunStatus         String?",
+        "lastRunMessage        String?",
+        "lastInspirationItemId String?",
+        "runCount              Int                        @default(0)",
+        "settings              Json?",
+        "createdAt             DateTime                   @default(now())",
+        "updatedAt             DateTime                   @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, updatedAt])"
+      ]
+    },
+    {
+      "name": "RecommendationRun",
+      "line": 596,
+      "fields": [
+        "id                      String                  @id @default(cuid())",
+        "workspaceId             String",
+        "input                   Json",
+        "provider                String",
+        "model                   String",
+        "status                  RecommendationRunStatus @default(pending)",
+        "failureReason           String?",
+        "retrievedInspirationIds String[]",
+        "cost                    Decimal?                @db.Decimal(10, 4)",
+        "startedAt               DateTime?",
+        "completedAt             DateTime?",
+        "createdAt               DateTime                @default(now())",
+        "updatedAt               DateTime                @updatedAt",
+        "workspace       Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "topicCandidates TopicCandidate[]",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, status])"
+      ]
+    },
+    {
+      "name": "TopicCandidate",
+      "line": 618,
+      "fields": [
+        "id                   String   @id @default(cuid())",
+        "workspaceId          String",
+        "recommendationRunId  String",
+        "title                String",
+        "angle                String",
+        "hook                 String",
+        "category             String?",
+        "score                Int",
+        "sourceInspirationIds String[]",
+        "createdTopicId       String?  @unique",
+        "createdAt            DateTime @default(now())",
+        "workspace         Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "recommendationRun RecommendationRun @relation(fields: [recommendationRunId], references: [id], onDelete: Cascade)",
+        "createdTopic      Topic?            @relation(\"TopicFromCandidate\", fields: [createdTopicId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, recommendationRunId])"
+      ]
+    },
+    {
+      "name": "Topic",
+      "line": 638,
+      "fields": [
+        "id              String      @id @default(cuid())",
+        "workspaceId     String",
+        "title           String",
+        "angle           String?",
+        "category        String?",
+        "sourceType      String      @default(\"manual\")",
+        "sourceUrl       String?",
+        "sourceNote      String?",
+        "targetPlatforms String[]    @default([])",
+        "evaluation      Json?",
+        "evaluatedAt     DateTime?",
+        "feedbackDecisionId String?",
+        "status          TopicStatus @default(idea)",
+        "createdAt       DateTime    @default(now())",
+        "updatedAt       DateTime    @updatedAt",
+        "workspace            Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "feedbackDecision FeedbackDecision? @relation(fields: [feedbackDecisionId], references: [id], onDelete: Restrict)",
+        "createdFromCandidate TopicCandidate?  @relation(\"TopicFromCandidate\")",
+        "contentProjects      ContentProject[]",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, createdAt])"
+      ]
+    },
+    {
+      "name": "ContentProject",
+      "line": 664,
+      "fields": [
+        "id                String               @id @default(cuid())",
+        "workspaceId       String",
+        "topicId           String",
+        "title             String",
+        "brief             String?",
+        "status            ContentProjectStatus @default(planning)",
+        "agentProfileId    String?",
+        "agentMode         String?",
+        "feedbackDecisionId String?",
+        "currentStage      String?",
+        "stageMetadata     Json?",
+        "contentGoal       ContentGoal          @default(trust)",
+        "seriesId          String?",
+        "plannedFor        DateTime?",
+        "contentHypothesis String?",
+        "archivedAt        DateTime?",
+        "archiveReason     String?",
+        "archivePreviousStatus String?",
+        "createdAt         DateTime             @default(now())",
+        "updatedAt         DateTime             @updatedAt",
+        "workspace       Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "topic           Topic            @relation(fields: [topicId], references: [id], onDelete: Cascade)",
+        "variants        ContentVariant[]",
+        "aiTaskRuns      AiTaskRun[]",
+        "agentTasks      AgentTask[]",
+        "assets          Asset[]",
+        "publishPackages PublishPackage[]",
+        "series          ContentSeries?   @relation(fields: [seriesId], references: [id], onDelete: SetNull)",
+        "feedbackDecision FeedbackDecision? @relation(\"FeedbackGeneratedWorks\", fields: [feedbackDecisionId], references: [id], onDelete: Restrict)",
+        "feedbackSourceDecisions FeedbackDecision[] @relation(\"FeedbackSourceWork\")",
+        "productionBatchItems ProductionBatchItem[]",
+        "planItem        ContentPlanItem?",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, contentGoal])",
+        "@@index([workspaceId, plannedFor])",
+        "@@index([seriesId])",
+        "@@index([workspaceId, agentProfileId])",
+        "@@index([workspaceId, currentStage])",
+        "@@index([workspaceId, archivedAt])",
+        "@@index([workspaceId, createdAt])"
+      ]
+    },
+    {
+      "name": "ContentStrategy",
+      "line": 709,
+      "fields": [
+        "id                   String                     @id @default(cuid())",
+        "workspaceId          String",
+        "channelId            String?",
+        "scopeKey             String",
+        "name                 String",
+        "positioning          String",
+        "audience             String",
+        "audiencePromise      String",
+        "contentPillars       String[]",
+        "corePoints           String[]",
+        "voice                String",
+        "visualStyle          String?",
+        "growthStage          ContentStrategyGrowthStage @default(exploring)",
+        "targetCadencePerWeek Int                        @default(3)",
+        "inventoryBufferDays  Int                        @default(14)",
+        "contentMix           Json",
+        "createdAt            DateTime                   @default(now())",
+        "updatedAt            DateTime                   @updatedAt",
+        "workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "channel   Channel?        @relation(fields: [channelId], references: [id], onDelete: Cascade)",
+        "series    ContentSeries[]",
+        "plans     ContentPlan[]",
+        "@@unique([workspaceId, scopeKey])",
+        "@@index([workspaceId, updatedAt])",
+        "@@index([channelId])"
+      ]
+    },
+    {
+      "name": "ContentSeries",
+      "line": 739,
+      "fields": [
+        "id          String              @id @default(cuid())",
+        "workspaceId String",
+        "strategyId  String?",
+        "name        String",
+        "description String?",
+        "defaultGoal ContentGoal         @default(trust)",
+        "feedbackDecisionId String?",
+        "status      ContentSeriesStatus @default(active)",
+        "cadence     String?",
+        "tags        String[]",
+        "createdAt   DateTime            @default(now())",
+        "updatedAt   DateTime            @updatedAt",
+        "workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "strategy  ContentStrategy?  @relation(fields: [strategyId], references: [id], onDelete: SetNull)",
+        "projects  ContentProject[]",
+        "planItems ContentPlanItem[]",
+        "feedbackDecision FeedbackDecision? @relation(fields: [feedbackDecisionId], references: [id], onDelete: Restrict)",
+        "productionDefault ProductionDefault?",
+        "productionBatches ProductionBatch[]",
+        "@@unique([workspaceId, name])",
+        "@@index([workspaceId, status])",
+        "@@index([strategyId])"
+      ]
+    },
+    {
+      "name": "ContentPlan",
+      "line": 766,
+      "fields": [
+        "id             String            @id @default(cuid())",
+        "workspaceId    String",
+        "strategyId     String",
+        "agentProfileId String?",
+        "title          String",
+        "periodStart    DateTime",
+        "periodEnd      DateTime",
+        "status         ContentPlanStatus @default(draft)",
+        "summary        String",
+        "mixSnapshot    Json",
+        "source         Json?",
+        "feedbackReviewId String?",
+        "feedbackRequestKey String?",
+        "feedbackRequestDigest String?",
+        "createdAt      DateTime          @default(now())",
+        "updatedAt      DateTime          @updatedAt",
+        "workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "strategy  ContentStrategy   @relation(fields: [strategyId], references: [id], onDelete: Cascade)",
+        "items     ContentPlanItem[]",
+        "feedbackReview FeedbackReview? @relation(fields: [feedbackReviewId], references: [id], onDelete: Restrict)",
+        "@@unique([workspaceId, feedbackRequestKey])",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, periodStart])",
+        "@@index([strategyId])",
+        "@@index([agentProfileId])"
+      ]
+    },
+    {
+      "name": "ContentPlanItem",
+      "line": 796,
+      "fields": [
+        "id              String                @id @default(cuid())",
+        "workspaceId     String",
+        "planId          String",
+        "seriesId        String?",
+        "projectId       String?               @unique",
+        "goal            ContentGoal",
+        "title           String",
+        "brief           String",
+        "rationale       String",
+        "targetPlatforms ChannelPlatform[]",
+        "plannedFor      DateTime",
+        "status          ContentPlanItemStatus @default(proposed)",
+        "metadata        Json?",
+        "feedbackDecisionId String?",
+        "createdAt       DateTime              @default(now())",
+        "updatedAt       DateTime              @updatedAt",
+        "workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "feedbackDecision FeedbackDecision? @relation(fields: [feedbackDecisionId], references: [id], onDelete: Restrict)",
+        "plan      ContentPlan     @relation(fields: [planId], references: [id], onDelete: Cascade)",
+        "series    ContentSeries?  @relation(fields: [seriesId], references: [id], onDelete: SetNull)",
+        "project   ContentProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, status])",
+        "@@index([planId, plannedFor])",
+        "@@index([seriesId])"
+      ]
+    },
+    {
+      "name": "ContentVariant",
+      "line": 825,
+      "fields": [
+        "id               String               @id @default(cuid())",
+        "workspaceId      String",
+        "projectId        String",
+        "platform         ChannelPlatform",
+        "title            String",
+        "body             String",
+        "status           ContentVariantStatus @default(draft)",
+        "currentVersionId String?",
+        "createdAt        DateTime             @default(now())",
+        "updatedAt        DateTime             @updatedAt",
+        "workspace   Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "project     ContentProject      @relation(fields: [projectId], references: [id], onDelete: Cascade)",
+        "versions    ContentVersion[]",
+        "validations ContentValidation[]",
+        "@@index([workspaceId, projectId])",
+        "@@index([workspaceId, platform])"
+      ]
+    },
+    {
+      "name": "ContentVersion",
+      "line": 846,
+      "fields": [
+        "id         String   @id @default(cuid())",
+        "variantId  String",
+        "title      String",
+        "body       String",
+        "editorNote String?",
+        "createdAt  DateTime @default(now())",
+        "variant ContentVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)",
+        "@@index([variantId, createdAt])"
+      ]
+    },
+    {
+      "name": "AiProvider",
+      "line": 859,
+      "fields": [
+        "id                  String                 @id @default(cuid())",
+        "workspaceId         String",
+        "name                String",
+        "type                String",
+        "enabled             Boolean                @default(true)",
+        "defaultModel        String?",
+        "healthStatus        AiProviderHealthStatus @default(healthy)",
+        "healthMessage       String?",
+        "lastHealthCheckAt   DateTime?",
+        "secretStatus        AiProviderSecretStatus @default(not_configured)",
+        "secretLabel         String?",
+        "secretLastUpdatedAt DateTime?",
+        "dailyRunLimit       Int?",
+        "monthlyCostLimit    Decimal?               @db.Decimal(10, 4)",
+        "createdAt           DateTime               @default(now())",
+        "updatedAt           DateTime               @updatedAt",
+        "workspace         Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "taskRuns          AiTaskRun[]",
+        "routes            AiProviderRoute[]",
+        "costLedgerEntries AiCostLedgerEntry[]",
+        "@@index([workspaceId, enabled])",
+        "@@index([workspaceId, healthStatus])",
+        "@@index([workspaceId, secretStatus])",
+        "@@map(\"AIProvider\")"
+      ]
+    },
+    {
+      "name": "AiProviderRoute",
+      "line": 888,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String",
+        "capability  String",
+        "providerId  String",
+        "model       String",
+        "enabled     Boolean  @default(true)",
+        "priority    Int      @default(100)",
+        "createdAt   DateTime @default(now())",
+        "updatedAt   DateTime @updatedAt",
+        "workspace Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "provider  AiProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)",
+        "@@unique([workspaceId, capability])",
+        "@@index([workspaceId, enabled])",
+        "@@index([providerId, capability])",
+        "@@map(\"AIProviderRoute\")"
+      ]
+    },
+    {
+      "name": "PromptTemplate",
+      "line": 908,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String",
+        "key         String",
+        "version     Int",
+        "content     String",
+        "createdAt   DateTime @default(now())",
+        "workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "taskRuns  AiTaskRun[]",
+        "@@unique([workspaceId, key, version])"
+      ]
+    },
+    {
+      "name": "AiTaskRun",
+      "line": 922,
+      "fields": [
+        "id               String          @id @default(cuid())",
+        "workspaceId      String",
+        "projectId        String?",
+        "providerId       String?",
+        "promptTemplateId String?",
+        "capability       String",
+        "model            String",
+        "status           AiTaskRunStatus @default(pending)",
+        "input            Json",
+        "output           Json?",
+        "cost             Decimal?        @db.Decimal(10, 4)",
+        "failureReason    String?",
+        "startedAt        DateTime?",
+        "completedAt      DateTime?",
+        "createdAt        DateTime        @default(now())",
+        "workspace       Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "project         ContentProject?    @relation(fields: [projectId], references: [id], onDelete: SetNull)",
+        "provider        AiProvider?        @relation(fields: [providerId], references: [id], onDelete: SetNull)",
+        "promptTemplate  PromptTemplate?    @relation(fields: [promptTemplateId], references: [id], onDelete: SetNull)",
+        "costLedgerEntry AiCostLedgerEntry?",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, status])",
+        "@@map(\"AITaskRun\")"
+      ]
+    },
+    {
+      "name": "AiCostLedgerEntry",
+      "line": 950,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String",
+        "taskRunId   String   @unique",
+        "providerId  String?",
+        "capability  String",
+        "model       String",
+        "amount      Decimal  @db.Decimal(10, 4)",
+        "currency    String   @default(\"USD\")",
+        "unit        String   @default(\"run\")",
+        "quantity    Int      @default(1)",
+        "source      String   @default(\"task_run\")",
+        "metadata    Json?",
+        "createdAt   DateTime @default(now())",
+        "workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "taskRun   AiTaskRun   @relation(fields: [taskRunId], references: [id], onDelete: Cascade)",
+        "provider  AiProvider? @relation(fields: [providerId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, providerId])",
+        "@@map(\"AICostLedgerEntry\")"
+      ]
+    },
+    {
+      "name": "ContentValidation",
+      "line": 974,
+      "fields": [
+        "id          String                  @id @default(cuid())",
+        "workspaceId String",
+        "variantId   String",
+        "platform    ChannelPlatform",
+        "status      ContentValidationStatus",
+        "checklist   Json",
+        "issues      Json?",
+        "validatedAt DateTime                @default(now())",
+        "workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "variant   ContentVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, variantId])",
+        "@@index([workspaceId, status])"
+      ]
+    },
+    {
+      "name": "PublishPackage",
+      "line": 991,
+      "fields": [
+        "id           String               @id @default(cuid())",
+        "workspaceId  String",
+        "projectId    String",
+        "title        String",
+        "status       PublishPackageStatus @default(ready)",
+        "summary      String?",
+        "archivedAt   DateTime?",
+        "archiveReason String?",
+        "archivePreviousStatus String?",
+        "packageItems Json",
+        "checklist    Json",
+        "createdAt    DateTime             @default(now())",
+        "updatedAt    DateTime             @updatedAt",
+        "workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "project   ContentProject @relation(fields: [projectId], references: [id], onDelete: Cascade)",
+        "jobs      PublishJob[]",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, archivedAt])",
+        "@@index([workspaceId, createdAt])"
+      ]
+    },
+    {
+      "name": "AgentRuntime",
+      "line": 1015,
+      "fields": [
+        "id               String             @id @default(cuid())",
+        "workspaceId      String",
+        "name             String",
+        "provider         String",
+        "status           AgentRuntimeStatus @default(offline)",
+        "capabilities     Json",
+        "providerManifest Json?",
+        "diagnosticReport Json?",
+        "lastDiagnosticAt DateTime?",
+        "tokenHash        String             @unique",
+        "lastHeartbeatAt  DateTime?",
+        "disabledAt       DateTime?",
+        "createdAt        DateTime           @default(now())",
+        "updatedAt        DateTime           @updatedAt",
+        "workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "tasks     AgentTask[]",
+        "runs      AgentRun[]",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, lastHeartbeatAt])"
+      ]
+    },
+    {
+      "name": "AgentProfile",
+      "line": 1039,
+      "fields": [
+        "id                String   @id @default(cuid())",
+        "workspaceId       String",
+        "name              String",
+        "role              String",
+        "roleTags          String[]",
+        "description       String",
+        "persona           String",
+        "skills            String",
+        "skillTags         String[]",
+        "agentProvider     String   @default(\"local_cli_agent\")",
+        "providerLabel     String",
+        "model             String",
+        "runtimePreference String   @default(\"local_cli_agent\")",
+        "expectedOutput    String",
+        "status            String   @default(\"ready\")",
+        "tone              String   @default(\"success\")",
+        "metadata          Json?",
+        "createdAt         DateTime @default(now())",
+        "updatedAt         DateTime @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, status])"
+      ]
+    },
+    {
+      "name": "AgentTask",
+      "line": 1066,
+      "fields": [
+        "id             String          @id @default(cuid())",
+        "workspaceId    String",
+        "projectId      String?",
+        "conversationId String?",
+        "runtimeId      String?",
+        "kind           String",
+        "status         AgentTaskStatus @default(pending)",
+        "input          Json",
+        "result         Json?",
+        "failureReason  String?",
+        "claimedAt      DateTime?",
+        "startedAt      DateTime?",
+        "completedAt    DateTime?",
+        "activeRunId       String?",
+        "leaseExpiresAt    DateTime?",
+        "leaseRenewedAt    DateTime?",
+        "cancelRequestedAt DateTime?",
+        "leasePhase        String?",
+        "retryOfTaskId     String? @unique",
+        "rootTaskId        String?",
+        "attempt           Int @default(1)",
+        "retryMode         String?",
+        "requestKey        String?",
+        "completionKey     String?",
+        "failureCode       String?",
+        "createdAt      DateTime        @default(now())",
+        "updatedAt      DateTime        @updatedAt",
+        "workspace            Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "project              ContentProject?            @relation(fields: [projectId], references: [id], onDelete: SetNull)",
+        "conversation         AgentConversation?         @relation(fields: [conversationId], references: [id], onDelete: SetNull)",
+        "runtime              AgentRuntime?              @relation(fields: [runtimeId], references: [id], onDelete: SetNull)",
+        "runs                 AgentRun[]",
+        "events               AgentEvent[]",
+        "artifacts            AgentArtifact[]",
+        "assets               Asset[]",
+        "conversationMessages AgentConversationMessage[]",
+        "productionBatchItem ProductionBatchItem?",
+        "@@unique([workspaceId, requestKey])",
+        "@@index([workspaceId, leaseExpiresAt])",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, conversationId])",
+        "@@index([runtimeId, status])"
+      ]
+    },
+    {
+      "name": "AgentConversation",
+      "line": 1114,
+      "fields": [
+        "id                String   @id @default(cuid())",
+        "workspaceId       String",
+        "agentId           String",
+        "title             String?",
+        "status            String   @default(\"active\")",
+        "providerThreadId  String?",
+        "providerSessionId String?",
+        "workDir           String?",
+        "memorySummary     String?",
+        "metadata          Json?",
+        "createdAt         DateTime @default(now())",
+        "updatedAt         DateTime @updatedAt",
+        "workspace Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "tasks     AgentTask[]",
+        "messages  AgentConversationMessage[]",
+        "@@index([workspaceId, agentId, updatedAt])",
+        "@@index([workspaceId, status])"
+      ]
+    },
+    {
+      "name": "AgentConversationMessage",
+      "line": 1136,
+      "fields": [
+        "id             String   @id @default(cuid())",
+        "workspaceId    String",
+        "conversationId String",
+        "taskId         String?",
+        "role           String",
+        "content        String",
+        "metadata       Json?",
+        "createdAt      DateTime @default(now())",
+        "workspace    Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "conversation AgentConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)",
+        "task         AgentTask?        @relation(fields: [taskId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([conversationId, createdAt])",
+        "@@index([taskId])"
+      ]
+    },
+    {
+      "name": "AgentRun",
+      "line": 1155,
+      "fields": [
+        "id            String         @id @default(cuid())",
+        "workspaceId   String",
+        "taskId        String",
+        "runtimeId     String",
+        "status        AgentRunStatus @default(running)",
+        "claimKey      String?",
+        "startedAt     DateTime       @default(now())",
+        "completedAt   DateTime?",
+        "failureReason String?",
+        "workspace Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "task      AgentTask    @relation(fields: [taskId], references: [id], onDelete: Cascade)",
+        "runtime   AgentRuntime @relation(fields: [runtimeId], references: [id], onDelete: Cascade)",
+        "@@unique([runtimeId, claimKey])",
+        "@@index([workspaceId, startedAt])",
+        "@@index([taskId, status])"
+      ]
+    },
+    {
+      "name": "AgentEvent",
+      "line": 1175,
+      "fields": [
+        "id          String          @id @default(cuid())",
+        "workspaceId String",
+        "taskId      String",
+        "runId       String?",
+        "level       AgentEventLevel @default(info)",
+        "message     String",
+        "metadata    Json?",
+        "createdAt   DateTime        @default(now())",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "task      AgentTask @relation(fields: [taskId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([taskId, createdAt])"
+      ]
+    },
+    {
+      "name": "AgentArtifact",
+      "line": 1192,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String",
+        "taskId      String",
+        "runId       String?",
+        "kind        String",
+        "filename    String",
+        "contentType String",
+        "byteSize    Int",
+        "storageUrl  String?",
+        "metadata    Json?",
+        "clientKey   String?",
+        "createdAt   DateTime @default(now())",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "task      AgentTask @relation(fields: [taskId], references: [id], onDelete: Cascade)",
+        "assets    Asset[]",
+        "@@unique([taskId, runId, clientKey])",
+        "@@index([workspaceId, createdAt])",
+        "@@index([taskId, kind])"
+      ]
+    },
+    {
+      "name": "Asset",
+      "line": 1215,
+      "fields": [
+        "id              String   @id @default(cuid())",
+        "workspaceId     String",
+        "projectId       String?",
+        "agentTaskId     String?",
+        "agentArtifactId String?",
+        "source          String",
+        "kind            String",
+        "filename        String",
+        "contentType     String",
+        "byteSize        Int",
+        "storageMode     String",
+        "storageUrl      String?",
+        "metadata        Json?",
+        "role            String   @default(\"unclassified\")",
+        "reviewStatus    String   @default(\"pending\")",
+        "recipeId        String?",
+        "recipeVersion   String?",
+        "reviewedById    String?",
+        "reviewedAt      DateTime?",
+        "reviewNote      String?",
+        "createdAt       DateTime @default(now())",
+        "updatedAt       DateTime @updatedAt",
+        "workspace     Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "project       ContentProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)",
+        "agentTask     AgentTask?      @relation(fields: [agentTaskId], references: [id], onDelete: SetNull)",
+        "agentArtifact AgentArtifact?  @relation(fields: [agentArtifactId], references: [id], onDelete: SetNull)",
+        "@@unique([workspaceId, agentArtifactId])",
+        "@@index([workspaceId, projectId, createdAt])",
+        "@@index([workspaceId, source, createdAt])"
+      ]
+    },
+    {
+      "name": "PublishJob",
+      "line": 1249,
+      "fields": [
+        "id               String           @id @default(cuid())",
+        "workspaceId      String",
+        "publishPackageId String",
+        "channelId        String?",
+        "platform         String?",
+        "targetAccount    String?",
+        "nativeUrl        String?",
+        "retryOfJobId     String? @unique",
+        "rootJobId        String?",
+        "status           PublishJobStatus @default(scheduled)",
+        "provider         String           @default(\"manual_package\")",
+        "scheduledFor     DateTime",
+        "failureReason    String?",
+        "releaseUrl       String?",
+        "externalId       String?",
+        "manualChecklist  Json?",
+        "manualNote       String?",
+        "publishedAt      DateTime?",
+        "createdAt        DateTime         @default(now())",
+        "updatedAt        DateTime         @updatedAt",
+        "workspace          Workspace                     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "publishPackage     PublishPackage                @relation(fields: [publishPackageId], references: [id], onDelete: Cascade)",
+        "channel            Channel?                      @relation(fields: [channelId], references: [id], onDelete: SetNull)",
+        "providerPreflights PublishingProviderPreflight[]",
+        "metricSnapshots    PublishMetricSnapshot[]",
+        "@@index([workspaceId, status])",
+        "@@index([workspaceId, scheduledFor])"
+      ]
+    },
+    {
+      "name": "PublishMetricSnapshot",
+      "line": 1281,
+      "fields": [
+        "id           String   @id @default(cuid())",
+        "workspaceId  String",
+        "publishJobId String",
+        "impressions  Int      @default(0)",
+        "engagements  Int      @default(0)",
+        "clicks       Int      @default(0)",
+        "shares       Int      @default(0)",
+        "comments     Int      @default(0)",
+        "saves        Int      @default(0)",
+        "source       String   @default(\"manual\")",
+        "note         String?",
+        "snapshotAt   DateTime @default(now())",
+        "createdAt    DateTime @default(now())",
+        "updatedAt    DateTime @updatedAt",
+        "workspace  Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "publishJob PublishJob @relation(fields: [publishJobId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, snapshotAt])",
+        "@@index([publishJobId, snapshotAt])"
+      ]
+    },
+    {
+      "name": "PublishingAdapterCheck",
+      "line": 1304,
+      "fields": [
+        "id                    String                       @id @default(cuid())",
+        "workspaceId           String",
+        "channelId             String?",
+        "platform              ChannelPlatform",
+        "adapter               String",
+        "status                PublishingAdapterCheckStatus",
+        "tokenRefreshReady     Boolean                      @default(false)",
+        "externalDeliveryReady Boolean                      @default(false)",
+        "dryRun                Boolean                      @default(true)",
+        "message               String",
+        "checks                Json",
+        "createdAt             DateTime                     @default(now())",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "channel   Channel?  @relation(fields: [channelId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, status])",
+        "@@index([channelId, createdAt])"
+      ]
+    },
+    {
+      "name": "PublishingProviderPreflight",
+      "line": 1326,
+      "fields": [
+        "id                    String                            @id @default(cuid())",
+        "workspaceId           String",
+        "publishJobId          String",
+        "channelId             String?",
+        "platform              ChannelPlatform?",
+        "adapter               String",
+        "status                PublishingProviderPreflightStatus",
+        "tokenRefreshReady     Boolean                           @default(false)",
+        "externalDeliveryReady Boolean                           @default(false)",
+        "payloadReady          Boolean                           @default(false)",
+        "dryRun                Boolean                           @default(true)",
+        "message               String",
+        "checks                Json",
+        "runbook               Json",
+        "createdAt             DateTime                          @default(now())",
+        "workspace  Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "publishJob PublishJob @relation(fields: [publishJobId], references: [id], onDelete: Cascade)",
+        "channel    Channel?   @relation(fields: [channelId], references: [id], onDelete: SetNull)",
+        "@@index([workspaceId, createdAt])",
+        "@@index([workspaceId, status])",
+        "@@index([publishJobId, createdAt])"
+      ]
+    },
+    {
+      "name": "Notification",
+      "line": 1352,
+      "fields": [
+        "id          String             @id @default(cuid())",
+        "workspaceId String",
+        "userId      String?",
+        "status      NotificationStatus @default(unread)",
+        "type        String",
+        "title       String",
+        "body        String",
+        "entityType  String?",
+        "entityId    String?",
+        "metadata    Json?",
+        "createdAt   DateTime           @default(now())",
+        "readAt      DateTime?",
+        "workspace    Workspace                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "user         User?                     @relation(fields: [userId], references: [id], onDelete: SetNull)",
+        "deliveryJobs NotificationDeliveryJob[]",
+        "@@index([workspaceId, createdAt])",
+        "@@index([userId, status])"
+      ]
+    },
+    {
+      "name": "NotificationDeliveryJob",
+      "line": 1374,
+      "fields": [
+        "id             String                      @id @default(cuid())",
+        "workspaceId    String",
+        "userId         String",
+        "notificationId String?",
+        "channel        NotificationDeliveryChannel",
+        "status         NotificationDeliveryStatus  @default(pending)",
+        "eventType      String",
+        "category       String",
+        "provider       String                      @default(\"noop\")",
+        "idempotencyKey String                      @unique",
+        "attempts       Int                         @default(0)",
+        "scheduledFor   DateTime                    @default(now())",
+        "processedAt    DateTime?",
+        "lastError      String?",
+        "metadata       Json?",
+        "createdAt      DateTime                    @default(now())",
+        "updatedAt      DateTime                    @updatedAt",
+        "workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)",
+        "notification Notification? @relation(fields: [notificationId], references: [id], onDelete: Cascade)",
+        "@@index([workspaceId, status, scheduledFor])",
+        "@@index([workspaceId, channel, status])",
+        "@@index([userId, status, scheduledFor])"
+      ]
+    },
+    {
+      "name": "NotificationDeliveryProviderSetting",
+      "line": 1402,
+      "fields": [
+        "id                  String                                   @id @default(cuid())",
+        "workspaceId         String",
+        "provider            String",
+        "enabled             Boolean                                  @default(false)",
+        "dryRun              Boolean                                  @default(true)",
+        "secretStatus        NotificationDeliveryProviderSecretStatus @default(not_configured)",
+        "secretLabel         String?",
+        "secretLastUpdatedAt DateTime?",
+        "fromEmail           String?",
+        "replyToEmail        String?",
+        "lastTestStatus      NotificationDeliveryStatus?",
+        "lastTestAt          DateTime?",
+        "lastTestMessage     String?",
+        "metadata            Json?",
+        "createdAt           DateTime                                 @default(now())",
+        "updatedAt           DateTime                                 @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "@@unique([workspaceId, provider])",
+        "@@index([workspaceId, enabled])",
+        "@@index([workspaceId, secretStatus], map: \"NotificationDeliveryProviderSetting_workspaceId_secretStatus_id\")"
+      ]
+    },
+    {
+      "name": "SystemSetting",
+      "line": 1427,
+      "fields": [
+        "id          String   @id @default(cuid())",
+        "workspaceId String?",
+        "scope       String   @default(\"workspace\")",
+        "key         String",
+        "value       Json",
+        "createdAt   DateTime @default(now())",
+        "updatedAt   DateTime @updatedAt",
+        "workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "@@unique([scope, key])",
+        "@@unique([workspaceId, key])",
+        "@@index([workspaceId, updatedAt])"
+      ]
+    },
+    {
+      "name": "NotificationPreference",
+      "line": 1443,
+      "fields": [
+        "id                         String    @id @default(cuid())",
+        "workspaceId                String",
+        "userId                     String",
+        "criticalEmails             Boolean   @default(true)",
+        "successEmails              Boolean   @default(false)",
+        "failureEmails              Boolean   @default(true)",
+        "reviewEmails               Boolean   @default(true)",
+        "weeklyDigest               Boolean   @default(false)",
+        "emailSuppressedAt          DateTime?",
+        "emailSuppressionReason     String?",
+        "emailSuppressionSource     String?",
+        "emailSuppressionDeliveryId String?",
+        "createdAt                  DateTime  @default(now())",
+        "updatedAt                  DateTime  @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)",
+        "@@unique([workspaceId, userId])",
+        "@@index([userId, updatedAt])",
+        "@@index([workspaceId, emailSuppressedAt])"
+      ]
+    },
+    {
+      "name": "ProductionDefault",
+      "line": 1468,
+      "fields": [
+        "id String @id @default(cuid())",
+        "workspaceId String",
+        "scopeKey String",
+        "seriesId String? @unique",
+        "revision Int @default(1)",
+        "recipeId String",
+        "recipeVersion String",
+        "targetPlatforms ChannelPlatform[]",
+        "createdAt DateTime @default(now())",
+        "updatedAt DateTime @updatedAt",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "series ContentSeries? @relation(fields: [seriesId], references: [id], onDelete: Cascade)",
+        "@@unique([workspaceId, scopeKey])"
+      ]
+    },
+    {
+      "name": "ProductionBatch",
+      "line": 1484,
+      "fields": [
+        "id String @id @default(cuid())",
+        "workspaceId String",
+        "seriesId String?",
+        "requestKey String",
+        "requestDigest String",
+        "defaultsSnapshot Json",
+        "createdById String",
+        "createdAt DateTime @default(now())",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "series ContentSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)",
+        "items ProductionBatchItem[]",
+        "@@unique([workspaceId, requestKey])",
+        "@@index([workspaceId, createdAt])"
+      ]
+    },
+    {
+      "name": "ProductionBatchItem",
+      "line": 1500,
+      "fields": [
+        "id String @id @default(cuid())",
+        "batchId String",
+        "projectId String",
+        "taskId String @unique",
+        "position Int",
+        "inputSnapshot Json",
+        "batch ProductionBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)",
+        "project ContentProject @relation(fields: [projectId], references: [id], onDelete: Restrict)",
+        "task AgentTask @relation(fields: [taskId], references: [id], onDelete: Restrict)",
+        "@@unique([batchId, projectId])"
+      ]
+    },
+    {
+      "name": "FeedbackReview",
+      "line": 1514,
+      "fields": [
+        "id String @id @default(cuid())",
+        "workspaceId String",
+        "requestKey String",
+        "requestDigest String",
+        "parentReviewId String?",
+        "windowStart DateTime",
+        "windowEnd DateTime",
+        "capturedAt DateTime",
+        "policyVersion String",
+        "note String",
+        "createdById String",
+        "createdAt DateTime @default(now())",
+        "workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)",
+        "parent FeedbackReview? @relation(\"FeedbackRevisions\", fields: [parentReviewId], references: [id], onDelete: Restrict)",
+        "revisions FeedbackReview[] @relation(\"FeedbackRevisions\")",
+        "decisions FeedbackDecision[]",
+        "plans ContentPlan[]",
+        "@@unique([workspaceId, requestKey])",
+        "@@index([workspaceId, createdAt])"
+      ]
+    },
+    {
+      "name": "FeedbackDecision",
+      "line": 1536,
+      "fields": [
+        "id String @id @default(cuid())",
+        "reviewId String",
+        "projectId String",
+        "recommendedAction String",
+        "action String",
+        "rationale String",
+        "evidenceDigest String",
+        "evidence Json",
+        "review FeedbackReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)",
+        "project ContentProject @relation(\"FeedbackSourceWork\", fields: [projectId], references: [id], onDelete: Restrict)",
+        "planItems ContentPlanItem[]",
+        "topics Topic[]",
+        "generatedWorks ContentProject[] @relation(\"FeedbackGeneratedWorks\")",
+        "generatedSeries ContentSeries[]",
+        "@@unique([reviewId, projectId])"
+      ]
+    }
+  ],
+  "frontendApiImports": [
+    {
+      "module": "apps/web/src/features/agents/agent-chat-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "archiveAgentProfile",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2810,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-profiles/${input.agentProfileId}/archive",
+          "method": "POST"
+        },
+        {
+          "name": "cancelAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2920,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-tasks/${input.taskId}/cancel",
+          "method": "POST"
+        },
+        {
+          "name": "createAgentConversation",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2849,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-conversations",
+          "method": "POST"
+        },
+        {
+          "name": "createAgentProfile",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2765,
+          "pathTemplate": "/agent-profiles",
+          "method": "POST"
+        },
+        {
+          "name": "createAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2884,
+          "pathTemplate": "/agent-tasks",
+          "method": "POST"
+        },
+        {
+          "name": "createAgentTextAttachment",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2900,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-input-attachments",
+          "method": "POST"
+        },
+        {
+          "name": "createWorkFromAgent",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3450,
+          "pathTemplate": "/content-projects/from-agent",
+          "method": "POST"
+        },
+        {
+          "name": "getAgentTaskDiagnostics",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2869,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-tasks/${taskId}/diagnostics",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getStoredWorkspaceId",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2343,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentProfileOptions",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2757,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-profile-options",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentProviderOptions",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2761,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-provider-options",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentProfiles",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2753,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-profiles",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentConversationMessages",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2863,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-conversations/${conversationId}/messages",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentConversations",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2845,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-conversations",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentRuntimes",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2749,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-runtimes",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAgentTasks",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2841,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-tasks",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "updateAgentProfile",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2786,
+          "pathTemplate": "/workspaces/${workspaceId}/agent-profiles/${agentProfileId}",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/ai-console/ai-console-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "checkAiProviderHealth",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3398,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/providers/${providerId}/health-check",
+          "method": "POST"
+        },
+        {
+          "name": "createPromptTemplateVersion",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3411,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/prompt-templates",
+          "method": "POST"
+        },
+        {
+          "name": "getAiProviderReadiness",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3356,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/provider-readiness",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getAiConsoleSummary",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3344,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/summary",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getAiTaskRunDiagnostics",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3334,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-task-runs/${runId}/diagnostics",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAiCostLedger",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3430,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/cost-ledger",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAiProviderRoutes",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3352,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/provider-routes",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAiProviders",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3348,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/providers",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPromptTemplates",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3407,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/prompt-templates",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "retryAiTaskRun",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3338,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-task-runs/${runId}/retry",
+          "method": "POST"
+        },
+        {
+          "name": "updateAiProvider",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3379,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/providers/${providerId}",
+          "method": "PATCH"
+        },
+        {
+          "name": "updateAiProviderRoute",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3360,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-console/provider-routes/${capability}",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/auth/auth-form.tsx",
+      "apiFunctions": [
+        {
+          "name": "apiRequest",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2364,
+          "pathTemplate": "${getApiBaseUrl()}${path}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "storeAuthSession",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2351,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/auth/auth-status.tsx",
+      "apiFunctions": [
+        {
+          "name": "clearAuthSession",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2359,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getStoredAuthToken",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2335,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        },
+        {
+          "name": "logout",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3734,
+          "pathTemplate": "/auth/logout",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/calendar/calendar-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "createPublishJob",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3592,
+          "pathTemplate": "/publish-jobs",
+          "method": "POST"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getPublishingCalendar",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3671,
+          "pathTemplate": "/workspaces/${workspaceId}/publishing-calendar",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannels",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2586,
+          "pathTemplate": "/workspaces/${workspaceId}/channels",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPublishJobs",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3659,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPublishPackages",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3561,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages${query}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "runPublishJobExternalDelivery",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3711,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs/${jobId}/external-delivery/run",
+          "method": "POST"
+        },
+        {
+          "name": "runPublishJobProviderPreflight",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3702,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs/${jobId}/provider-preflight/run",
+          "method": "POST"
+        },
+        {
+          "name": "updatePublishJob",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3605,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs/${jobId}",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/channels/channel-list-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "createChannel",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2594,
+          "pathTemplate": "/channels",
+          "method": "POST"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getChannelProviderExecutionQueue",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2580,
+          "pathTemplate": "/channel-provider-execution-queue",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannelProviders",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2576,
+          "pathTemplate": "/channel-providers",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannels",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2586,
+          "pathTemplate": "/workspaces/${workspaceId}/channels",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "refreshChannelCredential",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2627,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "testChannelApi",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2638,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "updateChannel",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2609,
+          "pathTemplate": "/workspaces/${workspaceId}/channels/${channelId}",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/dashboard/dashboard-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "getContentInventory",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3262,
+          "pathTemplate": "/workspaces/${workspaceId}/content-inventory",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAuditEvents",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2572,
+          "pathTemplate": "/workspaces/${workspaceId}/audit-events",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentProjects",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3196,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects${query}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listNotifications",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2441,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPublishJobs",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3659,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs",
+          "method": "GET/read helper"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/logs/logs-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAuditEvents",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2572,
+          "pathTemplate": "/workspaces/${workspaceId}/audit-events",
+          "method": "GET/read helper"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/messages/messages-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listNotifications",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2441,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "markNotificationsRead",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2449,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications/read",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/notifications/notification-bell.tsx",
+      "apiFunctions": [
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getUnreadNotificationCount",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2445,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications/unread-count",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listNotifications",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2441,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "markNotificationsRead",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2449,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications/read",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/notifications/notifications-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "clearNotificationEmailSuppression",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2475,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getNotificationDeliveryDiagnostics",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2495,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-deliveries/${deliveryId}/diagnostics",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getNotificationDeliveryReadiness",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2516,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-delivery-readiness",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getNotificationPreferences",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2456,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-preferences",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getNotificationRoutingPreview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2485,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-preferences/routing-preview",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listNotificationDeliveries",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2491,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-deliveries",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listNotificationDeliveryProviders",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2510,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-delivery-providers",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listNotifications",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2441,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "markNotificationsRead",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2449,
+          "pathTemplate": "/workspaces/${workspaceId}/notifications/read",
+          "method": "POST"
+        },
+        {
+          "name": "processNotificationDeliveries",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2554,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-deliveries/process",
+          "method": "POST"
+        },
+        {
+          "name": "retryNotificationDelivery",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2501,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-deliveries/${deliveryId}/retry",
+          "method": "POST"
+        },
+        {
+          "name": "testNotificationDeliveryProvider",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2543,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "updateNotificationDeliveryProvider",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2522,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-delivery-providers/${providerId}",
+          "method": "PATCH"
+        },
+        {
+          "name": "updateNotificationPreferences",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2460,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-preferences",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/projects/project-workbench-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "generateContentVariants",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3487,
+          "pathTemplate": "/content-projects/generate-variants",
+          "method": "POST"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listAiTaskRuns",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3330,
+          "pathTemplate": "/workspaces/${workspaceId}/ai-task-runs",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentProjects",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3196,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects${query}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "saveContentVersion",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3515,
+          "pathTemplate": "/content-versions",
+          "method": "POST"
+        },
+        {
+          "name": "updateContentVariantReview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3529,
+          "pathTemplate": "/content-variant-review",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/feedback-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "confirmContentPlan",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3280,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "createFeedbackProposal",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3913,
+          "pathTemplate": "/workspaces/${workspaceId}/feedback-reviews/${reviewId}/proposals",
+          "method": "POST"
+        },
+        {
+          "name": "createPublishMetricSnapshot",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3634,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs/${jobId}/metrics",
+          "method": "POST"
+        },
+        {
+          "name": "getFeedbackCandidates",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3908,
+          "pathTemplate": "/workspaces/${workspaceId}/feedback-candidates?${new URLSearchParams({ windowStart, windowEnd })}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listFeedbackReviews",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3909,
+          "pathTemplate": "/workspaces/${workspaceId}/feedback-reviews",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "saveFeedbackReview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3910,
+          "pathTemplate": "/workspaces/${workspaceId}/feedback-reviews",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/production-queue-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "previewProductionBatch",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3898,
+          "pathTemplate": "/workspaces/${workspaceId}/production-batches/preview",
+          "method": "POST"
+        },
+        {
+          "name": "checkQueuePreparation",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3899,
+          "pathTemplate": "/workspaces/${workspaceId}/production-queue/preparation-checks",
+          "method": "POST"
+        },
+        {
+          "name": "recoverQueueTasks",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3900,
+          "pathTemplate": "/workspaces/${workspaceId}/production-queue/recovery",
+          "method": "POST"
+        },
+        {
+          "name": "getProductionQueue",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3890,
+          "pathTemplate": "/workspaces/${workspaceId}/production-queue",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "saveProductionDefault",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3892,
+          "pathTemplate": "/workspaces/${workspaceId}/production-defaults",
+          "method": "POST"
+        },
+        {
+          "name": "enqueueProductionBatch",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3895,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "confirmProductionTopic",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3901,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/confirm-production-topic",
+          "method": "POST"
+        },
+        {
+          "name": "cancelAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2920,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-tasks/${input.taskId}/cancel",
+          "method": "POST"
+        },
+        {
+          "name": "retryAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2934,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-tasks/${input.taskId}/retry",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/publishing-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "archiveContentProject",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3566,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/archive",
+          "method": "POST"
+        },
+        {
+          "name": "archivePublishPackage",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3579,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages/${packageId}/archive",
+          "method": "POST"
+        },
+        {
+          "name": "confirmContentPlan",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3280,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "createContentSeries",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3231,
+          "pathTemplate": "/content-series",
+          "method": "POST"
+        },
+        {
+          "name": "createPublishPackage",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3548,
+          "pathTemplate": "/publish-packages",
+          "method": "POST"
+        },
+        {
+          "name": "generateContentPlan",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3270,
+          "pathTemplate": "/content-plans/generate",
+          "method": "POST"
+        },
+        {
+          "name": "getContentInventory",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3262,
+          "pathTemplate": "/workspaces/${workspaceId}/content-inventory",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getWeeklyReview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3121,
+          "pathTemplate": "/workspaces/${workspaceId}/weekly-review",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getWorkDetail",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3326,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/work-detail",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getWorkReview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3800,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/review-readiness",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentPlans",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3266,
+          "pathTemplate": "/workspaces/${workspaceId}/content-plans",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentProjects",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3196,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects${query}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentSeries",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3227,
+          "pathTemplate": "/workspaces/${workspaceId}/content-series",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentStrategies",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3201,
+          "pathTemplate": "/workspaces/${workspaceId}/content-strategies",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPublishJobs",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3659,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPublishPackages",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3561,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages${query}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "restoreContentProject",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3573,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/restore",
+          "method": "POST"
+        },
+        {
+          "name": "restorePublishPackage",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3586,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages/${packageId}/restore",
+          "method": "POST"
+        },
+        {
+          "name": "seriesizeContentProject",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3304,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "updateContentProjectOperations",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3288,
+          "pathTemplate": "/content-projects/${projectId}/operations",
+          "method": "PATCH"
+        },
+        {
+          "name": "upsertContentStrategy",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3205,
+          "pathTemplate": "/content-strategies/upsert",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/work-artifacts-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "fetchProductionAsset",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3831,
+          "pathTemplate": "${getApiBaseUrl()}/workspaces/${workspaceId}/content-projects/${projectId}/assets/${assetId}/content",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "reviewProductionAsset",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3827,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/assets/${assetId}/review",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/work-handoff-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "exportOfflineHandoff",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3841,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages/${packageId}/offline-exports",
+          "method": "POST"
+        },
+        {
+          "name": "fetchOfflineHandoff",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3844,
+          "pathTemplate": "${getApiBaseUrl()}/workspaces/${workspaceId}/offline-exports/${exportId}/content",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "fetchProductionAsset",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3831,
+          "pathTemplate": "${getApiBaseUrl()}/workspaces/${workspaceId}/content-projects/${projectId}/assets/${assetId}/content",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getManualHandoff",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3862,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages/${packageId}/manual-handoff",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "prepareManualHandoff",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3865,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-packages/${packageId}/manual-handoff",
+          "method": "POST"
+        },
+        {
+          "name": "recordManualHandoff",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3870,
+          "pathTemplate": "/workspaces/${workspaceId}/publish-jobs/${jobId}/manual-handoff",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/work-production-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "checkPreparedProject",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3823,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/preparation-checks",
+          "method": "POST"
+        },
+        {
+          "name": "createProjectMediaTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3498,
+          "pathTemplate": "/content-project-media-tasks",
+          "method": "POST"
+        },
+        {
+          "name": "getProductionDefaults",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3891,
+          "pathTemplate": "/workspaces/${workspaceId}/production-defaults",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getProductionPreflight",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3819,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/production-preflight",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "cancelAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2920,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-tasks/${input.taskId}/cancel",
+          "method": "POST"
+        },
+        {
+          "name": "retryAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2934,
+          "pathTemplate": "/workspaces/${input.workspaceId}/agent-tasks/${input.taskId}/retry",
+          "method": "POST"
+        },
+        {
+          "name": "downloadRetainedTaskArtifact",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3876,
+          "pathTemplate": "${getApiBaseUrl()}/workspaces/${workspaceId}/agent-tasks/${taskId}/artifacts/${artifactId}/content",
+          "method": "GET/read helper"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/publishing/work-review-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "createPublishPackage",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3548,
+          "pathTemplate": "/publish-packages",
+          "method": "POST"
+        },
+        {
+          "name": "getWorkReview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3800,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects/${projectId}/review-readiness",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "reviewCopyVersion",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3801,
+          "pathTemplate": "/content-variant-review",
+          "method": "POST"
+        },
+        {
+          "name": "saveContentVersion",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3515,
+          "pathTemplate": "/content-versions",
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/settings/settings-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "addWorkspaceMember",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2420,
+          "pathTemplate": "/workspaces/${workspaceId}/members",
+          "method": "POST"
+        },
+        {
+          "name": "createChannel",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2594,
+          "pathTemplate": "/channels",
+          "method": "POST"
+        },
+        {
+          "name": "getApiBaseUrl",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2331,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getLocalRuntimeReadiness",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2873,
+          "pathTemplate": "/workspaces/${workspaceId}/local-runtime-readiness",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getStoredAuthToken",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2335,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getNotificationPreferences",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2456,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-preferences",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getNotificationRoutingPreview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2485,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-preferences/routing-preview",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getPublishingRealDeliveryReadiness",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3696,
+          "pathTemplate": "/workspaces/${workspaceId}/publishing-real-delivery-readiness",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getSystemSettings",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2402,
+          "pathTemplate": "/workspaces/${workspaceId}/system-settings",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannels",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2586,
+          "pathTemplate": "/workspaces/${workspaceId}/channels",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannelProviders",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2576,
+          "pathTemplate": "/channel-providers",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listSkills",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2697,
+          "pathTemplate": "/workspaces/${workspaceId}/skills",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listPublishingAdapterChecks",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3679,
+          "pathTemplate": "/workspaces/${workspaceId}/publishing-adapter-checks",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listWorkspaceMembers",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2416,
+          "pathTemplate": "/workspaces/${workspaceId}/members",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "pollTelegramConnect",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2657,
+          "pathTemplate": "/workspaces/${workspaceId}/telegram-connect/poll",
+          "method": "POST"
+        },
+        {
+          "name": "startTelegramConnect",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2651,
+          "pathTemplate": "/workspaces/${workspaceId}/telegram-connect/start",
+          "method": "POST"
+        },
+        {
+          "name": "testChannelApi",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2638,
+          "pathTemplate": null,
+          "method": "POST"
+        },
+        {
+          "name": "updateChannel",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2609,
+          "pathTemplate": "/workspaces/${workspaceId}/channels/${channelId}",
+          "method": "PATCH"
+        },
+        {
+          "name": "updateNotificationPreferences",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2460,
+          "pathTemplate": "/workspaces/${workspaceId}/notification-preferences",
+          "method": "PATCH"
+        },
+        {
+          "name": "updateSystemSettings",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2406,
+          "pathTemplate": "/workspaces/${workspaceId}/system-settings",
+          "method": "PATCH"
+        },
+        {
+          "name": "updateWorkspace",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2395,
+          "pathTemplate": "/workspaces/${workspaceId}",
+          "method": "PATCH"
+        },
+        {
+          "name": "updateWorkspaceMember",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2430,
+          "pathTemplate": "/workspaces/${workspaceId}/members/${memberId}",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/topics/topic-list-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "createContentProject",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3434,
+          "pathTemplate": "/content-projects",
+          "method": "POST"
+        },
+        {
+          "name": "createTopic",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3165,
+          "pathTemplate": "/topics",
+          "method": "POST"
+        },
+        {
+          "name": "evaluateTopic",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3182,
+          "pathTemplate": "/workspaces/${input.workspaceId}/topics/${input.topicId}/evaluate",
+          "method": "POST"
+        },
+        {
+          "name": "extractTopicDraft",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3158,
+          "pathTemplate": "/workspaces/${input.workspaceId}/topics/extract-draft",
+          "method": "POST"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentProjects",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3196,
+          "pathTemplate": "/workspaces/${workspaceId}/content-projects${query}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listTopics",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3192,
+          "pathTemplate": "/workspaces/${workspaceId}/topics",
+          "method": "GET/read helper"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/trend-radar/github-trending-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "createWorkFromInspiration",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3469,
+          "pathTemplate": "/content-projects/from-inspiration",
+          "method": "POST"
+        },
+        {
+          "name": "getGithubTrending",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2996,
+          "pathTemplate": "/workspaces/${workspaceId}/github-trending${suffix}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "importGithubTrendingItem",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3018,
+          "pathTemplate": null,
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/trend-radar/social-trending-panel.tsx",
+      "apiFunctions": [
+        {
+          "name": "createWorkFromInspiration",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3469,
+          "pathTemplate": "/content-projects/from-inspiration",
+          "method": "POST"
+        },
+        {
+          "name": "getSocialTrending",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2952,
+          "pathTemplate": "/workspaces/${workspaceId}/social-trending${suffix}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "importSocialTrendingItem",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2968,
+          "pathTemplate": null,
+          "method": "POST"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/trend-radar/trend-radar-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "createContentSourceMonitor",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3052,
+          "pathTemplate": "/content-source-monitors",
+          "method": "POST"
+        },
+        {
+          "name": "createContentProject",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3434,
+          "pathTemplate": "/content-projects",
+          "method": "POST"
+        },
+        {
+          "name": "createInspirationItem",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3096,
+          "pathTemplate": "/inspiration-items",
+          "method": "POST"
+        },
+        {
+          "name": "createTopicFromCandidate",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3151,
+          "pathTemplate": "/topics/from-candidate",
+          "method": "POST"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getDistributionExperiments",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3129,
+          "pathTemplate": "/workspaces/${workspaceId}/distribution-experiments",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getDistributionPerformance",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3125,
+          "pathTemplate": "/workspaces/${workspaceId}/distribution-performance",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getTopicPerformance",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3117,
+          "pathTemplate": "/workspaces/${workspaceId}/topic-performance",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getWeeklyReview",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3121,
+          "pathTemplate": "/workspaces/${workspaceId}/weekly-review",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listContentSourceMonitors",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3048,
+          "pathTemplate": "/workspaces/${workspaceId}/content-source-monitors",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listInspirationItems",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2948,
+          "pathTemplate": "/workspaces/${workspaceId}/inspiration-items",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listRecommendationRuns",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3113,
+          "pathTemplate": "/workspaces/${workspaceId}/recommendation-runs",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "runContentSourceMonitor",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3087,
+          "pathTemplate": "/workspaces/${workspaceId}/content-source-monitors/${monitorId}/run",
+          "method": "POST"
+        },
+        {
+          "name": "runRecommendation",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3133,
+          "pathTemplate": "/recommendation-runs",
+          "method": "POST"
+        },
+        {
+          "name": "updateContentSourceMonitor",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 3067,
+          "pathTemplate": "/workspaces/${workspaceId}/content-source-monitors/${monitorId}",
+          "method": "PATCH"
+        }
+      ]
+    },
+    {
+      "module": "apps/web/src/features/virtual-teams/virtual-team-config-page.tsx",
+      "apiFunctions": [
+        {
+          "name": "createAgentTask",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2884,
+          "pathTemplate": "/agent-tasks",
+          "method": "POST"
+        },
+        {
+          "name": "createChannel",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2594,
+          "pathTemplate": "/channels",
+          "method": "POST"
+        },
+        {
+          "name": "createSkill",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2705,
+          "pathTemplate": "/skills",
+          "method": "POST"
+        },
+        {
+          "name": "getApiBaseUrl",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2331,
+          "pathTemplate": null,
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getCurrentUser",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2391,
+          "pathTemplate": "/auth/me",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "getSkill",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2701,
+          "pathTemplate": "/workspaces/${workspaceId}/skills/${skillId}",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannelProviders",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2576,
+          "pathTemplate": "/channel-providers",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listChannels",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2586,
+          "pathTemplate": "/workspaces/${workspaceId}/channels",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "listSkills",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2697,
+          "pathTemplate": "/workspaces/${workspaceId}/skills",
+          "method": "GET/read helper"
+        },
+        {
+          "name": "setVirtualTeamRoleSkills",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2742,
+          "pathTemplate": "/workspaces/${workspaceId}/virtual-team-roles/${roleId}/skills",
+          "method": "POST"
+        },
+        {
+          "name": "updateSkill",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2721,
+          "pathTemplate": "/workspaces/${input.workspaceId}/skills/${input.skillId}",
+          "method": "PATCH"
+        },
+        {
+          "name": "upsertVirtualTeam",
+          "source": "apps/web/src/lib/api/client.ts",
+          "line": 2670,
+          "pathTemplate": "/workspaces/${workspaceId}/channels/${channelId}/virtual-team",
+          "method": "POST"
+        }
+      ]
+    }
+  ]
+}

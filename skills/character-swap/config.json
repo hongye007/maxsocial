@@ -1,0 +1,27 @@
+{
+  "id": "character-swap",
+  "version": "1.0.0",
+  "title": "人物替换（保留原背景）",
+  "engine": "minimax-h3-relay-v3",
+  "defaults": {
+    "loraStrength": 1.0,
+    "faceLockBlend": 0.6,
+    "expansionPx": 96,
+    "enableFaceLock": true,
+    "upscale2k": true
+  },
+  "models": [
+    "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "vae/minimax_h3_video_vae_fp16.safetensors",
+    "vae/minimax_h3_audio_vae_fp32.safetensors",
+    "loras/h3_character_swap_v1.5.safetensors",
+    "loras/minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+    "checkpoints/sam3.1_multiplex_fp16.safetensors",
+    "facefusion/hyperswap_1c_256.onnx"
+  ],
+  "prompts": {
+    "qwenAnchorFaceOnly": "严格保持图1的镜头景别、人脸大小与位置、构图、姿势、表情、服装、背景、环境光和白平衡完全不变，仅将人物的五官与发型替换为图2中的虚拟角色，保持图2的自然肤色并自然融入图1环境光，脸部与颈部色温平滑一致，避免过重对比度或生硬阴影，保持真实视频首帧质感。",
+    "qwenAnchorFullCharacter": "严格锁定图1的镜头景别、人物头部大小、站位构图、手势姿势、眼神方向、室内背景与环境光线完全不变；将图1中的人物、发型与服装完整替换为图2中的虚拟角色及其发型与穿搭（去除多余包带），自然融入图1环境光，确保脸部、颈部与锁骨肤色平滑自然一致，无生硬阴影或偏色，保持真实视频首帧质感。"
+  }
+}

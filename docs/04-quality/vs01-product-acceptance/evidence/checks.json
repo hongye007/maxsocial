@@ -1,0 +1,17 @@
+{
+  "status": "passed_for_tested_paths",
+  "projectId": "cmw3x9nfs001dw5noz77xo8fq",
+  "checks": [
+    "source Brief pin task runtime run artifact file reference approval lineage",
+    "all five hashes",
+    "real UI sources Brief progress",
+    "browser download hash and playback",
+    "refresh exact approval retained",
+    "six widths no horizontal overflow",
+    "viewer and cross-workspace",
+    "invalid review digest rejected",
+    "controlled context outage and reload recovery"
+  ],
+  "newRenderExecuted": false,
+  "externalPublishing": false
+}
